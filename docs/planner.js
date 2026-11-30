@@ -1,109 +1,113 @@
-// Wonderlust recommendation rules for the browser.
-// A line-for-line port of src/wonderlust/planner.py. tests/web_parity.test.mjs
-// checks it against tests/golden_cases.json, which the Python version writes,
-// so the two can't drift apart unnoticed.
+// Wonderlust v2 rules for the browser: a line-for-line port of
+// src/wonderlust/planner.py. tests/web_parity.test.mjs checks it against
+// tests/golden_cases.json, which the Python version writes.
 
 export const MONTHS = ["January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"];
-
 export const VACATION_TYPES = ["Luxury Escape", "Wellness", "Urban Nightscape",
   "Gastronomy", "Cultural Immersion", "Adventure Tourism", "Nature Retreat"];
+export const CRITERIA = ["type", "budget", "season", "language"];
+export const HUBS = { BOS: "Boston Logan", LHR: "London Heathrow", IST: "Istanbul", SIN: "Singapore Changi" };
 
-export const CRITERIA = ["type", "budget", "season"];
-export const BUDGET_MAX_KM = { tight: 5000, moderate: 10000 };
-export const HUBS = { BOS: "Boston Logan", LHR: "London Heathrow",
-  IST: "Istanbul", SIN: "Singapore Changi" };
-
-const seasonMonths = (d, season) => (season === "hot" ? d.hot : d.cold);
-const byMonth = (a, b) => MONTHS.indexOf(a) - MONTHS.indexOf(b);
-const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+export const REACH_KM = { weekend: 3000, week: 9000, long: null };
+const FIRST_WEIGHT = 2, SECOND_WEIGHT = 1, COMPANION_WEIGHT = 1;
+export const MAX_TOTAL = FIRST_WEIGHT + SECOND_WEIGHT + COMPANION_WEIGHT;
+const TYPE_SCORE = { exact: 1.0, swapped: 0.8, firstOnly: 0.5, secondOnly: 0.35 };
+export const BUDGET_DISTANCE_KM = { tight: 5000, moderate: 10000 };
+const PRICE_FREE = 20, PRICE_DEAR = 120, UNKNOWN_PRICE_SCORE = 0.5;
+const HOT_FROM = 24, MILD_FROM = 15, MILD_TO = 24, COLD_BELOW = 10, HALF = [10, 15];
+const WET_MONTH_MM = 200, GOOD_MONTH = 0.75, PLEASANT = [15, 27, 150];
+const LANGUAGE_SCORE = [1.0, 0.6];
+const FIT_SCORE = { 1: 1.0, 2: 0.6, 3: 0.2 };
 
 export function validate(p) {
-  const [first, second] = p.priorities;
-  if (!CRITERIA.includes(first) || !CRITERIA.includes(second)) throw new Error("Pick two priorities.");
-  if (first === second) throw new Error("The second priority has to differ from the first.");
+  if (!(p.tripLength in REACH_KM)) throw new Error("Choose how long the trip is.");
+  if (!(p.hub in HUBS)) throw new Error("Choose where you're flying from.");
+  const [a, b] = p.priorities;
+  if (!CRITERIA.includes(a) || !CRITERIA.includes(b)) throw new Error("Pick two priorities.");
+  if (a === b) throw new Error("The second priority has to differ from the first.");
   if (p.month != null && !MONTHS.includes(p.month)) throw new Error("Unknown month.");
-  if (p.priorities.includes("type")) {
-    if (!p.types || p.types.length !== 2 || p.types[0] === p.types[1]) throw new Error("Choose two different vacation types.");
-  }
-  if (p.priorities.includes("budget")) {
-    if (!(p.hub in HUBS)) throw new Error("Choose where you're flying from.");
-    if (!(p.budget in BUDGET_MAX_KM)) throw new Error("Choose a budget.");
-  }
-  if (p.priorities.includes("season") && !["hot", "cold"].includes(p.season)) throw new Error("Choose hot or cold.");
+  if (p.priorities.includes("type") && (!p.types || p.types[0] === p.types[1])) throw new Error("Choose two different ways to spend your days.");
+  if (p.priorities.includes("budget") && !["tight", "moderate", "flexible"].includes(p.budget)) throw new Error("Choose a budget.");
+  if (p.priorities.includes("season") && !["hot", "mild", "cold"].includes(p.season)) throw new Error("Choose the weather.");
+  if (p.priorities.includes("language") && !p.language) throw new Error("Choose a language.");
+  if (!["solo", "romance", "family", "friends"].includes(p.companions)) throw new Error("Choose who's coming.");
 }
 
-export function filterByTypes(dests, first, second) {
-  const out = new Map();
-  for (const d of dests) {
-    const [t1, t2] = d.types;
-    if ((t1 === first && t2 === second) || (t1 === second && t2 === first)) {
-      out.set(d.name, t1 === first);
-    }
-  }
-  return out;
+export const inReach = (d, hub, len) => REACH_KM[len] == null || d.km[hub] <= REACH_KM[len];
+
+export function typeScore(d, first, second) {
+  const [t1, t2] = d.types;
+  if (t1 === first && t2 === second) return TYPE_SCORE.exact;
+  if (t1 === second && t2 === first) return TYPE_SCORE.swapped;
+  if (t1 === first || t2 === first) return TYPE_SCORE.firstOnly;
+  if (t1 === second || t2 === second) return TYPE_SCORE.secondOnly;
+  return 0.0;
 }
 
-export function filterByBudget(dests, hub, budget, month = null) {
-  const limit = BUDGET_MAX_KM[budget];
-  return new Set(dests.filter(d => d.km[hub] <= limit &&
-    (month == null || d.lowBudget.includes(month))).map(d => d.name));
+function priceScore(d) {
+  if (d.price == null) return UNKNOWN_PRICE_SCORE;
+  return Math.min(1.0, Math.max(0.0, (PRICE_DEAR - d.price) / (PRICE_DEAR - PRICE_FREE)));
 }
 
-export function filterBySeason(dests, season, month = null) {
-  return new Set(dests.filter(d => month == null
-    ? seasonMonths(d, season).length > 0
-    : seasonMonths(d, season).includes(month)).map(d => d.name));
+export function budgetScore(d, hub, budget) {
+  if (budget === "flexible") return 1.0;
+  const distance = Math.max(0.0, 1 - d.km[hub] / BUDGET_DISTANCE_KM[budget]);
+  const both = (distance + priceScore(d)) / 2;
+  return budget === "tight" ? both : 0.5 + both / 2;
 }
 
-export function suggestMonths(d, p) {
-  if (p.month != null) return { months: [p.month], note: null };
-  const useSeason = p.priorities.includes("season");
-  const useBudget = p.priorities.includes("budget");
-  const s = useSeason ? seasonMonths(d, p.season) : null;
-  const b = useBudget ? d.lowBudget : null;
-  let months, note = null;
-  if (s && b) {
-    const both = s.filter(m => b.includes(m));
-    if (both.length) months = both;
-    else { months = s; note = `No low-cost months during its ${p.season} season`; }
-  } else if (s) months = s;
-  else if (b) months = b;
-  else return { months: [], note: null };
-  return { months: [...months].sort(byMonth), note };
+export function monthWeatherScore(d, i, season) {
+  const t = d.temp[i], rain = d.rain[i];
+  let s;
+  if (season === "hot") s = t >= HOT_FROM ? 1.0 : 0.0;
+  else if (season === "mild") s = (MILD_FROM <= t && t < MILD_TO) ? 1.0 : (HALF[0] <= t && t < HALF[1]) ? 0.5 : 0.0;
+  else s = t < COLD_BELOW ? 1.0 : (HALF[0] <= t && t < HALF[1]) ? 0.5 : 0.0;
+  return rain > WET_MONTH_MM ? s / 2 : s;
 }
+
+function seasonScore(d, season, month) {
+  if (month != null) return monthWeatherScore(d, MONTHS.indexOf(month), season);
+  let best = 0;
+  for (let i = 0; i < 12; i++) best = Math.max(best, monthWeatherScore(d, i, season));
+  return best;
+}
+
+export function languageScore(d, language) {
+  const i = d.languages.indexOf(language);
+  return i >= 0 && i < LANGUAGE_SCORE.length ? LANGUAGE_SCORE[i] : 0.0;
+}
+
+export function bestMonths(d, p) {
+  if (p.month != null) return [p.month];
+  if (p.priorities.includes("season")) return MONTHS.filter((m, i) => monthWeatherScore(d, i, p.season) >= GOOD_MONTH);
+  const [lo, hi, wet] = PLEASANT;
+  return MONTHS.filter((m, i) => lo <= d.temp[i] && d.temp[i] <= hi && d.rain[i] <= wet);
+}
+
+function criterionScore(d, c, p) {
+  if (c === "type") return typeScore(d, p.types[0], p.types[1]);
+  if (c === "budget") return budgetScore(d, p.hub, p.budget);
+  if (c === "season") return seasonScore(d, p.season, p.month);
+  return languageScore(d, p.language);
+}
+
+// Python's round(x, 4) for the values that arise here.
+const round4 = x => Math.round(x * 10000) / 10000;
 
 export function recommend(dests, p) {
   validate(p);
-  const byName = new Map(dests.map(d => [d.name, d]));
-  let typeMatches = null;
-  const lists = p.priorities.map(c => {
-    if (c === "type") {
-      typeMatches = filterByTypes(dests, ...p.types);
-      return new Set(typeMatches.keys());
-    }
-    if (c === "budget") return filterByBudget(dests, p.hub, p.budget, p.month);
-    return filterBySeason(dests, p.season, p.month);
-  });
-  const overlap = [...lists[0]].filter(n => lists[1].has(n));
-
-  const results = overlap.map(name => {
-    const d = byName.get(name);
-    const { months, note } = suggestMonths(d, p);
-    return {
-      destination: d,
-      name,
-      exactTypeOrder: typeMatches ? typeMatches.get(name) : null,
-      kmFromHub: p.priorities.includes("budget") ? d.km[p.hub] : null,
-      companionFit: p.companions ? d.fit[p.companions] : null,
-      suggestedMonths: months,
-      note,
-    };
-  });
-  results.sort((a, b) =>
-    ((a.exactTypeOrder === false) - (b.exactTypeOrder === false)) ||
-    ((a.companionFit || 0) - (b.companionFit || 0)) ||
-    ((a.kmFromHub || 0) - (b.kmFromHub || 0)) ||
-    cmp(a.name, b.name));
-  return results;
+  const [first, second] = p.priorities;
+  const out = [];
+  for (const d of dests) {
+    if (!inReach(d, p.hub, p.tripLength)) continue;
+    const scores = { [first]: criterionScore(d, first, p), [second]: criterionScore(d, second, p),
+      companions: FIT_SCORE[d.fit[p.companions]] };
+    const total = FIRST_WEIGHT * scores[first] + SECOND_WEIGHT * scores[second] + COMPANION_WEIGHT * scores.companions;
+    out.push({ destination: d, name: d.name, total: round4(total), scores, kmFromHub: d.km[p.hub], bestMonths: bestMonths(d, p) });
+  }
+  const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+  out.sort((a, b) => (b.total - a.total) || (b.bestMonths.length - a.bestMonths.length)
+    || (a.kmFromHub - b.kmFromHub) || cmp(a.name, b.name));
+  return out;
 }

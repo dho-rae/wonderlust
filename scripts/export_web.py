@@ -1,9 +1,9 @@
-"""Export the CSV data for the web page, plus test cases for the JS port.
+"""Export the data for the web page, plus test cases for the JS port.
 
 Writes:
     docs/data/destinations.json
     docs/data/countries.json
-    tests/golden_cases.json   (Python results the JS version must reproduce)
+    tests/golden_cases.json   (Python's answers the JS version must reproduce)
 
 Run:  python scripts/export_web.py      (standard library only)
 """
@@ -16,36 +16,36 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from wonderlust.data import load_country_hubs, load_destinations  # noqa: E402
-from wonderlust.planner import CRITERIA, MONTHS, Preferences, recommend  # noqa: E402
+from wonderlust.data import all_languages, load_country_hubs, load_destinations  # noqa: E402
+from wonderlust.planner import CRITERIA, Preferences, recommend  # noqa: E402
 
 
 def destination_json(d):
-    by_month = lambda ms: sorted(ms, key=MONTHS.index)  # noqa: E731
-    return {"name": d.name, "types": list(d.types),
-            "hot": by_month(d.hot_months), "cold": by_month(d.cold_months),
-            "lowBudget": by_month(d.low_budget_months),
-            "fit": d.fit, "km": d.km_from}
+    return {"name": d.name, "country": d.country_code, "types": list(d.types), "fit": d.fit,
+            "price": d.price_level, "languages": list(d.languages), "km": d.km_from,
+            "temp": list(d.temp_c), "rain": list(d.rain_mm)}
 
 
 def golden_cases(dests):
     cases = []
-    for (first, second), month, companions, types, (hub, budget), season in itertools.product(
+    for (first, second), month, companions, trip, hub, types, budget, season, language in itertools.product(
             itertools.permutations(CRITERIA, 2),
-            [None, "January", "July"],
-            [None, "family"],
-            [("Wellness", "Nature Retreat"), ("Cultural Immersion", "Gastronomy")],
-            [("LHR", "tight"), ("SIN", "moderate"), ("BOS", "tight")],
-            ["hot", "cold"]):
-        prefs = Preferences(priorities=(first, second), month=month, types=types,
-                            hub=hub, budget=budget, season=season,
-                            companions=companions)
+            [None, "March", "August"],
+            ["solo", "family"],
+            ["weekend", "long"],
+            ["LHR", "SIN"],
+            [("Gastronomy", "Cultural Immersion")],
+            ["tight", "flexible"],
+            ["hot", "cold"],
+            ["Spanish"]):
+        p = Preferences(trip_length=trip, hub=hub, priorities=(first, second), month=month,
+                        types=types, budget=budget, season=season, language=language,
+                        companions=companions)
         cases.append({
-            "prefs": {"priorities": [first, second], "month": month,
-                      "types": list(types), "hub": hub, "budget": budget,
-                      "season": season, "companions": companions},
-            "expected": [[r.name, list(r.suggested_months), r.note]
-                         for r in recommend(dests, prefs)],
+            "prefs": {"tripLength": trip, "hub": hub, "priorities": [first, second],
+                      "month": month, "types": list(types), "budget": budget,
+                      "season": season, "language": language, "companions": companions},
+            "expected": [[r.name, r.total, list(r.best_months)] for r in recommend(dests, p)[:15]],
         })
     return cases
 
@@ -55,13 +55,14 @@ def main():
     out = ROOT / "docs" / "data"
     out.mkdir(parents=True, exist_ok=True)
     (out / "destinations.json").write_text(
-        json.dumps([destination_json(d) for d in dests], ensure_ascii=False, indent=1),
-        encoding="utf-8")
+        json.dumps({"languages": all_languages(dests),
+                    "destinations": [destination_json(d) for d in dests]},
+                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "countries.json").write_text(
         json.dumps(load_country_hubs(), ensure_ascii=False, indent=1), encoding="utf-8")
     cases = golden_cases(dests)
     (ROOT / "tests" / "golden_cases.json").write_text(
-        json.dumps(cases, ensure_ascii=False), encoding="utf-8")
+        json.dumps(cases, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Exported {len(dests)} destinations and {len(cases)} test cases.")
 
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wonderlust: where should you go?</title>
-  <meta name="description" content="Finish the story and Wonderlust shortlists destinations from 89 places, with the months to go.">
+  <meta name="description" content="Finish the story and Wonderlust shortlists destinations from 300 places, with the months to go.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FFD166'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <main>
     <section class="story" aria-labelledby="title">
       <h1 id="title">Where should you go?</h1>
-      <p class="lede">Finish the story. Wonderlust reads 89 destinations and writes the ending.</p>
+      <p class="lede">Finish the story. Wonderlust reads 300 destinations and writes the ending.</p>
 
       <form id="planner" class="sentences" autocomplete="off">
         <p>
@@ -25,50 +25,65 @@
           </select>.
         </p>
         <p>
+          It's
+          <select id="length" class="fill sky" aria-label="Trip length">
+            <option value="weekend">a weekend away</option>
+            <option value="week" selected>a week away</option>
+            <option value="long">two weeks or more</option>
+          </select>,
+          flying from
+          <input id="country" class="fill sky" list="countries" placeholder="your country" aria-label="Country you're flying from" aria-describedby="hub-note">.
+          <span id="hub-note" class="aside" aria-live="polite"></span>
+        </p>
+        <datalist id="countries"></datalist>
+        <p>
           Above all I care about
           <select id="first" class="fill pink" aria-label="First priority">
             <option value="">choose one</option>
-            <option value="type">the kind of trip</option>
+            <option value="type">how I spend my days</option>
             <option value="budget">keeping costs down</option>
             <option value="season">the weather</option>
+            <option value="language">practising a language</option>
           </select><span id="second-wrap" hidden>,
             and after that
             <select id="second" class="fill pink" aria-label="Second priority"></select></span>.
         </p>
 
         <p id="q-type" hidden>
-          I'd love
-          <select id="type1" class="fill mint" aria-label="First vacation type"></select>
-          first, with some
-          <select id="type2" class="fill mint" aria-label="Second vacation type"></select>
-          on the side.
+          I want to spend my days
+          <select id="type1" class="fill mint" aria-label="First way to spend your days"></select>,
+          with some
+          <select id="type2" class="fill mint" aria-label="Second way to spend your days"></select>
+          too.
         </p>
 
         <p id="q-budget" hidden>
-          I'm flying from
-          <input id="country" class="fill sky" list="countries" placeholder="your country" aria-label="Country you're flying from" aria-describedby="hub-note">
-          on a
+          My budget is
           <select id="budget" class="fill sky" aria-label="Budget">
             <option value="tight">tight</option>
             <option value="moderate">moderate</option>
-          </select>
-          budget.
-          <span id="hub-note" class="aside" aria-live="polite"></span>
+            <option value="flexible">totally flexible</option>
+          </select>.
         </p>
-        <datalist id="countries"></datalist>
 
         <p id="q-season" hidden>
-          I want it
-          <select id="season" class="fill coral" aria-label="Season">
+          I'd like it
+          <select id="season" class="fill coral" aria-label="Weather">
             <option value="hot">hot</option>
+            <option value="mild">mild</option>
             <option value="cold">cold</option>
           </select>.
+        </p>
+
+        <p id="q-language" hidden>
+          I'd love to practise my
+          <select id="language" class="fill sun" aria-label="Language to practise"></select>.
         </p>
 
         <p id="q-companions" hidden>
           And I'm going
           <select id="companions" class="fill lilac" aria-label="Who you're travelling with">
-            <option value="">on my own</option>
+            <option value="solo">on my own</option>
             <option value="romance">with my partner</option>
             <option value="family">with family</option>
             <option value="friends">with friends</option>
@@ -89,7 +104,7 @@
   <footer>
     <p>
       Built by Rae Dhoda from a Boston University CS521 project.
-      Destination labels hand-compiled; flight distances from <a href="https://www.geonames.org/">GeoNames</a> coordinates.
+      Climate from <a href="https://power.larc.nasa.gov/">NASA POWER</a>, prices from the <a href="https://data.worldbank.org/indicator/PA.NUS.PRVT.PLI">World Bank</a>, places from <a href="https://www.geonames.org/">GeoNames</a>; trip types and companion fit are judgement calls.
       <a href="https://github.com/dho-rae/wonderlust">Code and method on GitHub</a>.
     </p>
   </footer>
