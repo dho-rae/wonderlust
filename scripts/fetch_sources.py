@@ -2,7 +2,7 @@
 
 Reads data/places.csv and writes:
 
-    data/sources/climate_monthly.csv   monthly average high, low and rainfall
+    data/sources/climate_normals.csv   monthly mean temperature and rainfall
                                        for every destination (NASA POWER)
     data/sources/price_level.csv       price level ratio by country and year
                                        (World Bank, PA.NUS.PPPC.RF)
@@ -30,10 +30,14 @@ PLACES = ROOT / "data" / "places.csv"
 OUT = ROOT / "data" / "sources"
 
 POWER_URL = ("https://power.larc.nasa.gov/api/temporal/climatology/point"
-             "?parameters=T2M_MAX,T2M_MIN,PRECTOTCORR&community=RE"
+             "?parameters=T2M,PRECTOTCORR&community=RE"
              "&latitude={lat}&longitude={lon}&format=JSON")
-WORLD_BANK_URL = ("https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPPC.RF"
-                  "?format=json&per_page=20000&date=2015:2024")
+# Tried in order until one works. mrnev=1 asks for each country's most recent value.
+WORLD_BANK_URLS = [
+    "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPPC.RF?format=json&per_page=500&mrnev=1",
+    "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPPC.RF?format=json&per_page=500&mrnev=1&source=2",
+    "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPPC.RF?format=json&per_page=500&date=2019:2024",
+]
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
           "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 DAYS_IN_MONTH = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
@@ -54,7 +58,7 @@ def get_json(url, tries=4):
 
 
 def fetch_climate(places):
-    path = OUT / "climate_monthly.csv"
+    path = OUT / "climate_normals.csv"
     done = set()
     if path.exists():
         with open(path, newline="", encoding="utf-8") as f:
@@ -67,7 +71,7 @@ def fetch_climate(places):
     with open(path, "a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         if new_file:
-            writer.writerow(["destination", "month", "high_c", "low_c", "rain_mm"])
+            writer.writerow(["destination", "month", "mean_temp_c", "rain_mm"])
         for i, p in enumerate(todo, 1):
             data = get_json(POWER_URL.format(lat=p["lat"], lon=p["lon"]))
             values = data["properties"]["parameter"]
@@ -76,8 +80,7 @@ def fetch_climate(places):
             for m, days in zip(MONTHS, DAYS_IN_MONTH):
                 rain_per_day = values["PRECTOTCORR"][m]
                 writer.writerow([p["destination"], m.title(),
-                                 round(values["T2M_MAX"][m], 1),
-                                 round(values["T2M_MIN"][m], 1),
+                                 round(values["T2M"][m], 1),
                                  round(rain_per_day * days)])
             f.flush()
             print(f"  [{i}/{len(todo)}] {p['destination']}")
@@ -85,9 +88,31 @@ def fetch_climate(places):
     return period
 
 
+def world_bank_rows(url):
+    """All pages of a World Bank API answer, or raise with the API's own message."""
+    rows, page, pages, meta = [], 1, 1, {}
+    while page <= pages:
+        answer = get_json(f"{url}&page={page}")
+        if not isinstance(answer, list) or len(answer) < 2 or answer[1] is None:
+            raise ValueError(f"World Bank said: {json.dumps(answer)[:400]}")
+        meta, chunk = answer
+        rows.extend(chunk)
+        pages = int(meta.get("pages", 1))
+        page += 1
+    return meta, rows
+
+
 def fetch_price_levels():
     print("Price levels: downloading from the World Bank...")
-    meta, rows = get_json(WORLD_BANK_URL)
+    for url in WORLD_BANK_URLS:
+        try:
+            meta, rows = world_bank_rows(url)
+            break
+        except ValueError as err:
+            print(f"  that request didn't work: {err}")
+    else:
+        sys.exit("The World Bank requests all failed. Copy the messages above to Claude.")
+
     path = OUT / "price_level.csv"
     kept = 0
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -99,7 +124,7 @@ def fetch_price_levels():
             writer.writerow([r["country"]["id"], r["countryiso3code"], r["country"]["value"],
                              r["date"], r["value"]])
             kept += 1
-    print(f"  saved {kept} country-year values (World Bank last updated {meta.get('lastupdated', '?')}).")
+    print(f"  saved {kept} values (World Bank last updated {meta.get('lastupdated', '?')}).")
     return meta.get("lastupdated")
 
 
