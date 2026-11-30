@@ -7,7 +7,7 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
-from .planner import HUBS, SHORT, Destination
+from .planner import SHORT, Airport, Destination, Origin
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
@@ -53,25 +53,36 @@ def load_destinations(path: Path | None = None, climate_path: Path | None = None
             out.append(Destination(
                 name=row["destination"],
                 country_code=row["country_code"],
+                continent=row["continent"],
+                lat=float(row["lat"]), lon=float(row["lon"]),
                 types=(row["type_1"], row["type_2"]),
                 fit={"romance": int(row["romance_fit"]), "family": int(row["family_fit"]),
                      "friends": int(row["friends_fit"]), "solo": int(row["solo_fit"])},
                 price_level=float(row["price_level_index"]) if row["price_level_index"] else None,
                 languages=tuple(l for l in row["languages"].split("|") if l),
-                km_from={hub: int(row[f"km_from_{hub}"]) for hub in HUBS},
                 temp_c=temp, rain_mm=rain,
             ))
     return out
 
 
-def load_country_hubs(path: Path | None = None) -> dict[str, str]:
-    """Map of country name -> nearest hub airport code."""
-    path = path or DATA_DIR / "countries.csv"
+def load_airports(path: Path | None = None) -> dict[str, Airport]:
+    path = path or DATA_DIR / "airports.csv"
     with open(path, newline="", encoding="utf-8") as f:
-        return {row["country"]: row["hub"] for row in csv.DictReader(f)}
+        return {r["iata"]: Airport(r["iata"], r["name"], float(r["lat"]), float(r["lon"]))
+                for r in csv.DictReader(f)}
 
 
-def find_country(text: str, country_hubs: dict[str, str]) -> str | None:
+def load_origins(path: Path | None = None) -> dict[str, Origin]:
+    """Country name -> where people from there fly from."""
+    path = path or DATA_DIR / "countries.csv"
+    airports = load_airports()
+    with open(path, newline="", encoding="utf-8") as f:
+        return {r["country"]: Origin(r["country"], r["country_code"], r["continent"],
+                                     airports[r["main_airport"]], airports[r["hub"]])
+                for r in csv.DictReader(f)}
+
+
+def find_country(text: str, country_hubs) -> str | None:
     """Match what the user typed to a country name, ignoring case and accents."""
     wanted = _key(text)
     lookup = {_key(name): name for name in country_hubs}

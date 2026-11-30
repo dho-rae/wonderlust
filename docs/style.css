@@ -55,7 +55,7 @@ h1 {
   font: 400 clamp(2.4rem, 6.5vw, 4.2rem)/1.02 var(--story);
   letter-spacing: -0.02em;
   margin: 0 0 0.9rem;
-  color: var(--sun);
+  color: #fff;
   text-wrap: balance;
 }
 
@@ -122,9 +122,9 @@ input.fill::-webkit-calendar-picker-indicator { display: none !important; }
   list-style: none;
   margin: 0 auto;
   padding: 0;
-  max-width: 76rem;
+  max-width: 82rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
   gap: 1.1rem;
 }
 
@@ -160,7 +160,9 @@ input.fill::-webkit-calendar-picker-indicator { display: none !important; }
 .t-adventure { --t: #F2A99E; }
 .t-nature { --t: #BEDDB0; }
 
-.pc-days { margin: 0; padding: 0.8rem 1.1rem 0; font: 400 1.05rem/1.4 var(--story); }
+.pc-days { margin: 0; padding: 0.8rem 1.1rem 0; list-style: none; counter-reset: day; font: 400 1.05rem/1.45 var(--story); }
+.pc-days li { counter-increment: day; }
+.pc-days li::before { content: counter(day) ") "; color: var(--muted); font: 600 0.9rem/1 var(--ui); }
 .facts { margin: 0; padding: 0.45rem 1.1rem 0; font-size: 0.9rem; color: var(--muted); }
 .pc-foot { padding: 0.7rem 1.1rem 1rem; display: grid; gap: 0.45rem; }
 .pc-foot .row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }

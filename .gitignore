@@ -6,3 +6,5 @@ __pycache__/
 .DS_Store
 node_modules/
 *.bundle
+data/raw/ourairports.csv
+data/raw/ourairports_runways.csv

@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from wonderlust.data import all_languages, load_country_hubs, load_destinations  # noqa: E402
+from wonderlust.data import all_languages, load_destinations, load_origins  # noqa: E402
 from wonderlust.planner import CRITERIA, Preferences, price_band, recommend  # noqa: E402
 
 
@@ -28,37 +28,49 @@ COUNTRY_NAMES.update({"US": "USA", "GB": "UK", "AE": "UAE", "NL": "Netherlands",
 
 def destination_json(d):
     return {"name": d.name, "country": COUNTRY_NAMES.get(d.country_code, d.country_code),
+            "countryCode": d.country_code, "continent": d.continent, "lat": d.lat, "lon": d.lon,
             "priceBand": price_band(d), "types": list(d.types), "fit": d.fit,
-            "price": d.price_level, "languages": list(d.languages), "km": d.km_from,
+            "price": d.price_level, "languages": list(d.languages),
             "temp": list(d.temp_c), "rain": list(d.rain_mm)}
 
 
-def golden_cases(dests):
+def airport_json(a):
+    return {"iata": a.iata, "name": a.name, "lat": a.lat, "lon": a.lon}
+
+
+def origin_json(o):
+    return {"country": o.country, "code": o.country_code, "continent": o.continent,
+            "main": airport_json(o.main), "hub": airport_json(o.hub)}
+
+
+def golden_cases(dests, origins):
     cases = []
     for (first, second), month, companions, trip, hub, types, budget, season, language in itertools.product(
             itertools.permutations(CRITERIA, 2),
             [(), ("March",), ("July", "August")],
-            ["solo", "family"],
+            ["friends"],
             ["weekend", "long"],
-            ["LHR", "SIN"],
+            ["United Kingdom", "United States", "Kenya"],
             [("Gastronomy", "Cultural Immersion")],
             ["tight", "flexible"],
             ["hot", "cold"],
             ["Spanish"]):
-        p = Preferences(trip_length=trip, hub=hub, priorities=(first, second), months=month,
+        p = Preferences(trip_length=trip, origin=origins[hub], priorities=(first, second), months=month,
                         types=types, budget=budget, season=season, language=language,
                         companions=companions)
         cases.append({
-            "prefs": {"tripLength": trip, "hub": hub, "priorities": [first, second],
+            "prefs": {"tripLength": trip, "country": hub, "priorities": [first, second],
                       "months": list(month), "types": list(types), "budget": budget,
                       "season": season, "language": language, "companions": companions},
-            "expected": [[r.name, r.total, list(r.best_months)] for r in recommend(dests, p)[:15]],
+            "expected": [[r.name, r.total, r.route.kind, r.route.airport.iata, r.route.km, list(r.best_months)]
+                         for r in recommend(dests, p)[:10]],
         })
     return cases
 
 
 def main():
     dests = load_destinations()
+    origins = load_origins()
     out = ROOT / "docs" / "data"
     out.mkdir(parents=True, exist_ok=True)
     (out / "destinations.json").write_text(
@@ -66,8 +78,9 @@ def main():
                     "destinations": [destination_json(d) for d in dests]},
                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (out / "countries.json").write_text(
-        json.dumps(load_country_hubs(), ensure_ascii=False, indent=1), encoding="utf-8")
-    cases = golden_cases(dests)
+        json.dumps({name: origin_json(o) for name, o in origins.items()},
+                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    cases = golden_cases(dests, origins)
     (ROOT / "tests" / "golden_cases.json").write_text(
         json.dumps(cases, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Exported {len(dests)} destinations and {len(cases)} test cases.")

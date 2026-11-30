@@ -5,7 +5,9 @@ board. Every function here is pure (no input or print); the CLI, the tests
 and the JavaScript port in docs/planner.js all sit on top of the same rules.
 
 1. Optionally pick one or more travel months.
-2. Trip length and departure country: places out of reach are dropped.
+2. Trip length and departure country: each place gets a route (domestic,
+   same continent, or long-haul via a big hub) and a flight distance;
+   places out of reach for the trip length are dropped.
 3. A first and a second priority from vacation type, low budget, travel
    season and language. Each gives every place a score from 0 to 1.
 4. Who's coming (nobody, partner, family or friends) gives a third score.
@@ -18,6 +20,7 @@ The numbers that turn data into scores are all defined below.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July",
@@ -31,12 +34,11 @@ TRIP_LENGTHS = ("weekend", "week", "long")
 BUDGETS = ("tight", "moderate", "flexible")
 SEASONS = ("hot", "mild", "cold")
 COMPANIONS = ("solo", "romance", "family", "friends")
-HUBS = {"BOS": "Boston Logan", "LHR": "London Heathrow",
-        "IST": "Istanbul", "SIN": "Singapore Changi"}
+ROUTES = ("domestic", "continental", "long-haul")
 
 # --- the numbers ---------------------------------------------------------
 
-# How far from the hub airport a trip of each length can reach (km).
+# How far a trip of each length can reach (km of flying).
 REACH_KM = {"weekend": 3_000, "week": 9_000, "long": None}
 
 # Weights in the total.
@@ -71,14 +73,35 @@ PRICE_BANDS = ((45, "$"), (75, "$$"), (float("inf"), "$$$"))
 
 
 @dataclass(frozen=True)
+class Airport:
+    iata: str
+    name: str
+    lat: float
+    lon: float
+
+
+@dataclass(frozen=True)
+class Origin:
+    """Where the traveller starts: their country's main airport for trips at
+    home or on their own continent, and the nearest big hub for the rest."""
+    country: str
+    country_code: str
+    continent: str
+    main: Airport
+    hub: Airport
+
+
+@dataclass(frozen=True)
 class Destination:
     name: str
     country_code: str
+    continent: str
+    lat: float
+    lon: float
     types: tuple[str, str]
     fit: dict[str, int]                 # companion -> 1, 2 or 3
     price_level: float | None           # World Bank index, US = 100
     languages: tuple[str, ...]
-    km_from: dict[str, int]             # hub -> km
     temp_c: tuple[float, ...]           # 12 monthly means
     rain_mm: tuple[int, ...]            # 12 monthly totals
 
@@ -86,7 +109,7 @@ class Destination:
 @dataclass
 class Preferences:
     trip_length: str
-    hub: str
+    origin: Origin
     priorities: tuple[str, str]
     months: tuple[str, ...] = ()        # empty = any month
     types: tuple[str, str] | None = None
@@ -98,8 +121,8 @@ class Preferences:
     def validate(self) -> None:
         if self.trip_length not in TRIP_LENGTHS:
             raise ValueError(f"Trip length must be one of {TRIP_LENGTHS}.")
-        if self.hub not in HUBS:
-            raise ValueError(f"Unknown hub airport: {self.hub!r}")
+        if not isinstance(self.origin, Origin):
+            raise ValueError("Say which country you're flying from.")
         first, second = self.priorities
         if first not in CRITERIA or second not in CRITERIA:
             raise ValueError(f"Priorities must be two of {CRITERIA}.")
@@ -122,12 +145,19 @@ class Preferences:
             raise ValueError(f"Companions must be one of {COMPANIONS}.")
 
 
+@dataclass(frozen=True)
+class Route:
+    kind: str                           # domestic, continental or long-haul
+    airport: Airport                    # where the flight leaves from
+    km: int
+
+
 @dataclass
 class Recommendation:
     destination: Destination
     total: float
     scores: dict[str, float]            # criterion or "companions" -> 0..1
-    km_from_hub: int
+    route: Route
     best_months: tuple[str, ...] = field(default_factory=tuple)
 
     @property
@@ -135,11 +165,34 @@ class Recommendation:
         return self.destination.name
 
 
-# --- one scorer per branch -----------------------------------------------
+# --- getting there ----------------------------------------------------------
 
-def in_reach(d: Destination, hub: str, trip_length: str) -> bool:
+def flight_km(lat1, lon1, lat2, lon2) -> int:
+    """Great-circle distance, rounded to the nearest km (halves round up)."""
+    lat1, lon1, lat2, lon2 = map(math.radians, (lat1, lon1, lat2, lon2))
+    h = (math.sin((lat2 - lat1) / 2) ** 2
+         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
+    return math.floor(2 * 6371 * math.asin(math.sqrt(h)) + 0.5)
+
+
+def route(d: Destination, origin: Origin) -> Route:
+    """Domestic or same-continent trips fly from your main airport; the rest
+    go from the nearest big hub."""
+    if d.country_code == origin.country_code:
+        kind, airport = "domestic", origin.main
+    elif d.continent == origin.continent:
+        kind, airport = "continental", origin.main
+    else:
+        kind, airport = "long-haul", origin.hub
+    return Route(kind, airport, flight_km(airport.lat, airport.lon, d.lat, d.lon))
+
+
+def in_reach(r: Route, trip_length: str) -> bool:
     limit = REACH_KM[trip_length]
-    return limit is None or d.km_from[hub] <= limit
+    return limit is None or r.km <= limit
+
+
+# --- one scorer per branch -----------------------------------------------
 
 
 def type_score(d: Destination, first: str, second: str) -> float:
@@ -160,10 +213,10 @@ def price_score(d: Destination) -> float:
     return min(1.0, max(0.0, (PRICE_DEAR - d.price_level) / (PRICE_DEAR - PRICE_FREE)))
 
 
-def budget_score(d: Destination, hub: str, budget: str) -> float:
+def budget_score(d: Destination, km: int, budget: str) -> float:
     if budget == "flexible":
         return 1.0
-    distance = max(0.0, 1 - d.km_from[hub] / BUDGET_DISTANCE_KM[budget])
+    distance = max(0.0, 1 - km / BUDGET_DISTANCE_KM[budget])
     both = (distance + price_score(d)) / 2
     return both if budget == "tight" else 0.5 + both / 2
 
@@ -221,11 +274,11 @@ def price_band(d: Destination) -> str:
 
 # --- putting it together -------------------------------------------------
 
-def criterion_score(d: Destination, criterion: str, prefs: Preferences) -> float:
+def criterion_score(d: Destination, criterion: str, prefs: Preferences, km: int) -> float:
     if criterion == "type":
         return type_score(d, *prefs.types)
     if criterion == "budget":
-        return budget_score(d, prefs.hub, prefs.budget)
+        return budget_score(d, km, prefs.budget)
     if criterion == "season":
         return season_score(d, prefs.season, prefs.months)
     return language_score(d, prefs.language)
@@ -240,16 +293,16 @@ def recommend(destinations, prefs: Preferences) -> list[Recommendation]:
     first, second = prefs.priorities
     results = []
     for d in destinations:
-        if not in_reach(d, prefs.hub, prefs.trip_length):
+        trip = route(d, prefs.origin)
+        if not in_reach(trip, prefs.trip_length):
             continue
-        scores = {first: criterion_score(d, first, prefs),
-                  second: criterion_score(d, second, prefs),
+        scores = {first: criterion_score(d, first, prefs, trip.km),
+                  second: criterion_score(d, second, prefs, trip.km),
                   "companions": companion_score(d, prefs.companions)}
         total = (FIRST_WEIGHT * scores[first] + SECOND_WEIGHT * scores[second]
                  + COMPANION_WEIGHT * scores["companions"])
-        results.append(Recommendation(d, round(total, 4), scores, d.km_from[prefs.hub],
-                                      best_months(d, prefs)))
-    results.sort(key=lambda r: (-r.total, -len(r.best_months), r.km_from_hub, r.name))
+        results.append(Recommendation(d, round(total, 4), scores, trip, best_months(d, prefs)))
+    results.sort(key=lambda r: (-r.total, -len(r.best_months), r.route.km, r.name))
     return results
 
 

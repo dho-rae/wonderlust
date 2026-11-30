@@ -7,11 +7,14 @@ import { recommend } from "../docs/planner.js";
 
 const read = p => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf-8"));
 const { destinations } = read("../docs/data/destinations.json");
+const origins = read("../docs/data/countries.json");
 const cases = read("./golden_cases.json");
 
 test(`JS planner matches Python on ${cases.length} cases`, () => {
-  for (const { prefs, expected } of cases) {
-    const got = recommend(destinations, prefs).slice(0, 15).map(r => [r.name, r.total, r.bestMonths]);
+  for (const { prefs: { country, ...rest }, expected } of cases) {
+    const prefs = { ...rest, origin: origins[country] };
+    const got = recommend(destinations, prefs).slice(0, 10)
+      .map(r => [r.name, r.total, r.route.kind, r.route.airport.iata, r.route.km, r.bestMonths]);
     assert.deepEqual(got, expected, JSON.stringify(prefs));
   }
 });

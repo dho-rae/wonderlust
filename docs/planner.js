@@ -7,7 +7,6 @@ export const MONTHS = ["January", "February", "March", "April", "May", "June",
 export const VACATION_TYPES = ["Luxury Escape", "Wellness", "Urban Nightscape",
   "Gastronomy", "Cultural Immersion", "Adventure Tourism", "Nature Retreat"];
 export const CRITERIA = ["type", "budget", "season", "language"];
-export const HUBS = { BOS: "Boston Logan", LHR: "London Heathrow", IST: "Istanbul", SIN: "Singapore Changi" };
 
 export const REACH_KM = { weekend: 3000, week: 9000, long: null };
 const FIRST_WEIGHT = 2, SECOND_WEIGHT = 1, COMPANION_WEIGHT = 1;
@@ -22,7 +21,7 @@ const FIT_SCORE = { 1: 1.0, 2: 0.6, 3: 0.2 };
 
 export function validate(p) {
   if (!(p.tripLength in REACH_KM)) throw new Error("Choose how long the trip is.");
-  if (!(p.hub in HUBS)) throw new Error("Choose where you're flying from.");
+  if (!p.origin || !p.origin.main || !p.origin.hub) throw new Error("Choose where you're flying from.");
   const [a, b] = p.priorities;
   if (!CRITERIA.includes(a) || !CRITERIA.includes(b)) throw new Error("Pick two priorities.");
   if (a === b) throw new Error("The second priority has to differ from the first.");
@@ -34,7 +33,24 @@ export function validate(p) {
   if (!["solo", "romance", "family", "friends"].includes(p.companions)) throw new Error("Choose who's coming.");
 }
 
-export const inReach = (d, hub, len) => REACH_KM[len] == null || d.km[hub] <= REACH_KM[len];
+// Great-circle distance, rounded to the nearest km (halves round up), as in Python.
+export function flightKm(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180;
+  [lat1, lon1, lat2, lon2] = [lat1 * r, lon1 * r, lat2 * r, lon2 * r];
+  const h = Math.sin((lat2 - lat1) / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin((lon2 - lon1) / 2) ** 2;
+  return Math.floor(2 * 6371 * Math.asin(Math.sqrt(h)) + 0.5);
+}
+
+// Domestic or same-continent trips fly from your main airport; the rest from the nearest big hub.
+export function route(d, origin) {
+  let kind, airport;
+  if (d.countryCode === origin.code) [kind, airport] = ["domestic", origin.main];
+  else if (d.continent === origin.continent) [kind, airport] = ["continental", origin.main];
+  else [kind, airport] = ["long-haul", origin.hub];
+  return { kind, airport, km: flightKm(airport.lat, airport.lon, d.lat, d.lon) };
+}
+
+export const inReach = (r, len) => REACH_KM[len] == null || r.km <= REACH_KM[len];
 
 export function typeScore(d, first, second) {
   const [t1, t2] = d.types;
@@ -50,9 +66,9 @@ function priceScore(d) {
   return Math.min(1.0, Math.max(0.0, (PRICE_DEAR - d.price) / (PRICE_DEAR - PRICE_FREE)));
 }
 
-export function budgetScore(d, hub, budget) {
+export function budgetScore(d, km, budget) {
   if (budget === "flexible") return 1.0;
-  const distance = Math.max(0.0, 1 - d.km[hub] / BUDGET_DISTANCE_KM[budget]);
+  const distance = Math.max(0.0, 1 - km / BUDGET_DISTANCE_KM[budget]);
   const both = (distance + priceScore(d)) / 2;
   return budget === "tight" ? both : 0.5 + both / 2;
 }
@@ -87,9 +103,9 @@ export function bestMonths(d, p) {
   return idx.filter(i => lo <= d.temp[i] && d.temp[i] <= hi && d.rain[i] <= wet).map(i => MONTHS[i]);
 }
 
-function criterionScore(d, c, p) {
+function criterionScore(d, c, p, km) {
   if (c === "type") return typeScore(d, p.types[0], p.types[1]);
-  if (c === "budget") return budgetScore(d, p.hub, p.budget);
+  if (c === "budget") return budgetScore(d, km, p.budget);
   if (c === "season") return seasonScore(d, p.season, p.months);
   return languageScore(d, p.language);
 }
@@ -102,14 +118,15 @@ export function recommend(dests, p) {
   const [first, second] = p.priorities;
   const out = [];
   for (const d of dests) {
-    if (!inReach(d, p.hub, p.tripLength)) continue;
-    const scores = { [first]: criterionScore(d, first, p), [second]: criterionScore(d, second, p),
+    const trip = route(d, p.origin);
+    if (!inReach(trip, p.tripLength)) continue;
+    const scores = { [first]: criterionScore(d, first, p, trip.km), [second]: criterionScore(d, second, p, trip.km),
       companions: FIT_SCORE[d.fit[p.companions]] };
     const total = FIRST_WEIGHT * scores[first] + SECOND_WEIGHT * scores[second] + COMPANION_WEIGHT * scores.companions;
-    out.push({ destination: d, name: d.name, total: round4(total), scores, kmFromHub: d.km[p.hub], bestMonths: bestMonths(d, p) });
+    out.push({ destination: d, name: d.name, total: round4(total), scores, route: trip, bestMonths: bestMonths(d, p) });
   }
   const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
   out.sort((a, b) => (b.total - a.total) || (b.bestMonths.length - a.bestMonths.length)
-    || (a.kmFromHub - b.kmFromHub) || cmp(a.name, b.name));
+    || (a.route.km - b.route.km) || cmp(a.name, b.name));
   return out;
 }

@@ -4,21 +4,22 @@ from pathlib import Path
 
 import pytest
 
-from wonderlust.data import all_languages, find_country, load_country_hubs, load_destinations
+from wonderlust.data import all_languages, find_country, load_destinations, load_origins
 from wonderlust.planner import (
     BUDGET_DISTANCE_KM, COMPANIONS, CRITERIA, FIT_SCORE, MAX_TOTAL, MONTHS, REACH_KM,
-    TYPE_SCORE, VACATION_TYPES, Preferences, budget_score, in_reach, language_score,
-    month_weather_score, recommend, season_score, type_score,
+    TYPE_SCORE, VACATION_TYPES, Preferences, budget_score, language_score,
+    month_weather_score, recommend, route, season_score, type_score,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 DESTS = load_destinations()
-HUBS = load_country_hubs()
+ORIGINS = load_origins()
+UK = ORIGINS["United Kingdom"]
 BY_NAME = {d.name: d for d in DESTS}
 
 
 def prefs(**kw):
-    base = dict(trip_length="long", hub="LHR", priorities=("type", "season"),
+    base = dict(trip_length="long", origin=UK, priorities=("type", "season"),
                 types=("Gastronomy", "Cultural Immersion"), season="mild")
     base.update(kw)
     return Preferences(**base)
@@ -67,8 +68,33 @@ def test_climate_is_plausible():
     assert seville[MONTHS.index("July")] > seville[MONTHS.index("January")] + 15
 
 
-def test_each_country_has_one_hub():
-    assert len(HUBS) == 196 and set(HUBS.values()) == {"BOS", "LHR", "IST", "SIN"}
+def test_every_country_has_a_main_airport_and_a_hub():
+    assert len(ORIGINS) == 196
+    hubs = {o.hub.iata for o in ORIGINS.values()}
+    assert {"LHR", "AMS", "DXB", "JFK", "SIN"} <= hubs
+    assert ORIGINS["Netherlands"].main.iata == "AMS"
+    assert ORIGINS["United States"].main.iata == "JFK"
+    assert ORIGINS["Turkey"].main.iata == "IST"
+
+
+@pytest.mark.parametrize("country, place, kind, airport", [
+    ("United States", "Las Vegas", "domestic", "JFK"),
+    ("United States", "Cancun", "continental", "JFK"),
+    ("United Kingdom", "Edinburgh", "domestic", "LHR"),
+    ("United Kingdom", "Paris", "continental", "LHR"),
+    ("United Kingdom", "Tokyo", "long-haul", "LHR"),
+    ("India", "Goa", "domestic", "BOM"),
+    ("Kenya", "Zanzibar", "continental", "NBO"),
+    ("Kenya", "Rome", "long-haul", "ADD"),
+])
+def test_routes_follow_the_rules(country, place, kind, airport):
+    r = route(BY_NAME[place], ORIGINS[country])
+    assert (r.kind, r.airport.iata) == (kind, airport)
+
+
+def test_flight_distances_are_about_right():
+    assert 330 < route(BY_NAME["Paris"], UK).km < 380
+    assert 9_400 < route(BY_NAME["Tokyo"], UK).km < 9_700
 
 
 @pytest.mark.parametrize("typed, expected", [
@@ -76,7 +102,7 @@ def test_each_country_has_one_hub():
     ("usa", "United States"), ("narnia", None),
 ])
 def test_country_matching_is_forgiving(typed, expected):
-    assert find_country(typed, HUBS) == expected
+    assert find_country(typed, ORIGINS) == expected
 
 
 def test_language_menu_puts_common_languages_first():
@@ -88,11 +114,11 @@ def test_language_menu_puts_common_languages_first():
 # ------------------------------------------------------------- scorers ----
 
 def test_trip_length_caps_flight_distance():
-    weekend = [d for d in DESTS if in_reach(d, "LHR", "weekend")]
-    assert weekend and all(d.km_from["LHR"] <= REACH_KM["weekend"] for d in weekend)
-    assert len([d for d in DESTS if in_reach(d, "LHR", "long")]) == 300
-    names = {r.name for r in recommend(DESTS, prefs(trip_length="weekend"))}
+    weekend = recommend(DESTS, prefs(trip_length="weekend"))
+    assert weekend and all(r.route.km <= REACH_KM["weekend"] for r in weekend)
+    names = {r.name for r in weekend}
     assert "Paris" in names and "Bora Bora" not in names
+    assert len(recommend(DESTS, prefs(trip_length="long"))) == 300
 
 
 def test_vacation_type_scores():
@@ -106,16 +132,17 @@ def test_vacation_type_scores():
 
 def test_budget_prefers_near_and_cheap_and_flexible_ignores_cost():
     near_cheap, far_dear = BY_NAME["Marrakech"], BY_NAME["Bora Bora"]
-    assert budget_score(near_cheap, "LHR", "tight") > budget_score(far_dear, "LHR", "tight")
-    assert budget_score(far_dear, "LHR", "moderate") >= 0.5
-    assert budget_score(near_cheap, "LHR", "flexible") == budget_score(far_dear, "LHR", "flexible") == 1
+    near, far = route(near_cheap, UK).km, route(far_dear, UK).km
+    assert budget_score(near_cheap, near, "tight") > budget_score(far_dear, far, "tight")
+    assert budget_score(far_dear, far, "moderate") >= 0.5
+    assert budget_score(near_cheap, near, "flexible") == budget_score(far_dear, far, "flexible") == 1
     assert BUDGET_DISTANCE_KM["tight"] < BUDGET_DISTANCE_KM["moderate"]
 
 
 def test_unknown_price_is_neutral_not_penalised():
     havana = BY_NAME["Havana"]
     assert havana.price_level is None
-    assert 0 < budget_score(havana, "BOS", "tight") < 1
+    assert 0 < budget_score(havana, 2_000, "tight") < 1
 
 
 def test_weather_bands():
@@ -211,7 +238,7 @@ def test_every_flowchart_path_gives_an_answer(first, second, months, companions,
 @pytest.mark.parametrize("bad", [
     dict(priorities=("type", "type")),
     dict(types=("Wellness", "Wellness")),
-    dict(hub="XXX"),
+    dict(origin="LHR"),
     dict(trip_length="fortnight"),
     dict(priorities=("budget", "type"), budget="cheap"),
     dict(season="warm"),

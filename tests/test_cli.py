@@ -1,8 +1,8 @@
 from wonderlust.cli import Conversation
-from wonderlust.data import load_country_hubs, load_destinations
+from wonderlust.data import load_destinations, load_origins
 
 DESTS = load_destinations()
-HUBS = load_country_hubs()
+ORIGINS = load_origins()
 
 
 def run(answers):
@@ -13,19 +13,20 @@ def run(answers):
         lines.append(prompt)
         return next(answers)
 
-    choice = Conversation(ask=ask, say=lines.append).run(DESTS, HUBS)
+    choice = Conversation(ask=ask, say=lines.append).run(DESTS, ORIGINS)
     return choice, "\n".join(map(str, lines))
 
 
 def test_language_then_type_path():
     choice, out = run(["no", "2", "United Kingdom", "4", "Spanish", "1", "e", "d", "2", "1"])
-    assert "London Heathrow" in out and "speaks Spanish" in out
+    assert "(LHR)" in out and "speaks Spanish" in out
+    assert out.count("km from") == 5           # top five only
     assert choice is not None and "Wonderful choice!" in out
 
 
 def test_budget_and_season_with_a_month():
     choice, out = run(["yes", "jul, aug", "1", "usa", "2", "1", "3", "1", "4", "1"])
-    assert "Boston Logan" in out
+    assert "(JFK)" in out
     assert "Jan" not in out              # suggestions only come from July and August
     assert choice is not None
 

@@ -1,4 +1,4 @@
-import { MONTHS, VACATION_TYPES, HUBS, REACH_KM, MAX_TOTAL, recommend } from "./planner.js";
+import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, recommend } from "./planner.js";
 
 const $ = id => document.getElementById(id);
 const PRIORITY_LABEL = { type: "how I spend my days", budget: "keeping costs down",
@@ -10,7 +10,7 @@ const DAYS = { "Luxury Escape": "being pampered", "Wellness": "slowing down",
   "Nature Retreat": "out in the wild" };
 const FIT_LABEL = { 1: "Great", 2: "Good", 3: "Less suited" };
 const WHO = { solo: "on your own", romance: "for couples", family: "for families", friends: "with friends" };
-const SHOW = 12;
+const SHOW = 5;
 
 const norm = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/-/g, " ").trim().replace(/\s+/g, " ");
 const ALIASES = { uk: "United Kingdom", "great britain": "United Kingdom", britain: "United Kingdom",
@@ -112,9 +112,17 @@ function syncQuestions() {
   const country = findCountry($("country").value);
   const typed = $("country").value.trim();
   const reach = REACH_KM[$("length").value];
-  $("hub-note").textContent = country
-    ? `You'd fly from ${HUBS[countries[country]]}${reach ? `, and ${$("length").selectedOptions[0].textContent} reaches places up to ${reach.toLocaleString("en-GB")} km away` : ", and anywhere is in reach"}.`
-    : typed ? "I can't find that country yet. Keep typing, or pick one from the list." : "";
+  let note = "";
+  if (country) {
+    const o = countries[country];
+    note = o.main.iata === o.hub.iata
+      ? `You'd fly from ${o.main.name}`
+      : `You'd fly from ${o.main.name} for trips nearby, and ${o.hub.name} for long-haul`;
+    note += reach ? `. ${$("length").selectedOptions[0].textContent[0].toUpperCase()}${$("length").selectedOptions[0].textContent.slice(1)} reaches places up to ${reach.toLocaleString("en-GB")} km away.` : ". Anywhere is in reach.";
+  } else if (typed) {
+    note = "I can't find that country yet. Keep typing, or pick one from the list.";
+  }
+  $("hub-note").textContent = note;
 }
 
 function readPrefs() {
@@ -123,7 +131,7 @@ function readPrefs() {
   const first = $("first").value, second = $("second").value;
   if (!first) return { missing: "The ending depends on what you care about most." };
   if (!second) return { missing: "Now, what matters to you second?" };
-  return { prefs: { tripLength: $("length").value, hub: countries[country], priorities: [first, second],
+  return { prefs: { tripLength: $("length").value, origin: countries[country], priorities: [first, second],
     months: [...months], types: [$("type1").value, $("type2").value],
     budget: $("budget").value, season: $("season").value, language: $("language").value,
     companions: $("companions").value } };
@@ -153,10 +161,14 @@ function postcard(r, p) {
   }
   top.append(names, price);
 
-  const t1 = DAYS[d.types[0]], t2 = DAYS[d.types[1]];
-  const days = el("p", "pc-days", `${t1[0].toUpperCase()}${t1.slice(1)}, with some ${t2} too.`);
+  const days = el("ol", "pc-days");
+  for (const t of d.types) {
+    const words = DAYS[t];
+    days.append(el("li", null, `${words[0].toUpperCase()}${words.slice(1)}`));
+  }
 
-  const facts = [`${r.kmFromHub.toLocaleString("en-GB")} km from ${p.hub}.`];
+  const flight = `${r.route.km.toLocaleString("en-GB")} km from ${r.route.airport.iata}`;
+  const facts = [r.route.kind === "domestic" ? `Domestic flight, ${flight}.` : `${flight[0].toUpperCase()}${flight.slice(1)}.`];
   const warmth = r.bestMonths.length ? r.bestMonths : (p.months.length ? p.months : MONTHS);
   const avg = warmth.reduce((t, m) => t + d.temp[MONTHS.indexOf(m)], 0) / warmth.length;
   const when = r.bestMonths.length && r.bestMonths.length < 12 ? ` in ${r.bestMonths.length > 3 ? "its best months" : r.bestMonths.map(m => m.slice(0, 3)).join(", ")}` : "";

@@ -1,197 +1,197 @@
-country,hub,km_to_hub
-Afghanistan,IST,3591
-Albania,IST,746
-Algeria,LHR,1662
-Andorra,LHR,1008
-Angola,IST,5794
-Antigua and Barbuda,BOS,2939
-Argentina,BOS,8656
-Armenia,IST,1332
-Australia,SIN,6206
-Austria,IST,1243
-Azerbaijan,IST,1777
-Bahamas,BOS,2010
-Bahrain,IST,2608
-Bangladesh,SIN,2884
-Barbados,BOS,3434
-Belarus,IST,1407
-Belgium,LHR,342
-Belize,BOS,3261
-Benin,IST,4653
-Bhutan,SIN,3280
-Bolivia,BOS,6853
-Bosnia and Herzegovina,IST,897
-Botswana,IST,7337
-Brazil,BOS,6884
-Brunei,SIN,1277
-Bulgaria,IST,476
-Burkina Faso,LHR,4349
-Burundi,IST,4972
-Cambodia,SIN,1139
-Cameroon,IST,4501
-Canada,BOS,506
-Cape Verde,LHR,4553
-Central African Republic,IST,4229
-Chad,IST,3507
-Chile,BOS,8431
-China,SIN,4466
-Colombia,BOS,4209
-Comoros,IST,6076
-Congo,IST,5245
-Costa Rica,BOS,3825
-Croatia,IST,1145
-Cuba,BOS,2383
-Cyprus,IST,788
-Czech Republic,LHR,1055
-Democratic Republic of the Congo,IST,5251
-Denmark,LHR,976
-Djibouti,IST,3587
-Dominica,BOS,3147
-Dominican Republic,BOS,2659
-Ecuador,BOS,4796
-Egypt,IST,1267
-El Salvador,BOS,3636
-Equatorial Guinea,IST,4765
-Eritrea,IST,3046
-Estonia,LHR,1804
-Ethiopia,IST,3718
-Fiji,SIN,8414
-Finland,LHR,1840
-France,LHR,353
-Gabon,IST,4943
-Gambia,LHR,4468
-Georgia,IST,1339
-Germany,LHR,955
-Ghana,IST,4901
-Greece,IST,565
-Grenada,BOS,3488
-Guatemala,BOS,3605
-Guinea,LHR,4816
-Guinea-Bissau,LHR,4612
-Guyana,BOS,4151
-Haiti,BOS,2652
-Holy See,IST,1355
-Honduras,BOS,3508
-Hungary,IST,1035
-Iceland,LHR,1878
-India,SIN,4155
-Indonesia,SIN,900
-Iran,IST,2061
-Iraq,IST,1637
-Ireland,LHR,444
-Israel,IST,1204
-Italy,IST,1350
-Ivory Coast,LHR,4985
-Jamaica,BOS,2764
-Japan,SIN,5302
-Jordan,IST,1218
-Kazakhstan,IST,3409
-Kenya,IST,4802
-Kiribati,SIN,7668
-Kuwait,IST,2181
-Kyrgyzstan,IST,3740
-Laos,SIN,1852
-Latvia,LHR,1698
-Lebanon,IST,1013
-Lesotho,IST,7851
-Liberia,LHR,5112
-Libya,IST,1662
-Liechtenstein,LHR,868
-Lithuania,IST,1513
-Luxembourg,LHR,509
-Madagascar,SIN,6562
-Malawi,IST,6164
-Malaysia,SIN,323
-Maldives,SIN,3399
-Mali,LHR,4374
-Malta,IST,1372
-Marshall Islands,SIN,7494
-Mauritania,LHR,3955
-Mauritius,SIN,5601
-Mexico,BOS,3669
-Micronesia,SIN,6036
-Moldova,IST,638
-Monaco,LHR,1042
-Mongolia,SIN,5183
-Montenegro,IST,796
-Morocco,LHR,2008
-Mozambique,IST,7487
-Myanmar,SIN,2216
-Namibia,IST,7200
-Nauru,SIN,7001
-Nepal,SIN,3539
-Netherlands,LHR,380
-New Zealand,SIN,8519
-Nicaragua,BOS,3670
-Niger,IST,4022
-Nigeria,IST,4147
-North Korea,SIN,4736
-North Macedonia,IST,613
-Norway,LHR,1169
-Oman,IST,3381
-Pakistan,IST,3952
-Palau,SIN,3443
-Palestine State,IST,1203
-Panama,BOS,3803
-Papua New Guinea,SIN,4929
-Paraguay,BOS,7647
-Peru,BOS,6081
-Philippines,SIN,2377
-Poland,IST,1351
-Portugal,LHR,1570
-Qatar,IST,2750
-Romania,IST,412
-Russia,IST,1734
-Rwanda,IST,4808
-Saint Kitts and Nevis,BOS,2896
-Saint Lucia,BOS,3298
-Saint Vincent and the Grenadines,BOS,3382
-Samoa,SIN,9423
-San Marino,LHR,1275
-Sao Tome and Principe,IST,5062
-Saudi Arabia,IST,2482
-Senegal,LHR,4361
-Serbia,IST,779
-Seychelles,SIN,5433
-Sierra Leone,LHR,4920
-Singapore,SIN,18
-Slovakia,IST,1194
-Slovenia,LHR,1248
-Solomon Islands,SIN,6311
-Somalia,IST,4669
-South Africa,IST,7453
-South Korea,SIN,4662
-South Sudan,IST,4060
-Spain,LHR,1254
-Sri Lanka,SIN,2747
-Sudan,IST,2883
-Suriname,BOS,4349
-Swaziland,IST,7520
-Sweden,LHR,1452
-Switzerland,LHR,762
-Syria,IST,1090
-Taiwan,SIN,3237
-Tajikistan,IST,3398
-Tanzania,IST,5324
-Thailand,SIN,1430
-Timor-Leste,SIN,2634
-Togo,IST,4765
-Tonga,SIN,9110
-Trinidad and Tobago,BOS,3643
-Tunisia,IST,1676
-Turkey,IST,378
-Turkmenistan,IST,2552
-Tuvalu,SIN,8404
-Uganda,IST,4571
-Ukraine,IST,1030
-United Arab Emirates,IST,3019
-United Kingdom,LHR,23
-United States,BOS,638
-Uruguay,BOS,8723
-Uzbekistan,IST,3350
-Vanuatu,SIN,7349
-Venezuela,BOS,3567
-Vietnam,SIN,2195
-Yemen,IST,3243
-Zambia,IST,6303
-Zimbabwe,IST,6576
+country,country_code,continent,main_airport,hub
+Afghanistan,AF,AS,KBL,DEL
+Albania,AL,EU,TIA,FCO
+Algeria,DZ,AF,ALG,MAD
+Andorra,AD,EU,GRO,MAD
+Angola,AO,AF,NBJ,JNB
+Antigua and Barbuda,AG,NA,ANU,BOG
+Argentina,AR,SA,EZE,GRU
+Armenia,AM,AS,EVN,IST
+Australia,AU,OC,SYD,SYD
+Austria,AT,EU,VIE,MUC
+Azerbaijan,AZ,AS,GYD,DOH
+Bahamas,BS,NA,NAS,ATL
+Bahrain,BH,AS,BAH,DOH
+Bangladesh,BD,AS,DAC,DEL
+Barbados,BB,NA,BGI,BOG
+Belarus,BY,EU,MSQ,MUC
+Belgium,BE,EU,BRU,AMS
+Belize,BZ,NA,BZE,MEX
+Benin,BJ,AF,COO,MAD
+Bhutan,BT,AS,PBH,DEL
+Bolivia,BO,SA,LPB,GRU
+Bosnia and Herzegovina,BA,EU,SJJ,FCO
+Botswana,BW,AF,GBE,JNB
+Brazil,BR,SA,GRU,GRU
+Brunei,BN,AS,BWN,SIN
+Bulgaria,BG,EU,SOF,IST
+Burkina Faso,BF,AF,OUA,MAD
+Burundi,BI,AF,BJM,ADD
+Cambodia,KH,AS,KTI,BKK
+Cameroon,CM,AF,DLA,ADD
+Canada,CA,NA,YYZ,YYZ
+Cape Verde,CV,AF,RAI,MAD
+Central African Republic,CF,AF,BGF,ADD
+Chad,TD,AF,NDJ,CAI
+Chile,CL,SA,SCL,GRU
+China,CN,AS,PVG,PVG
+Colombia,CO,SA,BOG,BOG
+Comoros,KM,AF,HAH,JNB
+Congo,CG,AF,BZV,JNB
+Costa Rica,CR,NA,SJO,BOG
+Croatia,HR,EU,ZAG,MUC
+Cuba,CU,NA,HAV,ATL
+Cyprus,CY,EU,LCA,CAI
+Czech Republic,CZ,EU,PRG,MUC
+Democratic Republic of the Congo,CD,AF,FIH,JNB
+Denmark,DK,EU,CPH,AMS
+Djibouti,DJ,AF,JIB,ADD
+Dominica,DM,NA,DCF,BOG
+Dominican Republic,DO,NA,SDQ,BOG
+Ecuador,EC,SA,UIO,BOG
+Egypt,EG,AF,CAI,CAI
+El Salvador,SV,NA,SAL,MEX
+Equatorial Guinea,GQ,AF,BSG,ADD
+Eritrea,ER,AF,ASM,ADD
+Estonia,EE,EU,TLL,FRA
+Ethiopia,ET,AF,ADD,ADD
+Fiji,FJ,OC,NAN,SYD
+Finland,FI,EU,HEL,AMS
+France,FR,EU,CDG,CDG
+Gabon,GA,AF,LBV,ADD
+Gambia,GM,AF,BJL,MAD
+Georgia,GE,AS,TBS,IST
+Germany,DE,EU,BER,FRA
+Ghana,GH,AF,ACC,MAD
+Greece,GR,EU,ATH,IST
+Grenada,GD,NA,GND,BOG
+Guatemala,GT,NA,GUA,MEX
+Guinea,GN,AF,CKY,MAD
+Guinea-Bissau,GW,AF,OXB,MAD
+Guyana,GY,SA,GEO,BOG
+Haiti,HT,NA,PAP,BOG
+Holy See,VA,EU,CIA,FCO
+Honduras,HN,NA,XPL,MEX
+Hungary,HU,EU,BUD,MUC
+Iceland,IS,EU,KEF,LHR
+India,IN,AS,BOM,BOM
+Indonesia,ID,AS,CGK,SIN
+Iran,IR,AS,IKA,DOH
+Iraq,IQ,AS,BGW,DOH
+Ireland,IE,EU,DUB,LHR
+Israel,IL,AS,TLV,CAI
+Italy,IT,EU,FCO,FCO
+Ivory Coast,CI,AF,ABJ,MAD
+Jamaica,JM,NA,KIN,BOG
+Japan,JP,AS,HND,HND
+Jordan,JO,AS,AMM,CAI
+Kazakhstan,KZ,AS,ALA,DEL
+Kenya,KE,AF,NBO,ADD
+Kiribati,KI,OC,TRW,SYD
+Kuwait,KW,AS,KWI,DOH
+Kyrgyzstan,KG,AS,BSZ,DEL
+Laos,LA,AS,VTE,BKK
+Latvia,LV,EU,RIX,MUC
+Lebanon,LB,AS,BEY,CAI
+Lesotho,LS,AF,MSU,JNB
+Liberia,LR,AF,ROB,MAD
+Libya,LY,AF,MJI,FCO
+Liechtenstein,LI,EU,FDH,MUC
+Lithuania,LT,EU,KUN,MUC
+Luxembourg,LU,EU,LUX,FRA
+Madagascar,MG,AF,TNR,JNB
+Malawi,MW,AF,LLW,JNB
+Malaysia,MY,AS,KUL,KUL
+Maldives,MV,AS,MLE,BOM
+Mali,ML,AF,BKO,MAD
+Malta,MT,EU,MLA,FCO
+Marshall Islands,MH,OC,MAJ,HND
+Mauritania,MR,AF,NKC,MAD
+Mauritius,MU,AF,MRU,JNB
+Mexico,MX,NA,MEX,MEX
+Micronesia,FM,OC,TKK,HND
+Moldova,MD,EU,RMO,IST
+Monaco,MC,EU,NCE,FCO
+Mongolia,MN,AS,UBN,PEK
+Montenegro,ME,EU,TGD,FCO
+Morocco,MA,AF,CMN,MAD
+Mozambique,MZ,AF,MPM,JNB
+Myanmar,MM,AS,RGN,BKK
+Namibia,NA,AF,WDH,JNB
+Nauru,NR,OC,INU,SYD
+Nepal,NP,AS,KTM,DEL
+Netherlands,NL,EU,AMS,AMS
+New Zealand,NZ,OC,AKL,SYD
+Nicaragua,NI,NA,MGA,BOG
+Niger,NE,AF,NIM,MAD
+Nigeria,NG,AF,LOS,MAD
+North Korea,KP,AS,FNJ,ICN
+North Macedonia,MK,EU,SKP,IST
+Norway,NO,EU,OSL,AMS
+Oman,OM,AS,MCT,DXB
+Pakistan,PK,AS,LHE,DEL
+Palau,PW,OC,ROR,HKG
+Palestine State,PS,AS,AMM,CAI
+Panama,PA,NA,PTY,BOG
+Papua New Guinea,PG,OC,POM,SYD
+Paraguay,PY,SA,ASU,GRU
+Peru,PE,SA,LIM,BOG
+Philippines,PH,AS,MNL,HKG
+Poland,PL,EU,WAW,MUC
+Portugal,PT,EU,LIS,MAD
+Qatar,QA,AS,DOH,DOH
+Romania,RO,EU,OTP,IST
+Russia,RU,EU,SVO,IST
+Rwanda,RW,AF,KGL,ADD
+Saint Kitts and Nevis,KN,NA,SKB,BOG
+Saint Lucia,LC,NA,UVF,BOG
+Saint Vincent and the Grenadines,VC,NA,SVD,BOG
+Samoa,WS,OC,APW,SYD
+San Marino,SM,EU,RMI,FCO
+Sao Tome and Principe,ST,AF,TMS,ADD
+Saudi Arabia,SA,AS,JED,CAI
+Senegal,SN,AF,DSS,MAD
+Serbia,RS,EU,BEG,FCO
+Seychelles,SC,AF,SEZ,ADD
+Sierra Leone,SL,AF,FNA,MAD
+Singapore,SG,AS,SIN,SIN
+Slovakia,SK,EU,BTS,MUC
+Slovenia,SI,EU,LJU,MUC
+Solomon Islands,SB,OC,HIR,SYD
+Somalia,SO,AF,MGQ,ADD
+South Africa,ZA,AF,JNB,JNB
+South Korea,KR,AS,ICN,ICN
+South Sudan,SS,AF,JUB,ADD
+Spain,ES,EU,MAD,MAD
+Sri Lanka,LK,AS,CMB,BOM
+Sudan,SD,AF,KRT,ADD
+Suriname,SR,SA,PBM,BOG
+Swaziland,SZ,AF,SHO,JNB
+Sweden,SE,EU,ARN,AMS
+Switzerland,CH,EU,ZRH,MUC
+Syria,SY,AS,ALP,CAI
+Taiwan,TW,AS,TPE,PVG
+Tajikistan,TJ,AS,DYU,DEL
+Tanzania,TZ,AF,DAR,ADD
+Thailand,TH,AS,BKK,BKK
+Timor-Leste,TL,OC,DIL,SIN
+Togo,TG,AF,LFW,MAD
+Tonga,TO,OC,TBU,SYD
+Trinidad and Tobago,TT,NA,POS,BOG
+Tunisia,TN,AF,TUN,FCO
+Turkey,TR,AS,IST,IST
+Turkmenistan,TM,AS,ASB,DXB
+Tuvalu,TV,OC,FUN,SYD
+Uganda,UG,AF,EBB,ADD
+Ukraine,UA,EU,RMO,IST
+United Arab Emirates,AE,AS,DXB,DXB
+United Kingdom,GB,EU,LHR,LHR
+United States,US,NA,JFK,JFK
+Uruguay,UY,SA,MVD,GRU
+Uzbekistan,UZ,AS,TAS,DEL
+Vanuatu,VU,OC,VLI,SYD
+Venezuela,VE,SA,CCS,BOG
+Vietnam,VN,AS,SGN,BKK
+Yemen,YE,AS,SAH,ADD
+Zambia,ZM,AF,LUN,JNB
+Zimbabwe,ZW,AF,HRE,JNB

@@ -15,7 +15,6 @@ Run:  python scripts/build_dataset.py     (needs openpyxl, geonamescache, pycoun
 """
 
 import csv
-import math
 from pathlib import Path
 
 import geonamescache
@@ -26,8 +25,6 @@ import companion_fit as cf
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-HUBS = {"BOS": (42.3656, -71.0096), "LHR": (51.4700, -0.4543),
-        "IST": (41.2753, 28.7519), "SIN": (1.3644, 103.9915)}
 COMPANIONS = ["romance", "family", "friends"]
 FIT_WORD = {"Great": 1, "Good": 2, "Less suited": 3}
 
@@ -88,13 +85,6 @@ def country_languages(gc):
     return out
 
 
-def haversine_km(a, b):
-    lat1, lon1, lat2, lon2 = map(math.radians, (*a, *b))
-    h = (math.sin((lat2 - lat1) / 2) ** 2
-         + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2)
-    return 2 * 6371 * math.asin(math.sqrt(h))
-
-
 def main():
     places = list(csv.DictReader(open(DATA / "places.csv", encoding="utf-8")))
     prices = {r["iso2"]: r for r in csv.DictReader(open(DATA / "sources" / "price_level.csv", encoding="utf-8"))}
@@ -110,6 +100,7 @@ def main():
 
     gc = geonamescache.GeonamesCache()
     langs = country_languages(gc)
+    continent = {c["iso"]: c["continentcode"] for c in gc.get_countries().values()}
     cities = cf.big_cities()
 
     rows = []
@@ -122,15 +113,14 @@ def main():
         price = prices.get(p["country_code"])
         price_level = round(float(price["price_level_index"]), 1) if price else None
         remote = cf.is_remote(p, cities)
-        latlon = (float(p["lat"]), float(p["lon"]))
         rows.append({
-            "destination": name, "country_code": p["country_code"], "located_at": p["located_at"],
+            "destination": name, "country_code": p["country_code"],
+            "continent": continent[p["country_code"]], "located_at": p["located_at"],
             "lat": p["lat"], "lon": p["lon"], "type_1": t1, "type_2": t2,
             "price_level_index": price_level if price_level is not None else "",
             "price_year": price["year"] if price else "",
             "languages": "|".join(LANGUAGE_OVERRIDES.get(name, langs.get(p["country_code"], []))),
             "remote": int(remote), "town_population": p["town_population"],
-            **{f"km_from_{h}": round(haversine_km(latlon, c)) for h, c in HUBS.items()},
             "added": p["added"],
             "_scores": {c: cf.score(c, name, t1, t2, remote, price_level) for c in [*COMPANIONS, "solo"]},
         })
@@ -162,10 +152,9 @@ def main():
         r["fit_source"] = "Rae 2024 (solo by rule)" if r["destination"] in rae else "rules"
         del r["_scores"]
 
-    cols = ["destination", "country_code", "located_at", "lat", "lon", "type_1", "type_2",
+    cols = ["destination", "country_code", "continent", "located_at", "lat", "lon", "type_1", "type_2",
             "romance_fit", "family_fit", "friends_fit", "solo_fit", "fit_source",
-            "price_level_index", "price_year", "languages", "remote", "town_population",
-            "km_from_BOS", "km_from_LHR", "km_from_IST", "km_from_SIN", "added"]
+            "price_level_index", "price_year", "languages", "remote", "town_population", "added"]
     with open(DATA / "destinations.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()

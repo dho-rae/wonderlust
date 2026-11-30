@@ -7,10 +7,10 @@ input and print are passed in so the tests can drive a whole conversation.
 
 from __future__ import annotations
 
-from .data import all_languages, find_country, load_country_hubs, load_destinations
+from .data import all_languages, find_country, load_destinations, load_origins
 import re
 
-from .planner import HUBS, MONTHS, VACATION_TYPES, Preferences, price_band, recommend
+from .planner import MONTHS, VACATION_TYPES, Preferences, price_band, recommend
 
 CRITERIA_MENU = {"1": ("type", "Vacation Type"), "2": ("budget", "Low Budget"),
                  "3": ("season", "Travel Season"), "4": ("language", "Language")}
@@ -18,7 +18,7 @@ FIT_WORD = {1: "great", 2: "good", 3: "less suited"}
 WHO_FOR = {"solo": "on your own", "romance": "for couples", "family": "for families",
            "friends": "for friends"}
 SORRY = "Sorry, I didn't quite catch that."
-SHOW_TOP = 10
+SHOW_TOP = 5
 
 
 class Conversation:
@@ -54,13 +54,17 @@ class Conversation:
         return self.choose("How long is the trip? (1. Weekend / 2. One week / 3. Two weeks or more): ",
                            {"1": "weekend", "2": "week", "3": "long"})
 
-    def hub(self, country_hubs):
+    def origin(self, origins):
         while True:
-            country = find_country(self.ask("Where will you be flying from? "), country_hubs)
+            country = find_country(self.ask("Where will you be flying from? "), origins)
             if country:
-                hub = country_hubs[country]
-                self.say(f"I recommend flying from {HUBS[hub]} ({hub}).")
-                return hub
+                o = origins[country]
+                if o.main == o.hub:
+                    self.say(f"I recommend flying from {o.main.name} ({o.main.iata}).")
+                else:
+                    self.say(f"I recommend flying from {o.main.name} ({o.main.iata}) for trips nearby, "
+                             f"and {o.hub.name} ({o.hub.iata}) for long-haul.")
+                return o
             self.say("Sorry, I couldn't find that country. Could you check the spelling?")
 
     def priority(self, ordinal, exclude=None):
@@ -100,17 +104,17 @@ class Conversation:
 
     # --- the whole flow ---------------------------------------------------
 
-    def run(self, destinations=None, country_hubs=None):
+    def run(self, destinations=None, origins=None):
         destinations = destinations or load_destinations()
-        country_hubs = country_hubs or load_country_hubs()
+        origins = origins or load_origins()
         languages = all_languages(destinations)
 
         self.say("Let's find your dream vacation spot together!")
         months = self.travel_months()
         trip = self.trip_length()
-        hub = self.hub(country_hubs)
+        origin = self.origin(origins)
         first = self.priority("utmost")
-        prefs = Preferences(trip_length=trip, hub=hub, priorities=(first, first), months=months)
+        prefs = Preferences(trip_length=trip, origin=origin, priorities=(first, first), months=months)
         self._branch(first, prefs, languages)
         self.say("Interesting...")
         second = self.priority("secondary", exclude=first)
@@ -144,7 +148,7 @@ class Conversation:
     def describe(r, prefs) -> str:
         d = r.destination
         parts = [f"{d.name} {price_band(d)}".rstrip() + f": {d.types[0]} and {d.types[1].lower()}",
-                 f"{r.km_from_hub:,} km from {prefs.hub}",
+                 f"{r.route.km:,} km from {r.route.airport.iata}",
                  f"{FIT_WORD[d.fit[prefs.companions]]} {WHO_FOR[prefs.companions]}"]
         if "language" in prefs.priorities and prefs.language in d.languages:
             parts.append(f"speaks {prefs.language}")
