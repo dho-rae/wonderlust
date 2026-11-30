@@ -132,49 +132,55 @@ input.fill::-webkit-calendar-picker-indicator { display: none !important; }
   background: var(--card);
   color: var(--ink);
   border-radius: 6px;
-  padding: 1.15rem 1.2rem 1rem;
+  overflow: hidden;
   display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 0.55rem;
+  grid-template-rows: auto auto 1fr auto auto;
   box-shadow: 0 1px 0 rgba(30, 42, 50, 0.25), 0 12px 24px -14px rgba(30, 42, 50, 0.6);
 }
 .postcard[aria-current="true"] { outline: 4px solid var(--sun); }
 
-.postcard header { display: flex; justify-content: space-between; align-items: start; gap: 0.75rem; }
-.postcard h3 { font: 400 1.6rem/1.1 var(--story); margin: 0; }
+/* The band takes the colour of the place's main trip type. */
+.pc-top {
+  background: var(--t, #E6EBEE);
+  padding: 0.9rem 1.1rem 0.8rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.75rem;
+  align-items: start;
+}
+.pc-top h3 { font: 400 1.6rem/1.1 var(--story); margin: 0; }
+.pc-top .country { margin: 0.15rem 0 0; font: 600 0.85rem/1.2 var(--ui); color: rgba(30, 42, 50, 0.75); }
+.price { font: 800 1rem/1 var(--ui); letter-spacing: 0.06em; color: var(--ink); text-align: right; padding-top: 0.3rem; }
+.price .rest { color: rgba(30, 42, 50, 0.25); }
+.t-luxury { --t: #F5D98A; }
+.t-wellness { --t: #BFE5D8; }
+.t-urban { --t: #D2C6F3; }
+.t-gastronomy { --t: #F8C9A6; }
+.t-culture { --t: #F4BCCB; }
+.t-adventure { --t: #F2A99E; }
+.t-nature { --t: #BEDDB0; }
+
+.pc-days { margin: 0; padding: 0.8rem 1.1rem 0; font: 400 1.05rem/1.4 var(--story); }
+.facts { margin: 0; padding: 0.45rem 1.1rem 0; font-size: 0.9rem; color: var(--muted); }
+.pc-foot { padding: 0.7rem 1.1rem 1rem; display: grid; gap: 0.45rem; }
+.pc-foot .row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.match { font: 600 0.8rem/1 var(--ui); color: var(--muted); margin: 0; }
+.match b { color: var(--ink); }
 
 .stamp {
-  flex: none;
   font: 600 0.85rem/1 var(--ui);
   color: var(--ink);
   background: #fff;
   border: 2px dashed var(--ink);
   border-radius: 4px;
-  padding: 0.55rem 0.7rem;
-  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  min-height: 40px;
   cursor: pointer;
 }
 .stamp:hover { background: var(--sun); border-style: solid; }
 .stamp:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .postcard[aria-current="true"] .stamp { background: var(--sun); border-style: solid; }
-
-.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
-.chips li {
-  font: 600 0.8rem/1 var(--ui);
-  padding: 0.35rem 0.55rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--c) 45%, #fff);
-  color: var(--ink);
-}
-.chips .mint { --c: var(--mint); }
-.chips .sky { --c: var(--sky); }
-.chips .lilac { --c: var(--lilac); }
-
-.facts { margin: 0; font-size: 0.92rem; color: var(--muted); }
-.match { font: 600 0.8rem/1 var(--ui); color: var(--muted); margin: 0; }
-.match b { color: var(--ink); }
-.chips .sun { --c: var(--sun); }
-.chips .pink { --c: var(--pink); }
+.note { margin: 0; font-size: 0.85rem; color: var(--muted); }
 
 .ribbon {
   display: grid;
@@ -222,3 +228,26 @@ footer a { color: #fff; }
   .postcard:nth-child(n+4) { animation-delay: 120ms; }
   @keyframes land { from { opacity: 0; transform: translateY(10px) rotate(-1deg); } }
 }
+
+/* ---- month picker -------------------------------------------------- */
+.picker { position: relative; display: inline-block; }
+button.fill { cursor: pointer; text-align: left; padding-right: 0.95em;
+  background-image: linear-gradient(45deg, transparent 50%, var(--c) 50%), linear-gradient(135deg, var(--c) 50%, transparent 50%);
+  background-position: calc(100% - 0.45em) 58%, calc(100% - 0.2em) 58%;
+  background-size: 0.25em 0.25em; background-repeat: no-repeat; }
+.month-panel {
+  position: absolute; z-index: 5; top: calc(100% + 0.5rem); left: 0;
+  width: min(22rem, 86vw);
+  background: #fff; color: var(--ink); border-radius: 8px; padding: 0.9rem;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55);
+  font: 400 1rem/1.3 var(--ui);
+}
+.month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+.month-grid button {
+  font: 600 0.95rem/1 var(--ui); min-height: 44px; border-radius: 6px; cursor: pointer;
+  border: 1.5px solid #CBD3D8; background: #fff; color: var(--ink);
+}
+.month-grid button[aria-pressed="true"] { background: var(--sun); border-color: #C9A43A; }
+.month-grid button:focus-visible, .month-actions button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.month-actions { display: flex; justify-content: space-between; margin-top: 0.7rem; }
+.month-actions button { font: 600 0.9rem/1 var(--ui); background: none; border: 0; color: var(--ink); padding: 0.6rem 0.2rem; cursor: pointer; text-decoration: underline; }

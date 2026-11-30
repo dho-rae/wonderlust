@@ -95,7 +95,7 @@ def fetch_climate(places):
             data = get_json(POWER_URL.format(lat=p["lat"], lon=p["lon"]))
             values = data["properties"]["parameter"]
             header = data.get("header", {})
-            period = f"{header.get('start', '?')}-{header.get('end', '?')}"
+            period = header  # kept whole: it says which years the averages cover
             for m, days in zip(MONTHS, DAYS_IN_MONTH):
                 rain_per_day = values["PRECTOTCORR"][m]
                 writer.writerow([p["destination"], m.title(),
@@ -168,7 +168,7 @@ def main():
                 "places": len(places),
                 "world_bank_last_updated": wb_updated})
     if period:
-        log["nasa_power_climatology_period"] = period
+        log["nasa_power_header"] = period
     log_path.write_text(json.dumps(log, indent=2))
     print("All done. Tell Claude it's finished.")
 

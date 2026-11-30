@@ -21,7 +21,13 @@ const ALIASES = { uk: "United Kingdom", "great britain": "United Kingdom", brita
   czechia: "Czech Republic", turkiye: "Turkey", eswatini: "Swaziland", "cabo verde": "Cape Verde",
   vatican: "Holy See", "vatican city": "Holy See", palestine: "Palestine State", korea: "South Korea" };
 
+const TYPE_CLASS = { "Luxury Escape": "t-luxury", "Wellness": "t-wellness", "Urban Nightscape": "t-urban",
+  "Gastronomy": "t-gastronomy", "Cultural Immersion": "t-culture", "Adventure Tourism": "t-adventure",
+  "Nature Retreat": "t-nature" };
+const PRICE_WORDS = { "$": "Low day-to-day costs", "$$": "Moderate day-to-day costs", "$$$": "High day-to-day costs" };
+
 let destinations = [], countries = {}, chosen = null, wasComplete = false;
+let months = [];   // chosen months, in calendar order
 
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -42,18 +48,58 @@ function findCountry(text) {
   return ALIASES[key] in countries ? ALIASES[key] : null;
 }
 
+// ---- month picker: one or more months -----------------------------------
+function monthWords(list) {
+  if (!list.length) return "any month";
+  const idx = list.map(m => MONTHS.indexOf(m));
+  const run = idx.every((v, i) => i === 0 || v === idx[i - 1] + 1);
+  if (run && list.length >= 3) return `${list[0]} to ${list[list.length - 1]}`;
+  if (list.length === 1) return list[0];
+  return `${list.slice(0, -1).join(", ")} or ${list[list.length - 1]}`;
+}
+function setPanel(open) {
+  $("month-panel").hidden = !open;
+  $("month-button").setAttribute("aria-expanded", String(open));
+  if (open) $("month-grid").querySelector("button")?.focus();
+}
+function buildMonthPicker() {
+  for (const m of MONTHS) {
+    const b = el("button", null, m.slice(0, 3));
+    b.type = "button";
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", m);
+    b.addEventListener("click", () => {
+      months = months.includes(m) ? months.filter(x => x !== m) : [...months, m].sort((a, c) => MONTHS.indexOf(a) - MONTHS.indexOf(c));
+      b.setAttribute("aria-pressed", String(months.includes(m)));
+      chosen = null; render();
+    });
+    $("month-grid").append(b);
+  }
+  $("month-button").addEventListener("click", () => setPanel($("month-panel").hidden));
+  $("month-done").addEventListener("click", () => { setPanel(false); $("month-button").focus(); });
+  $("month-any").addEventListener("click", () => {
+    months = [];
+    for (const b of $("month-grid").children) b.setAttribute("aria-pressed", "false");
+    chosen = null; render();
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".picker")) setPanel(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("month-panel").hidden) { setPanel(false); $("month-button").focus(); } });
+}
+
 // Size each fill-in to the words it shows, so the sentences read naturally.
 const ruler = document.createElement("canvas").getContext("2d");
 function autosize() {
   for (const f of document.querySelectorAll(".fill")) {
     const cs = getComputedStyle(f);
     ruler.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const text = f.tagName === "SELECT" ? (f.selectedOptions[0]?.textContent || "") : (f.value || f.placeholder);
-    f.style.width = `calc(${Math.ceil(ruler.measureText(text).width)}px + ${f.tagName === "SELECT" ? 1.3 : 0.6}em)`;
+    const text = f.tagName === "SELECT" ? (f.selectedOptions[0]?.textContent || "")
+      : f.tagName === "BUTTON" ? f.textContent : (f.value || f.placeholder);
+    f.style.width = `calc(${Math.ceil(ruler.measureText(text).width)}px + ${f.tagName === "INPUT" ? 0.6 : 1.3}em)`;
   }
 }
 
 function syncQuestions() {
+  $("month-button").textContent = monthWords(months);
   const first = $("first").value;
   $("second-wrap").hidden = !first;
   if (first) fill($("second"), [["", "choose one"], ...Object.entries(PRIORITY_LABEL).filter(([k]) => k !== first)], $("second").value);
@@ -78,49 +124,70 @@ function readPrefs() {
   if (!first) return { missing: "The ending depends on what you care about most." };
   if (!second) return { missing: "Now, what matters to you second?" };
   return { prefs: { tripLength: $("length").value, hub: countries[country], priorities: [first, second],
-    month: $("month").value || null, types: [$("type1").value, $("type2").value],
+    months: [...months], types: [$("type1").value, $("type2").value],
     budget: $("budget").value, season: $("season").value, language: $("language").value,
     companions: $("companions").value } };
 }
 
 function ribbonKind(p) {
-  if (p.month) return ["fixed", "your month"];
-  if (p.priorities.includes("season")) return [p.season, `best ${p.season} months`];
-  return ["pleasant", "pleasant months (15 to 27 °C and fairly dry)"];
+  const mine = p.months.length > 0;
+  if (p.priorities.includes("season")) return [p.season, mine ? `${p.season} months among yours` : `${p.season} months`];
+  return ["pleasant", `${mine ? "most pleasant of your months" : "most pleasant months"} (15 to 27 °C and fairly dry)`];
 }
 
 function postcard(r, p) {
   const d = r.destination;
-  const li = el("li", "postcard");
+  const li = el("li", `postcard ${TYPE_CLASS[d.types[0]]}`);
   if (r.name === chosen) li.setAttribute("aria-current", "true");
 
-  const head = el("header");
-  head.append(el("h3", null, r.name));
-  const stamp = el("button", "stamp", r.name === chosen ? "Chosen" : "Choose");
-  stamp.type = "button";
-  stamp.addEventListener("click", () => { chosen = r.name; render(); });
-  head.append(stamp);
+  const top = el("div", "pc-top");
+  const names = el("div");
+  names.append(el("h3", null, r.name), el("p", "country", d.country));
+  const price = el("p", "price");
+  if (d.priceBand) {
+    price.setAttribute("aria-label", PRICE_WORDS[d.priceBand]);
+    price.title = PRICE_WORDS[d.priceBand];
+    price.append(d.priceBand, el("span", "rest", "$".repeat(3 - d.priceBand.length)));
+  } else {
+    price.title = "No price data for this country";
+  }
+  top.append(names, price);
 
-  const chips = el("ul", "chips");
-  chips.append(el("li", "mint", DAYS[d.types[0]]), el("li", "mint", DAYS[d.types[1]]));
-  chips.append(el("li", "sky", `${r.kmFromHub.toLocaleString("en-GB")} km from ${p.hub}`));
-  if (p.priorities.includes("language") && d.languages.includes(p.language)) chips.append(el("li", "sun", `Speaks ${p.language}`));
-  chips.append(el("li", "lilac", `${FIT_LABEL[d.fit[p.companions]]} ${WHO[p.companions]}`));
+  const t1 = DAYS[d.types[0]], t2 = DAYS[d.types[1]];
+  const days = el("p", "pc-days", `${t1[0].toUpperCase()}${t1.slice(1)}, with some ${t2} too.`);
 
-  const match = el("p", "match");
-  match.append("Match ", el("b", null, `${Math.round((r.total / MAX_TOTAL) * 100)}%`));
+  const facts = [`${r.kmFromHub.toLocaleString("en-GB")} km from ${p.hub}.`];
+  const warmth = r.bestMonths.length ? r.bestMonths : (p.months.length ? p.months : MONTHS);
+  const avg = warmth.reduce((t, m) => t + d.temp[MONTHS.indexOf(m)], 0) / warmth.length;
+  const when = r.bestMonths.length && r.bestMonths.length < 12 ? ` in ${r.bestMonths.length > 3 ? "its best months" : r.bestMonths.map(m => m.slice(0, 3)).join(", ")}` : "";
+  facts.push(`Around ${Math.round(avg)} °C${when}.`);
+  if (p.priorities.includes("language") && d.languages.includes(p.language)) facts.push(`Speaks ${p.language}.`);
+  facts.push(`${FIT_LABEL[d.fit[p.companions]]} ${WHO[p.companions]}.`);
 
   const [kind, label] = ribbonKind(p);
   const ribbon = el("ol", `ribbon ${kind}`);
-  const months = r.bestMonths;
-  ribbon.setAttribute("aria-label", months.length ? `${label[0].toUpperCase()}${label.slice(1)}: ${months.join(", ")}` : `No ${label} here`);
+  const best = r.bestMonths;
+  ribbon.setAttribute("aria-label", best.length ? `${label[0].toUpperCase()}${label.slice(1)}: ${best.join(", ")}` : `None of the ${label}`);
   for (const m of MONTHS) {
-    const cell = el("li", months.includes(m) ? "on" : null, m[0]);
+    const cell = el("li", best.includes(m) ? "on" : null, m[0]);
     cell.title = m;
     cell.setAttribute("aria-hidden", "true");
     ribbon.append(cell);
   }
-  li.append(head, chips, match, ribbon);
+
+  const foot = el("div", "pc-foot");
+  const row = el("div", "row");
+  const match = el("p", "match");
+  match.append("Match ", el("b", null, `${Math.round((r.total / MAX_TOTAL) * 100)}%`));
+  const stamp = el("button", "stamp", r.name === chosen ? "Chosen" : "Choose");
+  stamp.type = "button";
+  stamp.addEventListener("click", () => { chosen = r.name; render(); });
+  row.append(match, stamp);
+  foot.append(row, ribbon);
+  if (p.months.length && !best.length) foot.append(el("p", "note", "Not at its best in your months."));
+  else if (p.months.length > 1 && best.length === 1) foot.append(el("p", "note", `Go in ${best[0]}.`));
+
+  li.append(top, days, el("p", "facts", facts.join(" ")), el("span"), foot);
   return li;
 }
 
@@ -162,7 +229,7 @@ async function start() {
     fetch("data/countries.json").then(r => r.json()),
   ]);
   destinations = d.destinations; countries = c;
-  for (const m of MONTHS) $("month").append(option(m, m));
+  buildMonthPicker();
   fill($("type1"), VACATION_TYPES.map(t => [t, DAYS[t]]));
   fill($("language"), d.languages.map(l => [l, l]), "Spanish");
   $("countries").replaceChildren(...Object.keys(countries).map(n => option(n, "")));

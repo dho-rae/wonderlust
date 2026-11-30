@@ -15,14 +15,20 @@
   <main>
     <section class="story" aria-labelledby="title">
       <h1 id="title">Where should you go?</h1>
-      <p class="lede">Finish the story. Wonderlust reads 300 destinations and writes the ending.</p>
 
       <form id="planner" class="sentences" autocomplete="off">
         <p>
           I'm travelling in
-          <select id="month" class="fill sun" aria-label="Travel month">
-            <option value="">any month</option>
-          </select>.
+          <span class="picker">
+            <button type="button" id="month-button" class="fill sun" aria-haspopup="true" aria-expanded="false" aria-controls="month-panel">any month</button>
+            <span id="month-panel" class="month-panel" role="group" aria-label="Choose one or more months" hidden>
+              <span id="month-grid" class="month-grid"></span>
+              <span class="month-actions">
+                <button type="button" id="month-any">Any month</button>
+                <button type="button" id="month-done">Done</button>
+              </span>
+            </span>
+          </span>.
         </p>
         <p>
           It's

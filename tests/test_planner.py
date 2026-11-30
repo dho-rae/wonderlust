@@ -146,7 +146,7 @@ def test_first_priority_counts_double():
 
 
 def test_results_are_sorted_best_first_and_months_match():
-    results = recommend(DESTS, prefs(month=None, season="hot", priorities=("season", "type")))
+    results = recommend(DESTS, prefs(season="hot", priorities=("season", "type")))
     totals = [r.total for r in results]
     assert totals == sorted(totals, reverse=True)
     for r in results[:20]:
@@ -154,9 +154,31 @@ def test_results_are_sorted_best_first_and_months_match():
             assert month_weather_score(r.destination, MONTHS.index(m), "hot") >= 0.75
 
 
-def test_fixed_month_is_the_only_best_month():
-    for r in recommend(DESTS, prefs(month="October"))[:10]:
-        assert r.best_months == ("October",)
+def test_best_months_come_only_from_the_chosen_months():
+    chosen = ("May", "October")
+    results = recommend(DESTS, prefs(months=chosen, season="mild"))
+    for r in results:
+        assert set(r.best_months) <= set(chosen)
+    assert any(len(r.best_months) == 2 for r in results)
+    assert any(len(r.best_months) == 1 for r in results)
+
+
+def test_several_months_score_on_the_best_of_them():
+    lapland = BY_NAME["Lapland"]
+    from wonderlust.planner import season_score
+    assert season_score(lapland, "cold", ("January",)) == 1
+    assert season_score(lapland, "cold", ("July",)) == 0
+    assert season_score(lapland, "cold", ("January", "July")) == 1
+
+
+def test_price_signs_split_roughly_in_thirds():
+    from collections import Counter
+    from wonderlust.planner import price_band
+    counts = Counter(price_band(d) for d in DESTS)
+    assert set(counts) == {"$", "$$", "$$$", ""}
+    assert counts[""] == 5
+    assert all(80 <= counts[s] <= 120 for s in ("$", "$$", "$$$"))
+    assert price_band(BY_NAME["Zermatt"]) == "$$$" and price_band(BY_NAME["Hanoi"]) == "$"
 
 
 def test_companions_change_the_order():
@@ -167,18 +189,18 @@ def test_companions_change_the_order():
     assert friends != family
 
 
-def _full(first, second, month, companions, trip):
-    return prefs(priorities=(first, second), month=month, companions=companions,
+def _full(first, second, months, companions, trip):
+    return prefs(priorities=(first, second), months=months, companions=companions,
                  trip_length=trip, types=("Nature Retreat", "Adventure Tourism"),
                  budget="tight", season="cold", language="Spanish")
 
 
 @pytest.mark.parametrize("first, second", list(itertools.permutations(CRITERIA, 2)))
-@pytest.mark.parametrize("month", [None, "July"])
+@pytest.mark.parametrize("months", [(), ("July",), ("March", "April")])
 @pytest.mark.parametrize("companions", COMPANIONS)
 @pytest.mark.parametrize("trip", ["weekend", "long"])
-def test_every_flowchart_path_gives_an_answer(first, second, month, companions, trip):
-    results = recommend(DESTS, _full(first, second, month, companions, trip))
+def test_every_flowchart_path_gives_an_answer(first, second, months, companions, trip):
+    results = recommend(DESTS, _full(first, second, months, companions, trip))
     assert results, "nothing is a hard limit, so there is always an answer"
     for r in results:
         assert set(r.scores) == {first, second, "companions"}
@@ -194,7 +216,8 @@ def test_every_flowchart_path_gives_an_answer(first, second, month, companions, 
     dict(priorities=("budget", "type"), budget="cheap"),
     dict(season="warm"),
     dict(priorities=("language", "type"), language=None),
-    dict(month="Smarch"),
+    dict(months=("Smarch",)),
+    dict(months=("May", "May")),
     dict(companions="pets"),
 ])
 def test_invalid_preferences_are_rejected(bad):

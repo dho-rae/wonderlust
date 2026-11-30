@@ -4,7 +4,7 @@ Follows the flowchart "Wonderlust v2.1 (current)" in the Wonderlust FigJam
 board. Every function here is pure (no input or print); the CLI, the tests
 and the JavaScript port in docs/planner.js all sit on top of the same rules.
 
-1. Optionally fix a travel month.
+1. Optionally pick one or more travel months.
 2. Trip length and departure country: places out of reach are dropped.
 3. A first and a second priority from vacation type, low budget, travel
    season and language. Each gives every place a score from 0 to 1.
@@ -65,6 +65,10 @@ LANGUAGE_SCORE = {0: 1.0, 1: 0.6}
 # Companion fit: Great, Good, Less suited.
 FIT_SCORE = {1: 1.0, 2: 0.6, 3: 0.2}
 
+# Price signs from the World Bank price level index (US = 100): roughly
+# thirds of the 300 destinations.
+PRICE_BANDS = ((45, "$"), (75, "$$"), (float("inf"), "$$$"))
+
 
 @dataclass(frozen=True)
 class Destination:
@@ -84,7 +88,7 @@ class Preferences:
     trip_length: str
     hub: str
     priorities: tuple[str, str]
-    month: str | None = None
+    months: tuple[str, ...] = ()        # empty = any month
     types: tuple[str, str] | None = None
     budget: str | None = None
     season: str | None = None
@@ -101,8 +105,9 @@ class Preferences:
             raise ValueError(f"Priorities must be two of {CRITERIA}.")
         if first == second:
             raise ValueError("The second priority has to differ from the first.")
-        if self.month is not None and self.month not in MONTHS:
-            raise ValueError(f"Unknown month: {self.month!r}")
+        unknown = [m for m in self.months if m not in MONTHS]
+        if unknown or len(set(self.months)) != len(self.months):
+            raise ValueError(f"Months must be different month names: {self.months!r}")
         if "type" in self.priorities:
             if (not self.types or len(self.types) != 2 or self.types[0] == self.types[1]
                     or not set(self.types) <= set(VACATION_TYPES)):
@@ -174,10 +179,14 @@ def month_weather_score(d: Destination, month_index: int, season: str) -> float:
     return s / 2 if rain > WET_MONTH_MM else s
 
 
-def season_score(d: Destination, season: str, month: str | None) -> float:
-    if month is not None:
-        return month_weather_score(d, MONTHS.index(month), season)
-    return max(month_weather_score(d, i, season) for i in range(12))
+def month_indexes(months) -> list[int]:
+    """The chosen months, in calendar order; all twelve if none were chosen."""
+    return sorted(MONTHS.index(m) for m in months) if months else list(range(12))
+
+
+def season_score(d: Destination, season: str, months=()) -> float:
+    """How well the best of the chosen months (or of the year) fits."""
+    return max(month_weather_score(d, i, season) for i in month_indexes(months))
 
 
 def language_score(d: Destination, language: str) -> float:
@@ -191,16 +200,23 @@ def companion_score(d: Destination, companions: str) -> float:
 
 
 def best_months(d: Destination, prefs: Preferences) -> tuple[str, ...]:
-    if prefs.month is not None:
-        return (prefs.month,)
+    """The months (out of those chosen, or the whole year) that suit best:
+    good for the chosen weather, or pleasant if weather wasn't asked about."""
     if "season" in prefs.priorities:
-        good = [m for i, m in enumerate(MONTHS)
+        good = [i for i in month_indexes(prefs.months)
                 if month_weather_score(d, i, prefs.season) >= GOOD_MONTH]
     else:
         lo, hi, wet = PLEASANT
-        good = [m for i, m in enumerate(MONTHS)
+        good = [i for i in month_indexes(prefs.months)
                 if lo <= d.temp_c[i] <= hi and d.rain_mm[i] <= wet]
-    return tuple(good)
+    return tuple(MONTHS[i] for i in good)
+
+
+def price_band(d: Destination) -> str:
+    """$, $$ or $$$ for day-to-day costs; empty where there's no price data."""
+    if d.price_level is None:
+        return ""
+    return next(sign for limit, sign in PRICE_BANDS if d.price_level < limit)
 
 
 # --- putting it together -------------------------------------------------
@@ -211,7 +227,7 @@ def criterion_score(d: Destination, criterion: str, prefs: Preferences) -> float
     if criterion == "budget":
         return budget_score(d, prefs.hub, prefs.budget)
     if criterion == "season":
-        return season_score(d, prefs.season, prefs.month)
+        return season_score(d, prefs.season, prefs.months)
     return language_score(d, prefs.language)
 
 

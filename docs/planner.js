@@ -26,7 +26,7 @@ export function validate(p) {
   const [a, b] = p.priorities;
   if (!CRITERIA.includes(a) || !CRITERIA.includes(b)) throw new Error("Pick two priorities.");
   if (a === b) throw new Error("The second priority has to differ from the first.");
-  if (p.month != null && !MONTHS.includes(p.month)) throw new Error("Unknown month.");
+  if (!Array.isArray(p.months) || p.months.some(m => !MONTHS.includes(m)) || new Set(p.months).size !== p.months.length) throw new Error("Unknown month.");
   if (p.priorities.includes("type") && (!p.types || p.types[0] === p.types[1])) throw new Error("Choose two different ways to spend your days.");
   if (p.priorities.includes("budget") && !["tight", "moderate", "flexible"].includes(p.budget)) throw new Error("Choose a budget.");
   if (p.priorities.includes("season") && !["hot", "mild", "cold"].includes(p.season)) throw new Error("Choose the weather.");
@@ -66,10 +66,12 @@ export function monthWeatherScore(d, i, season) {
   return rain > WET_MONTH_MM ? s / 2 : s;
 }
 
-function seasonScore(d, season, month) {
-  if (month != null) return monthWeatherScore(d, MONTHS.indexOf(month), season);
+// The chosen months in calendar order; all twelve if none were chosen.
+const monthIndexes = months => months.length ? months.map(m => MONTHS.indexOf(m)).sort((a, b) => a - b) : [...Array(12).keys()];
+
+function seasonScore(d, season, months) {
   let best = 0;
-  for (let i = 0; i < 12; i++) best = Math.max(best, monthWeatherScore(d, i, season));
+  for (const i of monthIndexes(months)) best = Math.max(best, monthWeatherScore(d, i, season));
   return best;
 }
 
@@ -79,16 +81,16 @@ export function languageScore(d, language) {
 }
 
 export function bestMonths(d, p) {
-  if (p.month != null) return [p.month];
-  if (p.priorities.includes("season")) return MONTHS.filter((m, i) => monthWeatherScore(d, i, p.season) >= GOOD_MONTH);
+  const idx = monthIndexes(p.months);
+  if (p.priorities.includes("season")) return idx.filter(i => monthWeatherScore(d, i, p.season) >= GOOD_MONTH).map(i => MONTHS[i]);
   const [lo, hi, wet] = PLEASANT;
-  return MONTHS.filter((m, i) => lo <= d.temp[i] && d.temp[i] <= hi && d.rain[i] <= wet);
+  return idx.filter(i => lo <= d.temp[i] && d.temp[i] <= hi && d.rain[i] <= wet).map(i => MONTHS[i]);
 }
 
 function criterionScore(d, c, p) {
   if (c === "type") return typeScore(d, p.types[0], p.types[1]);
   if (c === "budget") return budgetScore(d, p.hub, p.budget);
-  if (c === "season") return seasonScore(d, p.season, p.month);
+  if (c === "season") return seasonScore(d, p.season, p.months);
   return languageScore(d, p.language);
 }
 

@@ -8,7 +8,9 @@ input and print are passed in so the tests can drive a whole conversation.
 from __future__ import annotations
 
 from .data import all_languages, find_country, load_country_hubs, load_destinations
-from .planner import HUBS, MONTHS, VACATION_TYPES, Preferences, recommend
+import re
+
+from .planner import HUBS, MONTHS, VACATION_TYPES, Preferences, price_band, recommend
 
 CRITERIA_MENU = {"1": ("type", "Vacation Type"), "2": ("budget", "Low Budget"),
                  "3": ("season", "Travel Season"), "4": ("language", "Language")}
@@ -34,13 +36,19 @@ class Conversation:
 
     # --- questions, in flowchart order -----------------------------------
 
-    def travel_month(self):
-        tied = self.choose("Are you tied to travelling in a particular month? (Yes / No): ",
+    def travel_months(self):
+        tied = self.choose("Are you tied to travelling in particular months? (Yes / No): ",
                            {"yes": True, "y": True, "no": False, "n": False})
         if not tied:
-            return None
+            return ()
         lookup = {m.lower(): m for m in MONTHS} | {m[:3].lower(): m for m in MONTHS}
-        return self.choose("Which month? ", lookup)
+        while True:
+            words = [w for w in re.split(r"[\s,]+|\band\b|\bor\b", self.ask(
+                "Which month(s)? (e.g. May, June) ").strip().lower()) if w]
+            months = [lookup.get(w) for w in words]
+            if words and None not in months:
+                return tuple(sorted(set(months), key=MONTHS.index))
+            self.say(f"{SORRY} Could you check the spelling of the month names?")
 
     def trip_length(self):
         return self.choose("How long is the trip? (1. Weekend / 2. One week / 3. Two weeks or more): ",
@@ -98,11 +106,11 @@ class Conversation:
         languages = all_languages(destinations)
 
         self.say("Let's find your dream vacation spot together!")
-        month = self.travel_month()
+        months = self.travel_months()
         trip = self.trip_length()
         hub = self.hub(country_hubs)
         first = self.priority("utmost")
-        prefs = Preferences(trip_length=trip, hub=hub, priorities=(first, first), month=month)
+        prefs = Preferences(trip_length=trip, hub=hub, priorities=(first, first), months=months)
         self._branch(first, prefs, languages)
         self.say("Interesting...")
         second = self.priority("secondary", exclude=first)
@@ -135,15 +143,17 @@ class Conversation:
     @staticmethod
     def describe(r, prefs) -> str:
         d = r.destination
-        parts = [f"{d.name}: {d.types[0]} and {d.types[1].lower()}",
+        parts = [f"{d.name} {price_band(d)}".rstrip() + f": {d.types[0]} and {d.types[1].lower()}",
                  f"{r.km_from_hub:,} km from {prefs.hub}",
                  f"{FIT_WORD[d.fit[prefs.companions]]} {WHO_FOR[prefs.companions]}"]
         if "language" in prefs.priorities and prefs.language in d.languages:
             parts.append(f"speaks {prefs.language}")
-        if prefs.month is None and len(r.best_months) == 12:
+        if not prefs.months and len(r.best_months) == 12:
             parts.append("good all year round")
-        elif prefs.month is None and r.best_months:
+        elif r.best_months and r.best_months != prefs.months:
             parts.append("best in " + ", ".join(m[:3] for m in r.best_months))
+        elif prefs.months and not r.best_months:
+            parts.append("not at its best in your months")
         return "; ".join(parts)
 
 

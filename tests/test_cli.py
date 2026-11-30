@@ -24,9 +24,15 @@ def test_language_then_type_path():
 
 
 def test_budget_and_season_with_a_month():
-    choice, out = run(["yes", "jul", "1", "usa", "2", "1", "3", "1", "4", "1"])
+    choice, out = run(["yes", "jul, aug", "1", "usa", "2", "1", "3", "1", "4", "1"])
     assert "Boston Logan" in out
-    assert "best in" not in out          # a fixed month needs no suggestions
+    assert "Jan" not in out              # suggestions only come from July and August
+    assert choice is not None
+
+
+def test_months_typed_badly_are_asked_again():
+    choice, out = run(["yes", "julyish", "May and June", "2", "Spain", "3", "2", "1", "a", "b", "1", "1"])
+    assert "check the spelling of the month names" in out
     assert choice is not None
 
 
