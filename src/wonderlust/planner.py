@@ -1,18 +1,19 @@
-"""Core recommendation logic for Wonderlust.
+"""Core recommendation logic for Wonderlust v2.
 
-Every function here is pure: it takes data and preferences and returns
-results, with no input() or print(). The command-line app (cli.py) and
-the tests both sit on top of this module, and the web page reimplements
-the same rules in JavaScript (checked against tests/golden_cases.json).
+Follows the flowchart "Wonderlust v2.1 (current)" in the Wonderlust FigJam
+board. Every function here is pure (no input or print); the CLI, the tests
+and the JavaScript port in docs/planner.js all sit on top of the same rules.
 
-The flow follows docs/Flowchart.pdf:
+1. Optionally fix a travel month.
+2. Trip length and departure country: places out of reach are dropped.
+3. A first and a second priority from vacation type, low budget, travel
+   season and language. Each gives every place a score from 0 to 1.
+4. Who's coming (nobody, partner, family or friends) gives a third score.
+5. Total = 2 x first + second + companions. Nothing else is a hard limit,
+   so there is always an answer; the best totals come first.
+6. Each place gets its best months for the choices made.
 
-1. optionally fix a travel month
-2. pick a first and a second priority from vacation type, low budget
-   and travel season
-3. each priority narrows the shortlist; the result is the overlap
-4. optionally say who you're travelling with, which reorders the list
-5. when no month was fixed, suggest the months that suit the choices
+The numbers that turn data into scores are all defined below.
 """
 
 from __future__ import annotations
@@ -21,62 +22,80 @@ from dataclasses import dataclass, field
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December")
+SHORT = tuple(m[:3] for m in MONTHS)
 
-VACATION_TYPES = {
-    "a": "Luxury Escape",
-    "b": "Wellness",
-    "c": "Urban Nightscape",
-    "d": "Gastronomy",
-    "e": "Cultural Immersion",
-    "f": "Adventure Tourism",
-    "g": "Nature Retreat",
-}
+VACATION_TYPES = ("Luxury Escape", "Wellness", "Urban Nightscape", "Gastronomy",
+                  "Cultural Immersion", "Adventure Tourism", "Nature Retreat")
+CRITERIA = ("type", "budget", "season", "language")
+TRIP_LENGTHS = ("weekend", "week", "long")
+BUDGETS = ("tight", "moderate", "flexible")
+SEASONS = ("hot", "mild", "cold")
+COMPANIONS = ("solo", "romance", "family", "friends")
+HUBS = {"BOS": "Boston Logan", "LHR": "London Heathrow",
+        "IST": "Istanbul", "SIN": "Singapore Changi"}
 
-CRITERIA = ("type", "budget", "season")
-SEASONS = ("hot", "cold")
-COMPANIONS = ("romance", "family", "friends")
+# --- the numbers ---------------------------------------------------------
 
-# Flight-distance ceilings for each budget, in km from the hub airport.
-# Roughly: tight = short and medium haul, moderate = up to long haul.
-BUDGET_MAX_KM = {"tight": 5_000, "moderate": 10_000}
+# How far from the hub airport a trip of each length can reach (km).
+REACH_KM = {"weekend": 3_000, "week": 9_000, "long": None}
 
-HUBS = {
-    "BOS": "Boston Logan",
-    "LHR": "London Heathrow",
-    "IST": "Istanbul",
-    "SIN": "Singapore Changi",
-}
+# Weights in the total.
+FIRST_WEIGHT, SECOND_WEIGHT, COMPANION_WEIGHT = 2.0, 1.0, 1.0
+
+# Vacation type: both types in your order, both the other way round, or one.
+TYPE_SCORE = {"exact": 1.0, "swapped": 0.8, "first_only": 0.5, "second_only": 0.35}
+
+# Budget: flight distance and day-to-day prices, half each.
+BUDGET_DISTANCE_KM = {"tight": 5_000, "moderate": 10_000}
+PRICE_FREE, PRICE_DEAR = 20, 120   # price level index: score 1 at 20, 0 at 120
+UNKNOWN_PRICE_SCORE = 0.5          # countries the World Bank has no price for
+
+# Weather, from each month's mean temperature (deg C) and rainfall (mm).
+HOT_FROM = 24
+MILD_FROM, MILD_TO = 15, 24
+COLD_BELOW = 10
+HALF_MATCH = (10, 15)              # half a match for mild and for cold
+WET_MONTH_MM = 200                 # a wetter month scores half
+GOOD_MONTH = 0.75                  # a month this good or better is a "best month"
+PLEASANT = (15, 27, 150)           # best months when weather wasn't asked about
+
+# Language: the main language, or a second one that's also widely spoken.
+LANGUAGE_SCORE = {0: 1.0, 1: 0.6}
+
+# Companion fit: Great, Good, Less suited.
+FIT_SCORE = {1: 1.0, 2: 0.6, 3: 0.2}
 
 
 @dataclass(frozen=True)
 class Destination:
     name: str
+    country_code: str
     types: tuple[str, str]
-    hot_months: frozenset[str]
-    cold_months: frozenset[str]
-    low_budget_months: frozenset[str]
-    fit: dict[str, int]          # companion -> 1 (great), 2 (good), 3 (less suited)
-    km_from: dict[str, int]      # hub code -> great-circle distance
-
-    def season_months(self, season: str) -> frozenset[str]:
-        return self.hot_months if season == "hot" else self.cold_months
+    fit: dict[str, int]                 # companion -> 1, 2 or 3
+    price_level: float | None           # World Bank index, US = 100
+    languages: tuple[str, ...]
+    km_from: dict[str, int]             # hub -> km
+    temp_c: tuple[float, ...]           # 12 monthly means
+    rain_mm: tuple[int, ...]            # 12 monthly totals
 
 
 @dataclass
 class Preferences:
-    """Everything the user tells the planner.
-
-    Only the fields for the two chosen priorities need filling in.
-    """
+    trip_length: str
+    hub: str
     priorities: tuple[str, str]
     month: str | None = None
-    types: tuple[str, str] | None = None   # full names, in order of preference
-    hub: str | None = None
-    budget: str | None = None               # "tight" or "moderate"
-    season: str | None = None               # "hot" or "cold"
-    companions: str | None = None           # None = travelling solo
+    types: tuple[str, str] | None = None
+    budget: str | None = None
+    season: str | None = None
+    language: str | None = None
+    companions: str = "solo"
 
     def validate(self) -> None:
+        if self.trip_length not in TRIP_LENGTHS:
+            raise ValueError(f"Trip length must be one of {TRIP_LENGTHS}.")
+        if self.hub not in HUBS:
+            raise ValueError(f"Unknown hub airport: {self.hub!r}")
         first, second = self.priorities
         if first not in CRITERIA or second not in CRITERIA:
             raise ValueError(f"Priorities must be two of {CRITERIA}.")
@@ -85,158 +104,137 @@ class Preferences:
         if self.month is not None and self.month not in MONTHS:
             raise ValueError(f"Unknown month: {self.month!r}")
         if "type" in self.priorities:
-            if not self.types or len(self.types) != 2:
-                raise ValueError("Choose two vacation types.")
-            unknown = set(self.types) - set(VACATION_TYPES.values())
-            if unknown:
-                raise ValueError(f"Unknown vacation type(s): {sorted(unknown)}")
-            if self.types[0] == self.types[1]:
+            if (not self.types or len(self.types) != 2 or self.types[0] == self.types[1]
+                    or not set(self.types) <= set(VACATION_TYPES)):
                 raise ValueError("Choose two different vacation types.")
-        if "budget" in self.priorities:
-            if self.hub not in HUBS:
-                raise ValueError(f"Unknown hub airport: {self.hub!r}")
-            if self.budget not in BUDGET_MAX_KM:
-                raise ValueError(f"Budget must be one of {tuple(BUDGET_MAX_KM)}.")
+        if "budget" in self.priorities and self.budget not in BUDGETS:
+            raise ValueError(f"Budget must be one of {BUDGETS}.")
         if "season" in self.priorities and self.season not in SEASONS:
             raise ValueError(f"Season must be one of {SEASONS}.")
-        if self.companions is not None and self.companions not in COMPANIONS:
-            raise ValueError(f"Companions must be one of {COMPANIONS} or None.")
+        if "language" in self.priorities and not self.language:
+            raise ValueError("Choose a language to practise.")
+        if self.companions not in COMPANIONS:
+            raise ValueError(f"Companions must be one of {COMPANIONS}.")
 
 
 @dataclass
 class Recommendation:
     destination: Destination
-    exact_type_order: bool | None = None    # None when type wasn't a priority
-    km_from_hub: int | None = None          # None when budget wasn't a priority
-    companion_fit: int | None = None        # None when travelling solo
-    suggested_months: tuple[str, ...] = field(default_factory=tuple)
-    note: str | None = None
+    total: float
+    scores: dict[str, float]            # criterion or "companions" -> 0..1
+    km_from_hub: int
+    best_months: tuple[str, ...] = field(default_factory=tuple)
 
     @property
     def name(self) -> str:
         return self.destination.name
 
 
-# ---------------------------------------------------------------------------
-# One filter per criterion
-# ---------------------------------------------------------------------------
+# --- one scorer per branch -----------------------------------------------
 
-def filter_by_types(destinations, first: str, second: str) -> dict[str, bool]:
-    """Destinations tagged with both types, in either order.
-
-    Returns {name: exact} where exact is True when the destination lists
-    the types in the same order the user ranked them.
-    """
-    wanted = {first, second}
-    return {d.name: d.types == (first, second)
-            for d in destinations if set(d.types) == wanted}
+def in_reach(d: Destination, hub: str, trip_length: str) -> bool:
+    limit = REACH_KM[trip_length]
+    return limit is None or d.km_from[hub] <= limit
 
 
-def filter_by_budget(destinations, hub: str, budget: str,
-                     month: str | None = None) -> set[str]:
-    """Destinations within the budget's flight distance from the hub.
-
-    If a month is fixed, the destination must also be in its low-cost
-    season that month (as in the original program).
-    """
-    limit = BUDGET_MAX_KM[budget]
-    return {d.name for d in destinations
-            if d.km_from[hub] <= limit
-            and (month is None or month in d.low_budget_months)}
-
-
-def filter_by_season(destinations, season: str,
-                     month: str | None = None) -> set[str]:
-    """Destinations that are hot (or cold) in the chosen month.
-
-    With no month fixed, every destination has a hot and a cold spell
-    somewhere in the year, so nothing is removed here; instead
-    suggest_months() tells the user when to go.
-    """
-    if month is None:
-        return {d.name for d in destinations if d.season_months(season)}
-    return {d.name for d in destinations if month in d.season_months(season)}
+def type_score(d: Destination, first: str, second: str) -> float:
+    if d.types == (first, second):
+        return TYPE_SCORE["exact"]
+    if d.types == (second, first):
+        return TYPE_SCORE["swapped"]
+    if first in d.types:
+        return TYPE_SCORE["first_only"]
+    if second in d.types:
+        return TYPE_SCORE["second_only"]
+    return 0.0
 
 
-# ---------------------------------------------------------------------------
-# Month suggestions (used when no month was fixed)
-# ---------------------------------------------------------------------------
+def price_score(d: Destination) -> float:
+    if d.price_level is None:
+        return UNKNOWN_PRICE_SCORE
+    return min(1.0, max(0.0, (PRICE_DEAR - d.price_level) / (PRICE_DEAR - PRICE_FREE)))
 
-def suggest_months(dest: Destination, prefs: Preferences) -> tuple[tuple[str, ...], str | None]:
-    """Months that suit the chosen season and/or budget.
 
-    Returns (months, note). If season and budget are both priorities but
-    the two never overlap, the season months are returned with a note.
-    """
-    if prefs.month is not None:
-        return (prefs.month,), None
+def budget_score(d: Destination, hub: str, budget: str) -> float:
+    if budget == "flexible":
+        return 1.0
+    distance = max(0.0, 1 - d.km_from[hub] / BUDGET_DISTANCE_KM[budget])
+    both = (distance + price_score(d)) / 2
+    return both if budget == "tight" else 0.5 + both / 2
 
-    use_season = "season" in prefs.priorities
-    use_budget = "budget" in prefs.priorities
 
-    season_months = dest.season_months(prefs.season) if use_season else None
-    budget_months = dest.low_budget_months if use_budget else None
-
-    if season_months is not None and budget_months is not None:
-        both = season_months & budget_months
-        if both:
-            months, note = both, None
-        else:
-            months = season_months
-            note = f"No low-cost months during its {prefs.season} season"
-    elif season_months is not None:
-        months, note = season_months, None
-    elif budget_months is not None:
-        months, note = budget_months, None
+def month_weather_score(d: Destination, month_index: int, season: str) -> float:
+    t, rain = d.temp_c[month_index], d.rain_mm[month_index]
+    if season == "hot":
+        s = 1.0 if t >= HOT_FROM else 0.0
+    elif season == "mild":
+        s = 1.0 if MILD_FROM <= t < MILD_TO else 0.5 if HALF_MATCH[0] <= t < HALF_MATCH[1] else 0.0
     else:
-        return (), None
-    return tuple(sorted(months, key=MONTHS.index)), note
+        s = 1.0 if t < COLD_BELOW else 0.5 if HALF_MATCH[0] <= t < HALF_MATCH[1] else 0.0
+    return s / 2 if rain > WET_MONTH_MM else s
 
 
-# ---------------------------------------------------------------------------
-# Putting it together
-# ---------------------------------------------------------------------------
+def season_score(d: Destination, season: str, month: str | None) -> float:
+    if month is not None:
+        return month_weather_score(d, MONTHS.index(month), season)
+    return max(month_weather_score(d, i, season) for i in range(12))
+
+
+def language_score(d: Destination, language: str) -> float:
+    if language in d.languages:
+        return LANGUAGE_SCORE.get(d.languages.index(language), 0.0)
+    return 0.0
+
+
+def companion_score(d: Destination, companions: str) -> float:
+    return FIT_SCORE[d.fit[companions]]
+
+
+def best_months(d: Destination, prefs: Preferences) -> tuple[str, ...]:
+    if prefs.month is not None:
+        return (prefs.month,)
+    if "season" in prefs.priorities:
+        good = [m for i, m in enumerate(MONTHS)
+                if month_weather_score(d, i, prefs.season) >= GOOD_MONTH]
+    else:
+        lo, hi, wet = PLEASANT
+        good = [m for i, m in enumerate(MONTHS)
+                if lo <= d.temp_c[i] <= hi and d.rain_mm[i] <= wet]
+    return tuple(good)
+
+
+# --- putting it together -------------------------------------------------
+
+def criterion_score(d: Destination, criterion: str, prefs: Preferences) -> float:
+    if criterion == "type":
+        return type_score(d, *prefs.types)
+    if criterion == "budget":
+        return budget_score(d, prefs.hub, prefs.budget)
+    if criterion == "season":
+        return season_score(d, prefs.season, prefs.month)
+    return language_score(d, prefs.language)
+
 
 def recommend(destinations, prefs: Preferences) -> list[Recommendation]:
-    """Apply both priorities, then rank the overlap.
+    """Every destination in reach, best total first.
 
-    Ranking: exact vacation-type order first, then best companion fit,
-    then shortest flight, then alphabetical.
+    Equal totals: more best months first, then the shorter flight, then A-Z.
     """
     prefs.validate()
-    by_name = {d.name: d for d in destinations}
-
-    type_matches: dict[str, bool] = {}
-    shortlists: list[set[str]] = []
-    for criterion in prefs.priorities:
-        if criterion == "type":
-            type_matches = filter_by_types(destinations, *prefs.types)
-            shortlists.append(set(type_matches))
-        elif criterion == "budget":
-            shortlists.append(filter_by_budget(destinations, prefs.hub,
-                                               prefs.budget, prefs.month))
-        else:
-            shortlists.append(filter_by_season(destinations, prefs.season,
-                                               prefs.month))
-    overlap = shortlists[0] & shortlists[1]
-
+    first, second = prefs.priorities
     results = []
-    for name in overlap:
-        d = by_name[name]
-        months, note = suggest_months(d, prefs)
-        results.append(Recommendation(
-            destination=d,
-            exact_type_order=type_matches.get(name) if type_matches else None,
-            km_from_hub=d.km_from[prefs.hub] if "budget" in prefs.priorities else None,
-            companion_fit=d.fit[prefs.companions] if prefs.companions else None,
-            suggested_months=months,
-            note=note,
-        ))
-
-    results.sort(key=lambda r: (
-        0 if r.exact_type_order in (True, None) else 1,
-        r.companion_fit or 0,
-        r.km_from_hub or 0,
-        r.name,
-    ))
+    for d in destinations:
+        if not in_reach(d, prefs.hub, prefs.trip_length):
+            continue
+        scores = {first: criterion_score(d, first, prefs),
+                  second: criterion_score(d, second, prefs),
+                  "companions": companion_score(d, prefs.companions)}
+        total = (FIRST_WEIGHT * scores[first] + SECOND_WEIGHT * scores[second]
+                 + COMPANION_WEIGHT * scores["companions"])
+        results.append(Recommendation(d, round(total, 4), scores, d.km_from[prefs.hub],
+                                      best_months(d, prefs)))
+    results.sort(key=lambda r: (-r.total, -len(r.best_months), r.km_from_hub, r.name))
     return results
+
+
+MAX_TOTAL = FIRST_WEIGHT + SECOND_WEIGHT + COMPANION_WEIGHT

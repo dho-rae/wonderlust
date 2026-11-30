@@ -61,7 +61,7 @@ REPRESENTATIVE_PLACE = {
 # Destinations that need a country hint to find the right town.
 COUNTRY_HINT = {
     "Aspen": "US", "Banff": "CA", "Bruges": "BE", "Cancun": "MX", "Capri": "IT",
-    "Dublin": "IE", "Granada": "ES", "Ho Chi Minh": "VN", "Koh Samui": "TH",
+    "Dublin": "IE", "Granada": "ES", "Porto": "PT", "Ho Chi Minh": "VN", "Koh Samui": "TH",
     "London": "GB", "Marrakech": "MA", "Monte Carlo": "MC", "Naples": "IT",
     "Queenstown": "NZ", "Santa Barbara": "US", "Santa Fe": "US",
     "Seville": "ES", "Valencia": "ES", "Vancouver": "CA", "Venice": "IT",

@@ -1,219 +1,202 @@
+import csv
 import itertools
+from pathlib import Path
 
 import pytest
 
-from wonderlust.cli import Conversation
-from wonderlust.data import find_country, load_country_hubs, load_destinations
-from wonderlust.planner import (BUDGET_MAX_KM, COMPANIONS, CRITERIA, MONTHS,
-                                SEASONS, VACATION_TYPES, Preferences,
-                                filter_by_budget, filter_by_season,
-                                filter_by_types, recommend)
+from wonderlust.data import all_languages, find_country, load_country_hubs, load_destinations
+from wonderlust.planner import (
+    BUDGET_DISTANCE_KM, COMPANIONS, CRITERIA, FIT_SCORE, MAX_TOTAL, MONTHS, REACH_KM,
+    TYPE_SCORE, VACATION_TYPES, Preferences, budget_score, in_reach, language_score,
+    month_weather_score, recommend, season_score, type_score,
+)
 
+ROOT = Path(__file__).resolve().parents[1]
 DESTS = load_destinations()
 HUBS = load_country_hubs()
 BY_NAME = {d.name: d for d in DESTS}
 
 
+def prefs(**kw):
+    base = dict(trip_length="long", hub="LHR", priorities=("type", "season"),
+                types=("Gastronomy", "Cultural Immersion"), season="mild")
+    base.update(kw)
+    return Preferences(**base)
+
+
 # ---------------------------------------------------------------- data ----
 
-def test_data_loads_every_destination_once():
-    assert len(DESTS) == 89
-    assert len(BY_NAME) == len(DESTS)
-
-
-def test_every_destination_has_complete_data():
+def test_three_hundred_destinations_with_complete_data():
+    assert len(DESTS) == 300 and len(BY_NAME) == 300
     for d in DESTS:
-        assert d.types[0] != d.types[1], d.name
-        assert set(d.types) <= set(VACATION_TYPES.values()), d.name
-        for months in (d.hot_months, d.cold_months, d.low_budget_months):
-            assert months and months <= set(MONTHS), d.name
-        assert not d.hot_months & d.cold_months, d.name
-        assert set(d.fit.values()) <= {1, 2, 3}, d.name
+        assert d.types[0] != d.types[1] and set(d.types) <= set(VACATION_TYPES), d.name
+        assert set(d.fit) == set(COMPANIONS) and set(d.fit.values()) <= {1, 2, 3}, d.name
+        assert len(d.temp_c) == 12 and len(d.rain_mm) == 12, d.name
+        assert all(-45 < t < 45 for t in d.temp_c), d.name
+        assert all(0 <= r < 1500 for r in d.rain_mm), d.name
+        assert d.languages, d.name
+        assert d.price_level is None or 10 < d.price_level < 200, d.name
 
 
-def test_original_typos_are_fixed():
-    assert "Rio de Janeiro" in BY_NAME
-    assert "Rio ee Janeiro" not in BY_NAME
-    assert "Queenstown" in BY_NAME and "Queensland" not in BY_NAME
+def test_raes_2024_labels_are_kept_exactly():
+    rows = list(csv.DictReader(open(ROOT / "data" / "destinations.csv", encoding="utf-8")))
+    import openpyxl
+    ws = openpyxl.load_workbook(ROOT / "data" / "raw" / "Destinations.xlsx", data_only=True)["Sheet1"]
+    rae = {r[0].strip(): r for r in ws.iter_rows(min_row=2, values_only=True) if r[0]}
+    assert len(rae) == 89
+    for row in rows:
+        if row["destination"] in rae:
+            r = rae[row["destination"]]
+            assert (row["type_1"], row["type_2"]) == (r[1], r[2])
+            assert (int(row["romance_fit"]), int(row["family_fit"]), int(row["friends_fit"])) == (r[12], r[13], r[14])
 
 
-def test_each_country_has_exactly_one_hub():
-    assert len(HUBS) == 196
-    assert set(HUBS.values()) == {"BOS", "LHR", "IST", "SIN"}
-    for country in ("Vietnam", "Sri Lanka", "Vanuatu"):
-        assert HUBS[country] == "SIN"
+def test_places_are_in_the_right_country():
+    expected = {"Porto": "PT", "London": "GB", "Zion": "US", "Cornwall": "GB",
+                "Paraty": "BR", "Monteverde": "CR", "Bora Bora": "PF"}
+    for name, cc in expected.items():
+        assert BY_NAME[name].country_code == cc, name
 
 
-@pytest.mark.parametrize("country, hub", [
-    ("United Kingdom", "LHR"), ("France", "LHR"), ("United States", "BOS"),
-    ("Brazil", "BOS"), ("Turkey", "IST"), ("Kenya", "IST"),
-    ("Australia", "SIN"), ("India", "SIN"),
-])
-def test_hubs_follow_geography(country, hub):
-    assert HUBS[country] == hub
+def test_climate_is_plausible():
+    # Hand checks against well-known climates.
+    assert max(BY_NAME["Dubai"].temp_c) > 33
+    assert min(BY_NAME["Lapland"].temp_c) < -8
+    assert BY_NAME["Kerala"].rain_mm[MONTHS.index("July")] > 300
+    seville = BY_NAME["Seville"].temp_c
+    assert seville[MONTHS.index("July")] > seville[MONTHS.index("January")] + 15
 
 
-def test_hub_distances_follow_geography():
-    # The original sheet ranked these against the wrong hub.
-    assert min(BY_NAME["Sedona"].km_from, key=BY_NAME["Sedona"].km_from.get) == "BOS"
-    assert min(BY_NAME["Manila"].km_from, key=BY_NAME["Manila"].km_from.get) == "SIN"
-    assert BY_NAME["London"].km_from["LHR"] < 50
+def test_each_country_has_one_hub():
+    assert len(HUBS) == 196 and set(HUBS.values()) == {"BOS", "LHR", "IST", "SIN"}
 
 
 @pytest.mark.parametrize("typed, expected", [
     ("united kingdom", "United Kingdom"), ("  UK ", "United Kingdom"),
-    ("usa", "United States"), ("côte", None), ("Sao Tome and Principe",
-                                                  "Sao Tome and Principe"),
-    ("narnia", None),
+    ("usa", "United States"), ("narnia", None),
 ])
 def test_country_matching_is_forgiving(typed, expected):
     assert find_country(typed, HUBS) == expected
 
 
-# ------------------------------------------------------------- filters ----
-
-def test_types_match_in_either_order():
-    matches = filter_by_types(DESTS, "Wellness", "Nature Retreat")
-    assert matches["Bali"] is True          # tagged Wellness, Nature Retreat
-    assert matches["Byron Bay"] is False    # tagged Nature Retreat, Wellness
-    assert all(set(BY_NAME[n].types) == {"Wellness", "Nature Retreat"}
-               for n in matches)
+def test_language_menu_puts_common_languages_first():
+    langs = all_languages(DESTS)
+    assert langs[:3] == ["English", "Spanish", "French"]
+    assert "Arabic" in langs[:6]
 
 
-def test_budget_respects_distance_and_month():
-    tight = filter_by_budget(DESTS, "LHR", "tight")
-    moderate = filter_by_budget(DESTS, "LHR", "moderate")
-    assert tight < moderate
-    assert all(BY_NAME[n].km_from["LHR"] <= BUDGET_MAX_KM["tight"] for n in tight)
-    in_july = filter_by_budget(DESTS, "LHR", "tight", "July")
-    assert all("July" in BY_NAME[n].low_budget_months for n in in_july)
+# ------------------------------------------------------------- scorers ----
+
+def test_trip_length_caps_flight_distance():
+    weekend = [d for d in DESTS if in_reach(d, "LHR", "weekend")]
+    assert weekend and all(d.km_from["LHR"] <= REACH_KM["weekend"] for d in weekend)
+    assert len([d for d in DESTS if in_reach(d, "LHR", "long")]) == 300
+    names = {r.name for r in recommend(DESTS, prefs(trip_length="weekend"))}
+    assert "Paris" in names and "Bora Bora" not in names
 
 
-def test_season_with_month_filters_and_without_month_keeps_all():
-    hot_jan = filter_by_season(DESTS, "hot", "January")
-    assert "Cape Town" in hot_jan and "Bergen" not in hot_jan
-    assert filter_by_season(DESTS, "hot") == set(BY_NAME)
+def test_vacation_type_scores():
+    bali = BY_NAME["Bali"]                      # Wellness, Nature Retreat
+    assert type_score(bali, "Wellness", "Nature Retreat") == TYPE_SCORE["exact"]
+    assert type_score(bali, "Nature Retreat", "Wellness") == TYPE_SCORE["swapped"]
+    assert type_score(bali, "Wellness", "Gastronomy") == TYPE_SCORE["first_only"]
+    assert type_score(bali, "Gastronomy", "Wellness") == TYPE_SCORE["second_only"]
+    assert type_score(bali, "Gastronomy", "Luxury Escape") == 0
 
 
-# ------------------------------------------------------ month suggestions --
-
-def test_months_suggested_when_none_fixed():
-    prefs = Preferences(priorities=("season", "type"), season="hot",
-                        types=("Wellness", "Nature Retreat"))
-    bali = next(r for r in recommend(DESTS, prefs) if r.name == "Bali")
-    assert set(bali.suggested_months) == BY_NAME["Bali"].hot_months
-
-
-def test_season_and_budget_months_overlap():
-    prefs = Preferences(priorities=("budget", "season"), hub="LHR",
-                        budget="tight", season="cold")
-    for r in recommend(DESTS, prefs):
-        d = r.destination
-        if r.note is None:
-            assert set(r.suggested_months) == d.cold_months & d.low_budget_months
-        else:
-            assert not d.cold_months & d.low_budget_months
+def test_budget_prefers_near_and_cheap_and_flexible_ignores_cost():
+    near_cheap, far_dear = BY_NAME["Marrakech"], BY_NAME["Bora Bora"]
+    assert budget_score(near_cheap, "LHR", "tight") > budget_score(far_dear, "LHR", "tight")
+    assert budget_score(far_dear, "LHR", "moderate") >= 0.5
+    assert budget_score(near_cheap, "LHR", "flexible") == budget_score(far_dear, "LHR", "flexible") == 1
+    assert BUDGET_DISTANCE_KM["tight"] < BUDGET_DISTANCE_KM["moderate"]
 
 
-def test_fixed_month_is_echoed():
-    prefs = Preferences(priorities=("season", "budget"), month="July",
-                        season="hot", hub="LHR", budget="moderate")
-    assert all(r.suggested_months == ("July",) for r in recommend(DESTS, prefs))
+def test_unknown_price_is_neutral_not_penalised():
+    havana = BY_NAME["Havana"]
+    assert havana.price_level is None
+    assert 0 < budget_score(havana, "BOS", "tight") < 1
 
 
-# ---------------------------------------------------- every flowchart path --
+def test_weather_bands():
+    jul, jan = MONTHS.index("July"), MONTHS.index("January")
+    assert month_weather_score(BY_NAME["Dubai"], jul, "hot") == 1
+    assert month_weather_score(BY_NAME["Lapland"], jan, "cold") == 1
+    assert month_weather_score(BY_NAME["Lapland"], jan, "hot") == 0
+    # a very wet month scores half
+    kerala = BY_NAME["Kerala"]
+    assert month_weather_score(kerala, jul, "hot") <= 0.5
+    # no month fixed: the best month counts
+    assert season_score(BY_NAME["Seville"], "hot", None) == 1
 
-def _prefs_for(first, second, month, companions):
-    p = Preferences(priorities=(first, second), month=month, companions=companions)
-    if "type" in p.priorities:
-        p.types = ("Cultural Immersion", "Gastronomy")
-    if "budget" in p.priorities:
-        p.hub, p.budget = "LHR", "moderate"
-    if "season" in p.priorities:
-        p.season = "hot"
-    return p
+
+def test_language_main_beats_second():
+    assert language_score(BY_NAME["Fes"], "Arabic") > language_score(BY_NAME["Fes"], "French") > 0
+    assert language_score(BY_NAME["Fes"], "Japanese") == 0
+
+
+# ---------------------------------------------------- whole-flow checks ----
+
+def test_first_priority_counts_double():
+    r = recommend(DESTS, prefs(priorities=("language", "type"), language="Italian",
+                               types=("Luxury Escape", "Wellness")))[0]
+    expected = 2 * r.scores["language"] + r.scores["type"] + r.scores["companions"]
+    assert r.total == pytest.approx(expected)
+    assert r.total <= MAX_TOTAL
+
+
+def test_results_are_sorted_best_first_and_months_match():
+    results = recommend(DESTS, prefs(month=None, season="hot", priorities=("season", "type")))
+    totals = [r.total for r in results]
+    assert totals == sorted(totals, reverse=True)
+    for r in results[:20]:
+        for m in r.best_months:
+            assert month_weather_score(r.destination, MONTHS.index(m), "hot") >= 0.75
+
+
+def test_fixed_month_is_the_only_best_month():
+    for r in recommend(DESTS, prefs(month="October"))[:10]:
+        assert r.best_months == ("October",)
+
+
+def test_companions_change_the_order():
+    base = dict(priorities=("type", "budget"), types=("Urban Nightscape", "Gastronomy"),
+                budget="flexible")
+    friends = [r.name for r in recommend(DESTS, prefs(companions="friends", **base))[:10]]
+    family = [r.name for r in recommend(DESTS, prefs(companions="family", **base))[:10]]
+    assert friends != family
+
+
+def _full(first, second, month, companions, trip):
+    return prefs(priorities=(first, second), month=month, companions=companions,
+                 trip_length=trip, types=("Nature Retreat", "Adventure Tourism"),
+                 budget="tight", season="cold", language="Spanish")
 
 
 @pytest.mark.parametrize("first, second", list(itertools.permutations(CRITERIA, 2)))
 @pytest.mark.parametrize("month", [None, "July"])
-@pytest.mark.parametrize("companions", [None, *COMPANIONS])
-def test_every_path_returns_a_consistent_shortlist(first, second, month, companions):
-    prefs = _prefs_for(first, second, month, companions)
-    results = recommend(DESTS, prefs)
+@pytest.mark.parametrize("companions", COMPANIONS)
+@pytest.mark.parametrize("trip", ["weekend", "long"])
+def test_every_flowchart_path_gives_an_answer(first, second, month, companions, trip):
+    results = recommend(DESTS, _full(first, second, month, companions, trip))
+    assert results, "nothing is a hard limit, so there is always an answer"
     for r in results:
-        d = r.destination
-        if "type" in prefs.priorities:
-            assert set(d.types) == {"Cultural Immersion", "Gastronomy"}
-        if "budget" in prefs.priorities:
-            assert d.km_from["LHR"] <= BUDGET_MAX_KM["moderate"]
-            if month:
-                assert month in d.low_budget_months
-        if "season" in prefs.priorities and month:
-            assert month in d.hot_months
-        assert r.suggested_months
-    # priority order doesn't change who is on the list
-    swapped = recommend(DESTS, _prefs_for(second, first, month, companions))
-    assert {r.name for r in results} == {r.name for r in swapped}
-
-
-def test_ranking_puts_exact_order_then_best_fit_first():
-    prefs = Preferences(priorities=("type", "season"), season="hot",
-                        types=("Cultural Immersion", "Gastronomy"),
-                        companions="family")
-    results = recommend(DESTS, prefs)
-    keys = [(not r.exact_type_order, r.companion_fit) for r in results]
-    assert keys == sorted(keys)
+        assert set(r.scores) == {first, second, "companions"}
+        assert all(0 <= s <= 1 for s in r.scores.values())
+        assert r.scores["companions"] == FIT_SCORE[r.destination.fit[companions]]
 
 
 @pytest.mark.parametrize("bad", [
-    dict(priorities=("type", "type"), types=("Wellness", "Gastronomy")),
-    dict(priorities=("type", "season"), types=("Wellness", "Wellness"), season="hot"),
-    dict(priorities=("budget", "season"), hub="XXX", budget="tight", season="hot"),
-    dict(priorities=("season", "type"), season="warm", types=("Wellness", "Gastronomy")),
-    dict(priorities=("season", "budget"), month="Smarch", season="hot",
-         hub="LHR", budget="tight"),
+    dict(priorities=("type", "type")),
+    dict(types=("Wellness", "Wellness")),
+    dict(hub="XXX"),
+    dict(trip_length="fortnight"),
+    dict(priorities=("budget", "type"), budget="cheap"),
+    dict(season="warm"),
+    dict(priorities=("language", "type"), language=None),
+    dict(month="Smarch"),
+    dict(companions="pets"),
 ])
 def test_invalid_preferences_are_rejected(bad):
     with pytest.raises(ValueError):
-        recommend(DESTS, Preferences(**bad))
-
-
-# ----------------------------------------------------------------- CLI ----
-
-def run_cli(answers):
-    answers = iter(answers)
-    lines = []
-
-    def ask(prompt):
-        lines.append(prompt)
-        return next(answers)
-
-    choice = Conversation(ask=ask, say=lines.append).run(DESTS, HUBS)
-    return choice, "\n".join(map(str, lines))
-
-
-def test_cli_low_budget_path_completes():
-    # The original looped forever here.
-    choice, out = run_cli(["no", "2", "united kingdom", "1", "1", "e", "d", "yes", "1"])
-    assert "London Heathrow" in out
-    assert choice is not None
-
-
-def test_cli_recovers_from_bad_input_and_hides_first_priority():
-    choice, out = run_cli([
-        "maybe", "yes", "jul",      # bad yes/no, then month as an abbreviation
-        "4", "3", "1",              # bad priority, then Season: hot
-        "x", "3", "1",              # bad, then Season again (not offered), then Type
-        "b", "b", "g",              # same type twice is refused
-        "yes", "1",
-    ])
-    assert "Could you enter one of" in out
-    assert "secondary importance to you? (1. Vacation Type / 2. Low Budget): " in out
-    assert choice is not None
-
-
-def test_cli_reports_no_matches():
-    # No destination is tagged both Wellness and Urban Nightscape.
-    choice, out = run_cli(["no", "1", "b", "c", "3", "1", "yes"])
-    assert choice is None
-    assert "aren't any spots" in out
+        recommend(DESTS, prefs(**bad))

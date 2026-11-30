@@ -13,6 +13,9 @@ Standard library only; run from the repo folder:
     python3 scripts/fetch_sources.py
 
 It's safe to stop and rerun: places already downloaded are skipped.
+To download some places again (say their coordinates changed):
+
+    python3 scripts/fetch_sources.py --refresh Porto "Lake Bled"
 Sources and licences are listed in the README.
 """
 
@@ -56,6 +59,21 @@ def get_json(url, tries=4):
             wait = 5 * attempt
             print(f"    retrying in {wait}s ({err})")
             time.sleep(wait)
+
+
+def drop_places(path, names):
+    """Remove these destinations' rows so they are downloaded again."""
+    if not path.exists() or not names:
+        return
+    with open(path, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fields = reader.fieldnames
+        keep = [row for row in reader if row["destination"] not in names]
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(keep)
+    print(f"Will download again: {', '.join(sorted(names))}")
 
 
 def fetch_climate(places):
@@ -136,6 +154,11 @@ def main():
     with open(PLACES, newline="", encoding="utf-8") as f:
         places = list(csv.DictReader(f))
 
+    refresh = set(sys.argv[sys.argv.index("--refresh") + 1:]) if "--refresh" in sys.argv else set()
+    unknown = refresh - {p["destination"] for p in places}
+    if unknown:
+        sys.exit(f"Not in data/places.csv: {', '.join(sorted(unknown))}")
+    drop_places(OUT / "climate_normals.csv", refresh)
     period = fetch_climate(places)
     wb_updated = fetch_price_levels()
 
