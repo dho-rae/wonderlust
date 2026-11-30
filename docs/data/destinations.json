@@ -1,0 +1,3138 @@
+[
+ {
+  "name": "Algarve",
+  "types": [
+   "Luxury Escape",
+   "Wellness"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 5306,
+   "LHR": 1711,
+   "IST": 3174,
+   "SIN": 11840
+  }
+ },
+ {
+  "name": "Amsterdam",
+  "types": [
+   "Urban Nightscape",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 5553,
+   "LHR": 380,
+   "IST": 2179,
+   "SIN": 10503
+  }
+ },
+ {
+  "name": "Aspen",
+  "types": [
+   "Adventure Tourism",
+   "Luxury Escape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 1,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 3013,
+   "LHR": 7673,
+   "IST": 10002,
+   "SIN": 14519
+  }
+ },
+ {
+  "name": "Bali",
+  "types": [
+   "Wellness",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "May",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 16217,
+   "LHR": 12522,
+   "IST": 10348,
+   "SIN": 1670
+  }
+ },
+ {
+  "name": "Banff",
+  "types": [
+   "Nature Retreat",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "April",
+   "May",
+   "September",
+   "October"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 1,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 3473,
+   "LHR": 7079,
+   "IST": 9169,
+   "SIN": 13086
+  }
+ },
+ {
+  "name": "Bangkok",
+  "types": [
+   "Urban Nightscape",
+   "Gastronomy"
+  ],
+  "hot": [
+   "March",
+   "April",
+   "May"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 13715,
+   "LHR": 9555,
+   "IST": 7487,
+   "SIN": 1430
+  }
+ },
+ {
+  "name": "Barcelona",
+  "types": [
+   "Gastronomy",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 5860,
+   "LHR": 1139,
+   "IST": 2212,
+   "SIN": 10890
+  }
+ },
+ {
+  "name": "Bergen",
+  "types": [
+   "Nature Retreat",
+   "Wellness"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "October",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 5312,
+   "LHR": 1054,
+   "IST": 2658,
+   "SIN": 10350
+  }
+ },
+ {
+  "name": "Berlin",
+  "types": [
+   "Cultural Immersion",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 6077,
+   "LHR": 955,
+   "IST": 1703,
+   "SIN": 9926
+  }
+ },
+ {
+  "name": "Bora Bora",
+  "types": [
+   "Luxury Escape",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 10411,
+   "LHR": 15367,
+   "IST": 17370,
+   "SIN": 11795
+  }
+ },
+ {
+  "name": "Borneo",
+  "types": [
+   "Nature Retreat",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "March",
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 1,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 14592,
+   "LHR": 11260,
+   "IST": 9346,
+   "SIN": 1435
+  }
+ },
+ {
+  "name": "Bruges",
+  "types": [
+   "Cultural Immersion",
+   "Gastronomy"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 5491,
+   "LHR": 257,
+   "IST": 2236,
+   "SIN": 10636
+  }
+ },
+ {
+  "name": "Budapest",
+  "types": [
+   "Cultural Immersion",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 6698,
+   "LHR": 1471,
+   "IST": 1035,
+   "SIN": 9517
+  }
+ },
+ {
+  "name": "Budva",
+  "types": [
+   "Luxury Escape",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "March",
+   "April",
+   "May",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 6999,
+   "LHR": 1778,
+   "IST": 829,
+   "SIN": 9507
+  }
+ },
+ {
+  "name": "Buenos Aires",
+  "types": [
+   "Urban Nightscape",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 8656,
+   "LHR": 11109,
+   "IST": 12243,
+   "SIN": 15890
+  }
+ },
+ {
+  "name": "Byron Bay",
+  "types": [
+   "Nature Retreat",
+   "Wellness"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 15754,
+   "LHR": 16688,
+   "IST": 14888,
+   "SIN": 6244
+  }
+ },
+ {
+  "name": "Cancun",
+  "types": [
+   "Luxury Escape",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "May",
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 2781,
+   "LHR": 7938,
+   "IST": 10419,
+   "SIN": 17246
+  }
+ },
+ {
+  "name": "Cape Town",
+  "types": [
+   "Adventure Tourism",
+   "Gastronomy"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 12422,
+   "LHR": 9673,
+   "IST": 8428,
+   "SIN": 9684
+  }
+ },
+ {
+  "name": "Capri",
+  "types": [
+   "Luxury Escape",
+   "Gastronomy"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 6785,
+   "LHR": 1656,
+   "IST": 1220,
+   "SIN": 9888
+  }
+ },
+ {
+  "name": "Chiang Mai",
+  "types": [
+   "Wellness",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "March",
+   "April",
+   "May"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "February",
+   "March",
+   "April"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 13138,
+   "LHR": 9014,
+   "IST": 7012,
+   "SIN": 2013
+  }
+ },
+ {
+  "name": "Cusco",
+  "types": [
+   "Adventure Tourism",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 6216,
+   "LHR": 9950,
+   "IST": 11884,
+   "SIN": 18591
+  }
+ },
+ {
+  "name": "Da Nang",
+  "types": [
+   "Nature Retreat",
+   "Wellness"
+  ],
+  "hot": [
+   "May",
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "February",
+   "March",
+   "April"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 13517,
+   "LHR": 9849,
+   "IST": 7969,
+   "SIN": 1699
+  }
+ },
+ {
+  "name": "Dolomites",
+  "types": [
+   "Adventure Tourism",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 6299,
+   "LHR": 1068,
+   "IST": 1450,
+   "SIN": 10039
+  }
+ },
+ {
+  "name": "Dubai",
+  "types": [
+   "Urban Nightscape",
+   "Luxury Escape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "June",
+   "July",
+   "August"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 10715,
+   "LHR": 5508,
+   "IST": 3038,
+   "SIN": 5844
+  }
+ },
+ {
+  "name": "Dublin",
+  "types": [
+   "Cultural Immersion",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 4807,
+   "LHR": 444,
+   "IST": 2920,
+   "SIN": 11209
+  }
+ },
+ {
+  "name": "Dubrovnik",
+  "types": [
+   "Cultural Immersion",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "March",
+   "April",
+   "May",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 6927,
+   "LHR": 1707,
+   "IST": 892,
+   "SIN": 9568
+  }
+ },
+ {
+  "name": "Edinburgh",
+  "types": [
+   "Cultural Immersion",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 4936,
+   "LHR": 530,
+   "IST": 2820,
+   "SIN": 10939
+  }
+ },
+ {
+  "name": "Goa",
+  "types": [
+   "Wellness",
+   "Gastronomy"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "lowBudget": [
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 12643,
+   "LHR": 7582,
+   "IST": 5176,
+   "SIN": 3662
+  }
+ },
+ {
+  "name": "Gran Canaria",
+  "types": [
+   "Nature Retreat",
+   "Wellness"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 5194,
+   "LHR": 2883,
+   "IST": 4243,
+   "SIN": 12782
+  }
+ },
+ {
+  "name": "Granada",
+  "types": [
+   "Cultural Immersion",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 5637,
+   "LHR": 1607,
+   "IST": 2807,
+   "SIN": 11463
+  }
+ },
+ {
+  "name": "Hanoi",
+  "types": [
+   "Gastronomy",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "October",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 12959,
+   "LHR": 9257,
+   "IST": 7431,
+   "SIN": 2195
+  }
+ },
+ {
+  "name": "Ho Chi Minh",
+  "types": [
+   "Cultural Immersion",
+   "Gastronomy"
+  ],
+  "hot": [
+   "February",
+   "March",
+   "April",
+   "May"
+  ],
+  "cold": [
+   "January",
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 14096,
+   "LHR": 10217,
+   "IST": 8207,
+   "SIN": 1091
+  }
+ },
+ {
+  "name": "Hoi An",
+  "types": [
+   "Wellness",
+   "Gastronomy"
+  ],
+  "hot": [
+   "May",
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "February",
+   "March",
+   "April",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 13538,
+   "LHR": 9873,
+   "IST": 7991,
+   "SIN": 1683
+  }
+ },
+ {
+  "name": "Hong Kong",
+  "types": [
+   "Gastronomy",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "April",
+   "May",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 12807,
+   "LHR": 9648,
+   "IST": 8029,
+   "SIN": 2573
+  }
+ },
+ {
+  "name": "Honolulu",
+  "types": [
+   "Luxury Escape",
+   "Wellness"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "April",
+   "May",
+   "June",
+   "September",
+   "October",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 8182,
+   "LHR": 11628,
+   "IST": 13023,
+   "SIN": 10796
+  }
+ },
+ {
+  "name": "Ibiza",
+  "types": [
+   "Urban Nightscape",
+   "Gastronomy"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "April",
+   "May",
+   "June",
+   "September",
+   "October"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 5934,
+   "LHR": 1404,
+   "IST": 2329,
+   "SIN": 10994
+  }
+ },
+ {
+  "name": "Istanbul",
+  "types": [
+   "Gastronomy",
+   "Wellness"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 7758,
+   "LHR": 2519,
+   "IST": 33,
+   "SIN": 8657
+  }
+ },
+ {
+  "name": "Koh Samui",
+  "types": [
+   "Wellness",
+   "Luxury Escape"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "March"
+  ],
+  "cold": [
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 14171,
+   "LHR": 9888,
+   "IST": 7741,
+   "SIN": 1013
+  }
+ },
+ {
+  "name": "Kyoto",
+  "types": [
+   "Cultural Immersion",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 10990,
+   "LHR": 9493,
+   "IST": 8734,
+   "SIN": 4980
+  }
+ },
+ {
+  "name": "Lake Como",
+  "types": [
+   "Luxury Escape",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 6130,
+   "LHR": 941,
+   "IST": 1659,
+   "SIN": 10279
+  }
+ },
+ {
+  "name": "Las Vegas",
+  "types": [
+   "Urban Nightscape",
+   "Luxury Escape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 3817,
+   "LHR": 8386,
+   "IST": 10650,
+   "SIN": 14203
+  }
+ },
+ {
+  "name": "Lisbon",
+  "types": [
+   "Gastronomy",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 5126,
+   "LHR": 1570,
+   "IST": 3215,
+   "SIN": 11893
+  }
+ },
+ {
+  "name": "Livigno",
+  "types": [
+   "Adventure Tourism",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 6164,
+   "LHR": 946,
+   "IST": 1597,
+   "SIN": 10192
+  }
+ },
+ {
+  "name": "London",
+  "types": [
+   "Cultural Immersion",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 5261,
+   "LHR": 23,
+   "IST": 2468,
+   "SIN": 10858
+  }
+ },
+ {
+  "name": "Manila",
+  "types": [
+   "Gastronomy",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "March",
+   "April",
+   "May"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 13562,
+   "LHR": 10756,
+   "IST": 9125,
+   "SIN": 2377
+  }
+ },
+ {
+  "name": "Marrakech",
+  "types": [
+   "Gastronomy",
+   "Luxury Escape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 5592,
+   "LHR": 2290,
+   "IST": 3428,
+   "SIN": 11991
+  }
+ },
+ {
+  "name": "Medellín",
+  "types": [
+   "Urban Nightscape",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "April",
+   "May",
+   "June",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 4042,
+   "LHR": 8436,
+   "IST": 10729,
+   "SIN": 19168
+  }
+ },
+ {
+  "name": "Mexico City",
+  "types": [
+   "Urban Nightscape",
+   "Gastronomy"
+  ],
+  "hot": [
+   "March",
+   "April",
+   "May"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "April",
+   "May",
+   "June",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 3669,
+   "LHR": 8909,
+   "IST": 11393,
+   "SIN": 16593
+  }
+ },
+ {
+  "name": "Miami",
+  "types": [
+   "Urban Nightscape",
+   "Luxury Escape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 2027,
+   "LHR": 7104,
+   "IST": 9580,
+   "SIN": 16964
+  }
+ },
+ {
+  "name": "Monte Carlo",
+  "types": [
+   "Luxury Escape",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 6121,
+   "LHR": 1042,
+   "IST": 1764,
+   "SIN": 10429
+  }
+ },
+ {
+  "name": "Napa Valley",
+  "types": [
+   "Luxury Escape",
+   "Gastronomy"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 4304,
+   "LHR": 8549,
+   "IST": 10692,
+   "SIN": 13548
+  }
+ },
+ {
+  "name": "Naples",
+  "types": [
+   "Gastronomy",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 6768,
+   "LHR": 1631,
+   "IST": 1214,
+   "SIN": 9885
+  }
+ },
+ {
+  "name": "New Orleans",
+  "types": [
+   "Urban Nightscape",
+   "Gastronomy"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 2190,
+   "LHR": 7426,
+   "IST": 9909,
+   "SIN": 16226
+  }
+ },
+ {
+  "name": "New York City",
+  "types": [
+   "Cultural Immersion",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 310,
+   "LHR": 5550,
+   "IST": 8036,
+   "SIN": 15332
+  }
+ },
+ {
+  "name": "Palawan",
+  "types": [
+   "Nature Retreat",
+   "Wellness"
+  ],
+  "hot": [
+   "March",
+   "April",
+   "May"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 14137,
+   "LHR": 11077,
+   "IST": 9294,
+   "SIN": 1877
+  }
+ },
+ {
+  "name": "Palm Springs",
+  "types": [
+   "Luxury Escape",
+   "Wellness"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 4045,
+   "LHR": 8673,
+   "IST": 10941,
+   "SIN": 14251
+  }
+ },
+ {
+  "name": "Paris",
+  "types": [
+   "Gastronomy",
+   "Luxury Escape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 5527,
+   "LHR": 353,
+   "IST": 2224,
+   "SIN": 10741
+  }
+ },
+ {
+  "name": "Patagonia",
+  "types": [
+   "Nature Retreat",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 10309,
+   "LHR": 13184,
+   "IST": 14104,
+   "SIN": 14558
+  }
+ },
+ {
+  "name": "Phuket",
+  "types": [
+   "Luxury Escape",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "March"
+  ],
+  "cold": [
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 14324,
+   "LHR": 9928,
+   "IST": 7733,
+   "SIN": 954
+  }
+ },
+ {
+  "name": "Pokhara",
+  "types": [
+   "Adventure Tourism",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "March",
+   "April",
+   "May"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 11753,
+   "LHR": 7219,
+   "IST": 5156,
+   "SIN": 3671
+  }
+ },
+ {
+  "name": "Porto",
+  "types": [
+   "Cultural Immersion",
+   "Gastronomy"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 5494,
+   "LHR": 737,
+   "IST": 2402,
+   "SIN": 11041
+  }
+ },
+ {
+  "name": "Queenstown",
+  "types": [
+   "Adventure Tourism",
+   "Luxury Escape"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 15319,
+   "LHR": 18939,
+   "IST": 16770,
+   "SIN": 8164
+  }
+ },
+ {
+  "name": "Reykjavik",
+  "types": [
+   "Adventure Tourism",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "October",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 3912,
+   "LHR": 1878,
+   "IST": 4084,
+   "SIN": 11514
+  }
+ },
+ {
+  "name": "Rio de Janeiro",
+  "types": [
+   "Urban Nightscape",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 7800,
+   "LHR": 9260,
+   "IST": 10276,
+   "SIN": 15739
+  }
+ },
+ {
+  "name": "Rishikesh",
+  "types": [
+   "Wellness",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "April",
+   "May",
+   "June"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "lowBudget": [
+   "February",
+   "March",
+   "April",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 11366,
+   "LHR": 6690,
+   "IST": 4577,
+   "SIN": 4192
+  }
+ },
+ {
+  "name": "Rome",
+  "types": [
+   "Cultural Immersion",
+   "Gastronomy"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 6583,
+   "LHR": 1449,
+   "IST": 1350,
+   "SIN": 10029
+  }
+ },
+ {
+  "name": "Rotorua",
+  "types": [
+   "Adventure Tourism",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 14439,
+   "LHR": 18510,
+   "IST": 17229,
+   "SIN": 8562
+  }
+ },
+ {
+  "name": "Saint-Tropez",
+  "types": [
+   "Luxury Escape",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 6090,
+   "LHR": 1056,
+   "IST": 1827,
+   "SIN": 10497
+  }
+ },
+ {
+  "name": "Salzburg",
+  "types": [
+   "Nature Retreat",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 6293,
+   "LHR": 1052,
+   "IST": 1437,
+   "SIN": 9966
+  }
+ },
+ {
+  "name": "Santa Barbara",
+  "types": [
+   "Luxury Escape",
+   "Wellness"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August",
+   "September",
+   "October"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 4274,
+   "LHR": 8782,
+   "IST": 11002,
+   "SIN": 13972
+  }
+ },
+ {
+  "name": "Santa Fe",
+  "types": [
+   "Wellness",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 3084,
+   "LHR": 7924,
+   "IST": 10291,
+   "SIN": 14857
+  }
+ },
+ {
+  "name": "Santorini",
+  "types": [
+   "Luxury Escape",
+   "Wellness"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "March",
+   "April",
+   "May",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 7842,
+   "LHR": 2639,
+   "IST": 611,
+   "SIN": 8895
+  }
+ },
+ {
+  "name": "São Paulo",
+  "types": [
+   "Urban Nightscape",
+   "Gastronomy"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 7745,
+   "LHR": 9479,
+   "IST": 10580,
+   "SIN": 16003
+  }
+ },
+ {
+  "name": "Sedona",
+  "types": [
+   "Wellness",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 3601,
+   "LHR": 8322,
+   "IST": 10638,
+   "SIN": 14533
+  }
+ },
+ {
+  "name": "Seville",
+  "types": [
+   "Cultural Immersion",
+   "Gastronomy"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 5441,
+   "LHR": 1625,
+   "IST": 2998,
+   "SIN": 11662
+  }
+ },
+ {
+  "name": "Shanghai",
+  "types": [
+   "Urban Nightscape",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "December"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 11734,
+   "LHR": 9216,
+   "IST": 7989,
+   "SIN": 3794
+  }
+ },
+ {
+  "name": "Siem Reap",
+  "types": [
+   "Cultural Immersion",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 13796,
+   "LHR": 9810,
+   "IST": 7795,
+   "SIN": 1334
+  }
+ },
+ {
+  "name": "Singapore",
+  "types": [
+   "Gastronomy",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "June",
+   "July",
+   "August"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 15133,
+   "LHR": 10878,
+   "IST": 8672,
+   "SIN": 18
+  }
+ },
+ {
+  "name": "Taghazout",
+  "types": [
+   "Adventure Tourism",
+   "Wellness"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 5532,
+   "LHR": 2459,
+   "IST": 3627,
+   "SIN": 12170
+  }
+ },
+ {
+  "name": "Taipei",
+  "types": [
+   "Gastronomy",
+   "Urban Nightscape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "December"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 2,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 12409,
+   "LHR": 9801,
+   "IST": 8421,
+   "SIN": 3237
+  }
+ },
+ {
+  "name": "Tamarindo",
+  "types": [
+   "Wellness",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 3846,
+   "LHR": 8795,
+   "IST": 11224,
+   "SIN": 18322
+  }
+ },
+ {
+  "name": "Tokyo",
+  "types": [
+   "Urban Nightscape",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 10792,
+   "LHR": 9574,
+   "IST": 8941,
+   "SIN": 5302
+  }
+ },
+ {
+  "name": "Tulum",
+  "types": [
+   "Wellness",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "December"
+  ],
+  "cold": [
+   "June",
+   "July",
+   "August"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "July",
+   "August",
+   "September"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 2906,
+   "LHR": 8061,
+   "IST": 10541,
+   "SIN": 17311
+  }
+ },
+ {
+  "name": "Tuscany",
+  "types": [
+   "Luxury Escape",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 2,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 6388,
+   "LHR": 1222,
+   "IST": 1458,
+   "SIN": 10123
+  }
+ },
+ {
+  "name": "Valencia",
+  "types": [
+   "Gastronomy",
+   "Cultural Immersion"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 3,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 5767,
+   "LHR": 1334,
+   "IST": 2464,
+   "SIN": 11137
+  }
+ },
+ {
+  "name": "Vancouver",
+  "types": [
+   "Nature Retreat",
+   "Adventure Tourism"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 3,
+   "family": 1,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 4028,
+   "LHR": 7571,
+   "IST": 9580,
+   "SIN": 12812
+  }
+ },
+ {
+  "name": "Venice",
+  "types": [
+   "Cultural Immersion",
+   "Luxury Escape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "January",
+   "February",
+   "March",
+   "November",
+   "December"
+  ],
+  "fit": {
+   "romance": 1,
+   "family": 3,
+   "friends": 2
+  },
+  "km": {
+   "BOS": 6372,
+   "LHR": 1155,
+   "IST": 1403,
+   "SIN": 10029
+  }
+ },
+ {
+  "name": "Whistler",
+  "types": [
+   "Adventure Tourism",
+   "Nature Retreat"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "April",
+   "May",
+   "June",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 1
+  },
+  "km": {
+   "BOS": 4002,
+   "LHR": 7485,
+   "IST": 9485,
+   "SIN": 12764
+  }
+ },
+ {
+  "name": "Zermatt",
+  "types": [
+   "Adventure Tourism",
+   "Luxury Escape"
+  ],
+  "hot": [
+   "June",
+   "July",
+   "August"
+  ],
+  "cold": [
+   "January",
+   "February",
+   "December"
+  ],
+  "lowBudget": [
+   "May",
+   "June",
+   "September",
+   "October",
+   "November"
+  ],
+  "fit": {
+   "romance": 2,
+   "family": 1,
+   "friends": 3
+  },
+  "km": {
+   "BOS": 6027,
+   "LHR": 853,
+   "IST": 1764,
+   "SIN": 10380
+  }
+ }
+]

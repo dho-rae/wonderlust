@@ -1,0 +1,90 @@
+destination,type_1,type_2,hot_months,cold_months,low_budget_months,romance_fit,family_fit,friends_fit,located_at,lat,lon,km_from_BOS,km_from_LHR,km_from_IST,km_from_SIN
+Algarve,Luxury Escape,Wellness,June|July|August,January|February|December,January|February|March|November|December,1,2,3,Faro,37.0187,-7.9272,5306,1711,3174,11840
+Amsterdam,Urban Nightscape,Cultural Immersion,June|July|August,January|February|December,January|February|November,2,3,1,Amsterdam,52.374,4.8897,5553,380,2179,10503
+Aspen,Adventure Tourism,Luxury Escape,June|July|August,January|February|December,April|May|June|July|August|September|October|November,3,1,2,Aspen,39.1911,-106.8175,3013,7673,10002,14519
+Bali,Wellness,Nature Retreat,April|May|June|July|August|September|October,January|February|March|November|December,January|February|March|April|May|September|October|November,1,2,2,Denpasar,-8.65,115.2167,16217,12522,10348,1670
+Banff,Nature Retreat,Adventure Tourism,June|July|August,January|February|December,April|May|September|October,3,1,2,Banff,51.1762,-115.5698,3473,7079,9169,13086
+Bangkok,Urban Nightscape,Gastronomy,March|April|May,January|February|November|December,May|June|July|August|September|October,3,2,1,Bangkok,13.754,100.5014,13715,9555,7487,1430
+Barcelona,Gastronomy,Urban Nightscape,June|July|August,January|February|December,January|February|November|December,2,2,1,Barcelona,41.3888,2.159,5860,1139,2212,10890
+Bergen,Nature Retreat,Wellness,June|July|August,January|February|December,January|February|March|April|October|November|December,2,1,2,Bergen,60.393,5.3242,5312,1054,2658,10350
+Berlin,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|March|November,3,2,1,Berlin,52.5244,13.4105,6077,955,1703,9926
+Bora Bora,Luxury Escape,Adventure Tourism,May|June|July|August|September|October,January|February|March|April|November|December,January|February|March|April|November|December,1,2,3,Papeete,-17.5347,-149.5684,10411,15367,17370,11795
+Borneo,Nature Retreat,Adventure Tourism,March|April|May|June|July|August|September|October,January|February|November|December,January|February|November|December,1,1,3,Kota Kinabalu,5.9749,116.0724,14592,11260,9346,1435
+Bruges,Cultural Immersion,Gastronomy,June|July|August,January|February|December,January|February|March|November|December,2,2,2,Brugge,51.2089,3.2242,5491,257,2236,10636
+Budapest,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|November,2,2,1,Budapest,47.4984,19.0404,6698,1471,1035,9517
+Budva,Luxury Escape,Adventure Tourism,June|July|August,January|February|December,March|April|May|September|October|November,1,2,2,Budva,42.2872,18.8392,6999,1778,829,9507
+Buenos Aires,Urban Nightscape,Cultural Immersion,January|February|December,June|July|August,May|June|July|August|September,3,2,1,Buenos Aires,-34.6131,-58.3772,8656,11109,12243,15890
+Byron Bay,Nature Retreat,Wellness,January|February|December,June|July|August,May|June|July|August|September,1,1,1,Byron Bay,-28.6499,153.6125,15754,16688,14888,6244
+Cancun,Luxury Escape,Adventure Tourism,May|June|July|August,January|February|December,September|October|November,1,2,3,Cancun,21.1743,-86.8466,2781,7938,10419,17246
+Cape Town,Adventure Tourism,Gastronomy,January|February|December,June|July|August,May|June|July|August|September,1,1,1,Cape Town,-33.9258,18.4232,12422,9673,8428,9684
+Capri,Luxury Escape,Gastronomy,June|July|August,January|February|December,January|February|March|November|December,1,2,3,Capri,40.5507,14.2426,6785,1656,1220,9888
+Chiang Mai,Wellness,Nature Retreat,March|April|May,January|February|November|December,February|March|April,2,2,1,Chiang Mai,18.7904,98.9847,13138,9014,7012,2013
+Cusco,Adventure Tourism,Nature Retreat,May|June|July|August|September|October,January|February|March|April|November|December,January|February|March|November|December,3,2,1,Cusco,-13.5319,-71.967,6216,9950,11884,18591
+Da Nang,Nature Retreat,Wellness,May|June|July|August,January|February|December,February|March|April,2,1,1,Da Nang,16.0678,108.2208,13517,9849,7969,1699
+Dolomites,Adventure Tourism,Nature Retreat,June|July|August,January|February|December,May|June|July|August|September,2,1,1,Cortina d'Ampezzo,46.5369,12.139,6299,1068,1450,10039
+Dubai,Urban Nightscape,Luxury Escape,June|July|August|September,January|February|December,June|July|August,2,1,2,Dubai,25.0772,55.3093,10715,5508,3038,5844
+Dublin,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|November,2,2,1,Dublin,53.3331,-6.2489,4807,444,2920,11209
+Dubrovnik,Cultural Immersion,Nature Retreat,June|July|August,January|February|December,March|April|May|September|October|November,1,3,2,Dubrovnik,42.6412,18.1091,6927,1707,892,9568
+Edinburgh,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|November,2,1,1,Edinburgh,55.9521,-3.1965,4936,530,2820,10939
+Goa,Wellness,Gastronomy,January|February|March|November|December,June|July|August|September,April|May|June|July|August|September,1,2,1,Panaji,15.4957,73.8262,12643,7582,5176,3662
+Gran Canaria,Nature Retreat,Wellness,June|July|August|September,January|February|December,May|June|July|August|September,1,3,1,Las Palmas de Gran Canaria,28.1018,-15.4157,5194,2883,4243,12782
+Granada,Cultural Immersion,Nature Retreat,June|July|August,January|February|December,January|February|December,2,1,2,Granada,37.1882,-3.6067,5637,1607,2807,11463
+Hanoi,Gastronomy,Cultural Immersion,May|June|July|August|September,January|February|December,January|February|March|April|October|November|December,2,2,1,Hanoi,21.0245,105.8412,12959,9257,7431,2195
+Ho Chi Minh,Cultural Immersion,Gastronomy,February|March|April|May,January|November|December,May|June|July|August|September|October,3,2,1,Ho Chi Minh City,10.823,106.6296,14096,10217,8207,1091
+Hoi An,Wellness,Gastronomy,May|June|July|August,January|February|December,February|March|April|September|October|November,1,3,1,Hoi An,15.8794,108.335,13538,9873,7991,1683
+Hong Kong,Gastronomy,Urban Nightscape,June|July|August|September,January|February|December,April|May|September|October|November,3,2,1,Hong Kong,22.2783,114.1747,12807,9648,8029,2573
+Honolulu,Luxury Escape,Wellness,June|July|August|September,January|February|December,April|May|June|September|October|November|December,2,1,3,Honolulu,21.3069,-157.8583,8182,11628,13023,10796
+Ibiza,Urban Nightscape,Gastronomy,June|July|August,January|February|December,April|May|June|September|October,1,3,1,Ibiza,38.9088,1.433,5934,1404,2329,10994
+Istanbul,Gastronomy,Wellness,June|July|August,January|February|December,January|February|November|December,2,2,1,Istanbul,41.0138,28.9497,7758,2519,33,8657
+Koh Samui,Wellness,Luxury Escape,January|February|March,November|December,September|October|November,1,2,2,Ko Samui,9.5357,99.9357,14171,9888,7741,1013
+Kyoto,Cultural Immersion,Nature Retreat,June|July|August,January|February|December,January|February|December,1,2,3,Kyoto,35.0211,135.7538,10990,9493,8734,4980
+Lake Como,Luxury Escape,Nature Retreat,June|July|August,January|February|December,January|February|March|November|December,1,2,3,Como,45.8082,9.0832,6130,941,1659,10279
+Las Vegas,Urban Nightscape,Luxury Escape,June|July|August,January|February|December,January|February|December,2,3,1,Las Vegas,36.175,-115.1372,3817,8386,10650,14203
+Lisbon,Gastronomy,Cultural Immersion,June|July|August,January|February|December,January|February|March|November|December,2,2,1,Lisbon,38.7251,-9.1498,5126,1570,3215,11893
+Livigno,Adventure Tourism,Nature Retreat,June|July|August,January|February|December,January|February|March|December,2,1,1,Livigno,46.5363,10.1335,6164,946,1597,10192
+London,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|November,3,2,1,London,51.5085,-0.1257,5261,23,2468,10858
+Manila,Gastronomy,Urban Nightscape,March|April|May,January|February|December,June|July|August|September|October,3,2,1,Manila,14.6042,120.9822,13562,10756,9125,2377
+Marrakech,Gastronomy,Luxury Escape,June|July|August,January|February|December,May|June|July|August|September,2,1,2,Marrakesh,31.6342,-7.9999,5592,2290,3428,11991
+Medellín,Urban Nightscape,Cultural Immersion,January|February|December,June|July|August,April|May|June|September|October|November,3,2,1,Medellín,6.245,-75.5715,4042,8436,10729,19168
+Mexico City,Urban Nightscape,Gastronomy,March|April|May,January|February|November|December,April|May|June|September|October|November,3,2,1,Mexico City,19.4285,-99.1277,3669,8909,11393,16593
+Miami,Urban Nightscape,Luxury Escape,June|July|August|September,January|February|December,September|October|November,2,3,1,Miami,25.7743,-80.1937,2027,7104,9580,16964
+Monte Carlo,Luxury Escape,Urban Nightscape,June|July|August,January|February|December,January|February|March|November|December,1,3,2,Monte-Carlo,43.7398,7.4273,6121,1042,1764,10429
+Napa Valley,Luxury Escape,Gastronomy,June|July|August,January|February|December,January|February|March|November|December,1,2,2,Napa,38.2971,-122.2855,4304,8549,10692,13548
+Naples,Gastronomy,Cultural Immersion,June|July|August,January|February|December,January|February|March|November|December,2,2,1,Naples,40.8522,14.2681,6768,1631,1214,9885
+New Orleans,Urban Nightscape,Gastronomy,June|July|August,January|February|December,May|June|July|August|September,3,2,1,New Orleans,29.9547,-90.0751,2190,7426,9909,16226
+New York City,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|March|November,3,2,1,New York City,40.7143,-74.006,310,5550,8036,15332
+Palawan,Nature Retreat,Wellness,March|April|May,January|February|December,June|July|August|September,1,3,2,Puerto Princesa,9.7392,118.7353,14137,11077,9294,1877
+Palm Springs,Luxury Escape,Wellness,June|July|August,January|February|December,June|July|August|September,2,2,1,Palm Springs,33.8303,-116.5453,4045,8673,10941,14251
+Paris,Gastronomy,Luxury Escape,June|July|August,January|February|December,January|February|November,1,3,2,Paris,48.8534,2.3488,5527,353,2224,10741
+Patagonia,Nature Retreat,Adventure Tourism,January|February|December,June|July|August,April|May|June|July|August|September,2,1,1,El Calafate,-50.3407,-72.2768,10309,13184,14104,14558
+Phuket,Luxury Escape,Adventure Tourism,January|February|March,November|December,May|June|July|August|September|October,1,2,2,Phuket,7.8906,98.3981,14324,9928,7733,954
+Pokhara,Adventure Tourism,Nature Retreat,March|April|May,January|February|December,January|February|November|December,2,2,1,Pokhara,28.2669,83.9685,11753,7219,5156,3671
+Porto,Cultural Immersion,Gastronomy,June|July|August,January|February|December,January|February|November|December,1,3,1,Porto,44.8412,-0.5805,5494,737,2402,11041
+Queenstown,Adventure Tourism,Luxury Escape,January|February|December,June|July|August,May|June|July|August|September,2,1,2,Queenstown,-45.0302,168.6627,15319,18939,16770,8164
+Reykjavik,Adventure Tourism,Urban Nightscape,June|July|August,January|February|December,January|February|March|April|October|November|December,1,3,1,Reykjavik,64.1355,-21.8954,3912,1878,4084,11514
+Rio de Janeiro,Urban Nightscape,Adventure Tourism,January|February|December,June|July|August,May|June|July|August|September,2,3,1,Rio de Janeiro,-22.9064,-43.1822,7800,9260,10276,15739
+Rishikesh,Wellness,Adventure Tourism,April|May|June,January|February|November|December,February|March|April|September|October|November,3,2,1,Rishikesh,30.1078,78.2926,11366,6690,4577,4192
+Rome,Cultural Immersion,Gastronomy,June|July|August,January|February|December,January|February|March|November|December,1,3,2,Rome,41.8919,12.5113,6583,1449,1350,10029
+Rotorua,Adventure Tourism,Nature Retreat,January|February|December,June|July|August,May|June|July|August|September,3,2,1,Rotorua,-38.1387,176.2452,14439,18510,17229,8562
+Saint-Tropez,Luxury Escape,Urban Nightscape,June|July|August,January|February|December,January|February|March|November,1,2,3,Saint-Tropez,43.2676,6.6405,6090,1056,1827,10497
+Salzburg,Nature Retreat,Cultural Immersion,June|July|August,January|February|December,January|February|November,2,1,1,Salzburg,47.7994,13.044,6293,1052,1437,9966
+Santa Barbara,Luxury Escape,Wellness,June|July|August|September|October,January|February|December,January|February|March|November|December,2,1,3,Santa Barbara,34.4208,-119.6982,4274,8782,11002,13972
+Santa Fe,Wellness,Cultural Immersion,June|July|August,January|February|December,January|February|November|December,3,2,1,Santa Fe,35.687,-105.9378,3084,7924,10291,14857
+Santorini,Luxury Escape,Wellness,June|July|August,January|February|December,March|April|May|September|October|November,1,2,3,Firá,36.4211,25.4309,7842,2639,611,8895
+São Paulo,Urban Nightscape,Gastronomy,January|February|December,June|July|August,May|June|July|August|September,3,2,1,São Paulo,-23.5475,-46.6361,7745,9479,10580,16003
+Sedona,Wellness,Adventure Tourism,June|July|August,January|February|December,May|June|July|August|September,1,3,1,Sedona,34.8697,-111.761,3601,8322,10638,14533
+Seville,Cultural Immersion,Gastronomy,June|July|August,January|February|December,January|February|March|November|December,1,1,1,Sevilla,37.3828,-5.9732,5441,1625,2998,11662
+Shanghai,Urban Nightscape,Cultural Immersion,June|July|August|September,January|February|December,January|February|December,3,2,1,Shanghai,31.2222,121.4581,11734,9216,7989,3794
+Siem Reap,Cultural Immersion,Adventure Tourism,January|February|March|November|December,June|July|August,May|June|July|August|September,3,1,1,Siem Reap,13.3618,103.8606,13796,9810,7795,1334
+Singapore,Gastronomy,Urban Nightscape,June|July|August,January|February|December,June|July|August,3,2,1,Singapore,1.2897,103.8501,15133,10878,8672,18
+Taghazout,Adventure Tourism,Wellness,June|July|August,January|February|December,January|February|December,2,3,1,Agadir,30.4202,-9.5982,5532,2459,3627,12170
+Taipei,Gastronomy,Urban Nightscape,June|July|August|September,January|February|December,January|February|December,3,2,1,Taipei,25.0531,121.5264,12409,9801,8421,3237
+Tamarindo,Wellness,Adventure Tourism,January|February|March|April|December,June|July|August,September|October|November,2,3,1,Tamarindo,10.2991,-85.8411,3846,8795,11224,18322
+Tokyo,Urban Nightscape,Cultural Immersion,June|July|August,January|February|December,January|February|December,2,3,1,Tokyo,35.6895,139.6917,10792,9574,8941,5302
+Tulum,Wellness,Nature Retreat,January|February|March|April|December,June|July|August,May|June|July|August|September,1,3,2,Tulum,20.2117,-87.4633,2906,8061,10541,17311
+Tuscany,Luxury Escape,Nature Retreat,June|July|August,January|February|December,January|February|March|November|December,1,2,3,Florence,43.7792,11.2463,6388,1222,1458,10123
+Valencia,Gastronomy,Cultural Immersion,June|July|August,January|February|December,January|February|March|November|December,2,3,1,Valencia,39.4739,-0.3797,5767,1334,2464,11137
+Vancouver,Nature Retreat,Adventure Tourism,June|July|August,January|February|December,January|February|March|November|December,3,1,2,Vancouver,49.2497,-123.1193,4028,7571,9580,12812
+Venice,Cultural Immersion,Luxury Escape,June|July|August,January|February|December,January|February|March|November|December,1,3,2,Venice,45.4371,12.3326,6372,1155,1403,10029
+Whistler,Adventure Tourism,Nature Retreat,June|July|August,January|February|December,April|May|June|September|October|November,2,1,1,Whistler,50.1182,-122.954,4002,7485,9485,12764
+Zermatt,Adventure Tourism,Luxury Escape,June|July|August,January|February|December,May|June|September|October|November,2,1,3,Zermatt,46.02,7.7486,6027,853,1764,10380

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wonderlust"
+version = "2.0.0"
+description = "Shortlists travel destinations from two ranked priorities."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Raeesa Dhoda" }]
+
+[project.scripts]
+wonderlust = "wonderlust.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
