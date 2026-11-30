@@ -4,8 +4,8 @@ Reads data/places.csv and writes:
 
     data/sources/climate_normals.csv   monthly mean temperature and rainfall
                                        for every destination (NASA POWER)
-    data/sources/price_level.csv       price level ratio by country and year
-                                       (World Bank, PA.NUS.PPPC.RF)
+    data/sources/price_level.csv       price level index by country (US = 100)
+                                       (World Bank, PA.NUS.PRVT.PLI)
     data/sources/fetch_log.json        when it ran and what period the data covers
 
 Standard library only; run from the repo folder:
@@ -32,11 +32,12 @@ OUT = ROOT / "data" / "sources"
 POWER_URL = ("https://power.larc.nasa.gov/api/temporal/climatology/point"
              "?parameters=T2M,PRECTOTCORR&community=RE"
              "&latitude={lat}&longitude={lon}&format=JSON")
-# Tried in order until one works. mrnev=1 asks for each country's most recent value.
+# Price level index for household consumption (US = 100): what everyday
+# things cost compared with the US. mrnev=1 asks for each country's most
+# recent value. (PA.NUS.PPPC.RF, the GDP-wide ratio, has been archived.)
 WORLD_BANK_URLS = [
-    "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPPC.RF?format=json&per_page=500&mrnev=1",
-    "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPPC.RF?format=json&per_page=500&mrnev=1&source=2",
-    "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPPC.RF?format=json&per_page=500&date=2019:2024",
+    "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PLI?format=json&per_page=500&mrnev=1",
+    "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PRVT.PLI?format=json&per_page=500&mrnev=1&source=2",
 ]
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
           "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
@@ -117,7 +118,7 @@ def fetch_price_levels():
     kept = 0
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["iso2", "iso3", "country", "year", "price_level_ratio"])
+        writer.writerow(["iso2", "iso3", "country", "year", "price_level_index"])
         for r in rows:
             if r.get("value") is None:
                 continue

@@ -60,7 +60,7 @@ REMOTE_MIN_KM_TO_CITY = 200     # ...and at least this far from a big city
 BIG_CITY = 250_000
 # Small and far from a city, but busy, sociable traveller hubs all the same.
 SOCIABLE_HUBS = {"Queenstown", "Pai", "Santorini"}
-EXPENSIVE_PRICE_LEVEL = 0.85    # World Bank price level ratio (US = 1.0)
+EXPENSIVE_PRICE_LEVEL = 85      # World Bank household price level index (US = 100)
 
 
 def haversine_km(lat1, lon1, lat2, lon2):
