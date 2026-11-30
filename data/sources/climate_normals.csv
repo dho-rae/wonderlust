@@ -1,0 +1,3601 @@
+destination,month,mean_temp_c,rain_mm
+Abu Dhabi,Jan,19.9,11
+Abu Dhabi,Feb,20.6,5
+Abu Dhabi,Mar,23.1,13
+Abu Dhabi,Apr,26.9,6
+Abu Dhabi,May,30.8,3
+Abu Dhabi,Jun,32.8,3
+Abu Dhabi,Jul,34.7,1
+Abu Dhabi,Aug,35.2,1
+Abu Dhabi,Sep,33.6,4
+Abu Dhabi,Oct,30.8,1
+Abu Dhabi,Nov,26.6,6
+Abu Dhabi,Dec,22.5,9
+Accra,Jan,27.3,22
+Accra,Feb,27.8,44
+Accra,Mar,27.9,104
+Accra,Apr,27.7,134
+Accra,May,27.2,196
+Accra,Jun,25.9,197
+Accra,Jul,24.6,91
+Accra,Aug,24.1,40
+Accra,Sep,25.1,102
+Accra,Oct,26.1,148
+Accra,Nov,27.0,64
+Accra,Dec,27.4,25
+Addis Ababa,Jan,15.4,12
+Addis Ababa,Feb,16.9,27
+Addis Ababa,Mar,17.8,56
+Addis Ababa,Apr,17.7,90
+Addis Ababa,May,18.1,89
+Addis Ababa,Jun,17.7,116
+Addis Ababa,Jul,15.9,239
+Addis Ababa,Aug,15.6,246
+Addis Ababa,Sep,15.5,145
+Addis Ababa,Oct,14.4,34
+Addis Ababa,Nov,14.1,16
+Addis Ababa,Dec,14.1,13
+Alaska,Jan,-8.3,53
+Alaska,Feb,-6.5,51
+Alaska,Mar,-5.6,39
+Alaska,Apr,0.4,38
+Alaska,May,6.5,47
+Alaska,Jun,11.1,59
+Alaska,Jul,13.5,83
+Alaska,Aug,12.7,110
+Alaska,Sep,8.3,118
+Alaska,Oct,2.0,87
+Alaska,Nov,-5.2,71
+Alaska,Dec,-7.0,64
+Albanian Riviera,Jan,6.5,119
+Albanian Riviera,Feb,7.2,104
+Albanian Riviera,Mar,9.8,91
+Albanian Riviera,Apr,13.1,58
+Albanian Riviera,May,17.7,50
+Albanian Riviera,Jun,22.8,28
+Albanian Riviera,Jul,26.1,16
+Albanian Riviera,Aug,26.2,24
+Albanian Riviera,Sep,21.3,84
+Albanian Riviera,Oct,16.7,110
+Albanian Riviera,Nov,12.3,140
+Albanian Riviera,Dec,8.0,150
+Algarve,Jan,12.9,50
+Algarve,Feb,12.9,53
+Algarve,Mar,14.2,67
+Algarve,Apr,15.8,62
+Algarve,May,18.4,35
+Algarve,Jun,21.4,8
+Algarve,Jul,23.4,1
+Algarve,Aug,23.8,4
+Algarve,Sep,22.0,22
+Algarve,Oct,19.7,75
+Algarve,Nov,15.9,94
+Algarve,Dec,13.9,72
+Amalfi Coast,Jan,12.2,102
+Amalfi Coast,Feb,11.8,82
+Amalfi Coast,Mar,13.1,74
+Amalfi Coast,Apr,15.2,57
+Amalfi Coast,May,18.6,41
+Amalfi Coast,Jun,22.6,30
+Amalfi Coast,Jul,25.3,21
+Amalfi Coast,Aug,25.8,24
+Amalfi Coast,Sep,23.4,77
+Amalfi Coast,Oct,20.4,88
+Amalfi Coast,Nov,17.1,130
+Amalfi Coast,Dec,13.8,101
+Amazon (Brazil),Jan,26.5,224
+Amazon (Brazil),Feb,26.2,236
+Amazon (Brazil),Mar,26.2,268
+Amazon (Brazil),Apr,26.1,262
+Amazon (Brazil),May,26.2,205
+Amazon (Brazil),Jun,26.0,119
+Amazon (Brazil),Jul,26.3,76
+Amazon (Brazil),Aug,27.6,50
+Amazon (Brazil),Sep,28.9,68
+Amazon (Brazil),Oct,29.2,103
+Amazon (Brazil),Nov,28.4,135
+Amazon (Brazil),Dec,27.1,213
+Amazon (Peru),Jan,25.7,301
+Amazon (Peru),Feb,25.8,251
+Amazon (Peru),Mar,25.7,367
+Amazon (Peru),Apr,25.7,305
+Amazon (Peru),May,25.5,278
+Amazon (Peru),Jun,25.1,218
+Amazon (Peru),Jul,25.1,167
+Amazon (Peru),Aug,25.6,157
+Amazon (Peru),Sep,25.9,189
+Amazon (Peru),Oct,25.9,286
+Amazon (Peru),Nov,25.9,291
+Amazon (Peru),Dec,25.8,298
+Amsterdam,Jan,3.5,75
+Amsterdam,Feb,3.5,64
+Amsterdam,Mar,5.6,53
+Amsterdam,Apr,9.2,40
+Amsterdam,May,12.7,57
+Amsterdam,Jun,15.8,63
+Amsterdam,Jul,17.9,81
+Amsterdam,Aug,18.0,90
+Amsterdam,Sep,15.3,70
+Amsterdam,Oct,11.6,78
+Amsterdam,Nov,7.7,76
+Amsterdam,Dec,4.6,81
+Antalya,Jan,7.1,182
+Antalya,Feb,8.2,97
+Antalya,Mar,11.1,69
+Antalya,Apr,14.7,55
+Antalya,May,19.4,42
+Antalya,Jun,24.4,18
+Antalya,Jul,28.6,6
+Antalya,Aug,29.0,5
+Antalya,Sep,25.0,25
+Antalya,Oct,19.4,64
+Antalya,Nov,13.5,91
+Antalya,Dec,9.0,175
+Antigua Guatemala,Jan,19.2,5
+Antigua Guatemala,Feb,20.8,7
+Antigua Guatemala,Mar,22.2,12
+Antigua Guatemala,Apr,23.4,41
+Antigua Guatemala,May,22.7,163
+Antigua Guatemala,Jun,21.5,225
+Antigua Guatemala,Jul,21.3,172
+Antigua Guatemala,Aug,21.2,223
+Antigua Guatemala,Sep,20.8,243
+Antigua Guatemala,Oct,20.4,191
+Antigua Guatemala,Nov,19.3,43
+Antigua Guatemala,Dec,18.9,8
+Arequipa,Jan,11.6,35
+Arequipa,Feb,11.5,47
+Arequipa,Mar,11.6,25
+Arequipa,Apr,11.4,6
+Arequipa,May,10.1,2
+Arequipa,Jun,9.7,0
+Arequipa,Jul,9.4,2
+Arequipa,Aug,10.2,1
+Arequipa,Sep,11.1,3
+Arequipa,Oct,11.8,7
+Arequipa,Nov,12.1,4
+Arequipa,Dec,11.8,16
+Aspen,Jan,-12.3,48
+Aspen,Feb,-12.1,45
+Aspen,Mar,-7.8,45
+Aspen,Apr,-2.4,51
+Aspen,May,3.2,43
+Aspen,Jun,9.7,21
+Aspen,Jul,13.2,46
+Aspen,Aug,11.6,45
+Aspen,Sep,7.4,46
+Aspen,Oct,0.6,43
+Aspen,Nov,-6.0,42
+Aspen,Dec,-12.2,51
+Atacama Desert,Jan,17.4,7
+Atacama Desert,Feb,17.0,8
+Atacama Desert,Mar,16.3,4
+Atacama Desert,Apr,14.0,1
+Atacama Desert,May,10.7,2
+Atacama Desert,Jun,9.3,0
+Atacama Desert,Jul,8.8,1
+Atacama Desert,Aug,10.3,0
+Atacama Desert,Sep,12.2,0
+Atacama Desert,Oct,14.3,1
+Atacama Desert,Nov,15.8,1
+Atacama Desert,Dec,16.9,4
+Athens,Jan,9.2,66
+Athens,Feb,9.7,58
+Athens,Mar,11.8,53
+Athens,Apr,14.8,30
+Athens,May,19.9,21
+Athens,Jun,24.9,20
+Athens,Jul,27.5,11
+Athens,Aug,27.4,8
+Athens,Sep,23.7,29
+Athens,Oct,19.1,49
+Athens,Nov,14.8,69
+Athens,Dec,10.8,86
+Auckland,Jan,19.8,58
+Auckland,Feb,20.4,64
+Auckland,Mar,19.1,72
+Auckland,Apr,17.0,83
+Auckland,May,14.7,118
+Auckland,Jun,12.6,106
+Auckland,Jul,11.4,115
+Auckland,Aug,11.8,100
+Auckland,Sep,12.9,86
+Auckland,Oct,14.2,80
+Auckland,Nov,16.0,52
+Auckland,Dec,18.2,81
+Austin,Jan,9.3,58
+Austin,Feb,11.4,45
+Austin,Mar,15.9,73
+Austin,Apr,20.2,63
+Austin,May,24.3,111
+Austin,Jun,28.2,78
+Austin,Jul,29.5,60
+Austin,Aug,30.1,63
+Austin,Sep,26.3,87
+Austin,Oct,21.0,95
+Austin,Nov,15.1,59
+Austin,Dec,10.4,49
+Azores,Jan,16.1,67
+Azores,Feb,15.4,61
+Azores,Mar,15.4,67
+Azores,Apr,15.8,55
+Azores,May,17.3,41
+Azores,Jun,19.4,26
+Azores,Jul,21.6,17
+Azores,Aug,22.9,27
+Azores,Sep,22.2,52
+Azores,Oct,20.3,77
+Azores,Nov,18.1,67
+Azores,Dec,16.8,101
+Bahamas,Jan,22.8,38
+Bahamas,Feb,23.0,33
+Bahamas,Mar,23.4,40
+Bahamas,Apr,24.6,61
+Bahamas,May,25.9,127
+Bahamas,Jun,27.8,162
+Bahamas,Jul,28.7,130
+Bahamas,Aug,29.0,154
+Bahamas,Sep,28.6,164
+Bahamas,Oct,27.5,119
+Bahamas,Nov,25.4,68
+Bahamas,Dec,24.1,40
+Bali,Jan,25.5,317
+Bali,Feb,25.5,252
+Bali,Mar,25.7,201
+Bali,Apr,25.7,123
+Bali,May,25.1,82
+Bali,Jun,24.3,53
+Bali,Jul,23.5,40
+Bali,Aug,23.4,24
+Bali,Sep,24.4,38
+Bali,Oct,25.6,57
+Bali,Nov,26.3,134
+Bali,Dec,25.9,272
+Banff,Jan,-12.9,45
+Banff,Feb,-13.0,42
+Banff,Mar,-8.9,61
+Banff,Apr,-4.3,62
+Banff,May,3.2,83
+Banff,Jun,7.8,121
+Banff,Jul,11.6,70
+Banff,Aug,10.6,63
+Banff,Sep,5.6,69
+Banff,Oct,-1.4,61
+Banff,Nov,-9.1,60
+Banff,Dec,-14.2,48
+Bangkok,Jan,26.2,16
+Bangkok,Feb,28.8,14
+Bangkok,Mar,30.2,47
+Bangkok,Apr,30.7,75
+Bangkok,May,29.5,164
+Bangkok,Jun,28.4,165
+Bangkok,Jul,27.8,169
+Bangkok,Aug,27.6,181
+Bangkok,Sep,27.2,278
+Bangkok,Oct,26.9,203
+Bangkok,Nov,25.9,39
+Bangkok,Dec,24.9,10
+Barbados,Jan,26.4,34
+Barbados,Feb,26.2,19
+Barbados,Mar,26.3,19
+Barbados,Apr,26.9,28
+Barbados,May,27.6,51
+Barbados,Jun,27.8,72
+Barbados,Jul,27.9,74
+Barbados,Aug,28.2,95
+Barbados,Sep,28.4,98
+Barbados,Oct,28.3,132
+Barbados,Nov,27.8,107
+Barbados,Dec,27.1,49
+Barcelona,Jan,7.4,34
+Barcelona,Feb,8.1,32
+Barcelona,Mar,10.8,43
+Barcelona,Apr,13.7,50
+Barcelona,May,17.4,49
+Barcelona,Jun,22.1,27
+Barcelona,Jul,24.7,28
+Barcelona,Aug,24.6,41
+Barcelona,Sep,21.0,59
+Barcelona,Oct,17.1,70
+Barcelona,Nov,11.6,54
+Barcelona,Dec,8.1,31
+Bariloche,Jan,12.9,33
+Bariloche,Feb,13.3,24
+Bariloche,Mar,10.4,33
+Bariloche,Apr,6.4,59
+Bariloche,May,3.1,120
+Bariloche,Jun,0.3,156
+Bariloche,Jul,-0.7,127
+Bariloche,Aug,0.6,122
+Bariloche,Sep,2.9,62
+Bariloche,Oct,5.4,52
+Bariloche,Nov,8.2,38
+Bariloche,Dec,10.8,30
+Beijing,Jan,-5.2,2
+Beijing,Feb,-1.8,6
+Beijing,Mar,5.1,9
+Beijing,Apr,13.2,24
+Beijing,May,20.5,38
+Beijing,Jun,24.8,84
+Beijing,Jul,26.6,151
+Beijing,Aug,25.0,108
+Beijing,Sep,19.8,64
+Beijing,Oct,11.8,30
+Beijing,Nov,2.9,14
+Beijing,Dec,-4.0,2
+Beirut,Jan,11.2,115
+Beirut,Feb,11.8,82
+Beirut,Mar,14.0,43
+Beirut,Apr,16.8,23
+Beirut,May,20.7,9
+Beirut,Jun,24.0,2
+Beirut,Jul,26.1,0
+Beirut,Aug,26.2,1
+Beirut,Sep,24.7,5
+Beirut,Oct,22.0,23
+Beirut,Nov,17.4,56
+Beirut,Dec,13.3,96
+Belize,Jan,24.5,93
+Belize,Feb,25.4,48
+Belize,Mar,26.2,41
+Belize,Apr,27.4,35
+Belize,May,28.2,130
+Belize,Jun,28.0,213
+Belize,Jul,28.0,134
+Belize,Aug,28.3,158
+Belize,Sep,28.1,175
+Belize,Oct,27.0,238
+Belize,Nov,25.5,156
+Belize,Dec,25.0,108
+Bergen,Jan,-2.0,299
+Bergen,Feb,-2.1,218
+Bergen,Mar,-0.3,215
+Bergen,Apr,3.8,155
+Bergen,May,8.0,141
+Bergen,Jun,11.7,154
+Bergen,Jul,14.1,175
+Bergen,Aug,13.5,205
+Bergen,Sep,10.2,268
+Bergen,Oct,5.8,276
+Bergen,Nov,1.8,293
+Bergen,Dec,-0.8,319
+Berlin,Jan,-0.7,54
+Berlin,Feb,0.4,38
+Berlin,Mar,3.7,40
+Berlin,Apr,9.1,28
+Berlin,May,14.1,53
+Berlin,Jun,18.3,57
+Berlin,Jul,20.5,81
+Berlin,Aug,19.9,58
+Berlin,Sep,15.3,49
+Berlin,Oct,9.7,49
+Berlin,Nov,4.6,49
+Berlin,Dec,0.9,48
+Bhutan,Jan,-1.6,5
+Bhutan,Feb,-0.4,12
+Bhutan,Mar,2.2,32
+Bhutan,Apr,5.5,60
+Bhutan,May,8.9,108
+Bhutan,Jun,12.1,153
+Bhutan,Jul,12.6,259
+Bhutan,Aug,12.3,206
+Bhutan,Sep,10.9,134
+Bhutan,Oct,7.1,51
+Bhutan,Nov,3.3,3
+Bhutan,Dec,0.3,2
+Big Sur,Jan,11.3,86
+Big Sur,Feb,11.2,86
+Big Sur,Mar,11.8,70
+Big Sur,Apr,12.0,36
+Big Sur,May,13.1,14
+Big Sur,Jun,14.4,4
+Big Sur,Jul,15.5,1
+Big Sur,Aug,16.0,1
+Big Sur,Sep,16.4,4
+Big Sur,Oct,15.5,23
+Big Sur,Nov,13.3,48
+Big Sur,Dec,11.4,106
+Bocas del Toro,Jan,24.2,124
+Bocas del Toro,Feb,24.2,67
+Bocas del Toro,Mar,24.6,82
+Bocas del Toro,Apr,25.3,132
+Bocas del Toro,May,25.6,294
+Bocas del Toro,Jun,25.6,278
+Bocas del Toro,Jul,25.2,320
+Bocas del Toro,Aug,25.3,269
+Bocas del Toro,Sep,25.4,245
+Bocas del Toro,Oct,25.3,316
+Bocas del Toro,Nov,24.9,361
+Bocas del Toro,Dec,24.6,197
+Bogotá,Jan,19.1,44
+Bogotá,Feb,19.5,71
+Bogotá,Mar,19.5,132
+Bogotá,Apr,19.1,209
+Bogotá,May,18.8,207
+Bogotá,Jun,18.2,162
+Bogotá,Jul,18.2,134
+Bogotá,Aug,18.5,108
+Bogotá,Sep,18.9,103
+Bogotá,Oct,18.6,186
+Bogotá,Nov,18.4,165
+Bogotá,Dec,18.6,103
+Bologna,Jan,3.5,41
+Bologna,Feb,4.6,58
+Bologna,Mar,8.6,54
+Bologna,Apr,12.9,52
+Bologna,May,17.7,62
+Bologna,Jun,23.0,50
+Bologna,Jul,26.1,39
+Bologna,Aug,25.6,39
+Bologna,Sep,19.9,58
+Bologna,Oct,14.7,74
+Bologna,Nov,9.0,82
+Bologna,Dec,4.4,48
+Bora Bora,Jan,27.0,190
+Bora Bora,Feb,27.1,175
+Bora Bora,Mar,27.3,134
+Bora Bora,Apr,27.3,116
+Bora Bora,May,26.6,90
+Bora Bora,Jun,25.9,69
+Bora Bora,Jul,25.3,52
+Bora Bora,Aug,25.0,47
+Bora Bora,Sep,25.3,40
+Bora Bora,Oct,25.6,84
+Bora Bora,Nov,26.4,113
+Bora Bora,Dec,26.8,221
+Boracay,Jan,26.3,82
+Boracay,Feb,26.4,59
+Boracay,Mar,27.2,52
+Boracay,Apr,28.4,57
+Boracay,May,29.0,225
+Boracay,Jun,28.4,370
+Boracay,Jul,27.9,461
+Boracay,Aug,27.8,388
+Boracay,Sep,27.7,382
+Boracay,Oct,27.8,341
+Boracay,Nov,27.8,208
+Boracay,Dec,27.1,207
+Bordeaux,Jan,5.9,82
+Bordeaux,Feb,6.2,58
+Bordeaux,Mar,9.3,63
+Bordeaux,Apr,12.2,58
+Bordeaux,May,15.6,66
+Bordeaux,Jun,19.5,56
+Bordeaux,Jul,21.5,41
+Bordeaux,Aug,21.4,46
+Bordeaux,Sep,18.6,46
+Bordeaux,Oct,14.6,68
+Bordeaux,Nov,9.6,85
+Bordeaux,Dec,6.3,80
+Borneo,Jan,24.0,197
+Borneo,Feb,23.9,98
+Borneo,Mar,24.5,123
+Borneo,Apr,25.4,138
+Borneo,May,25.4,218
+Borneo,Jun,25.0,263
+Borneo,Jul,24.6,259
+Borneo,Aug,24.6,239
+Borneo,Sep,24.6,272
+Borneo,Oct,24.5,356
+Borneo,Nov,24.6,282
+Borneo,Dec,24.5,270
+Brașov,Jan,-5.6,43
+Brașov,Feb,-4.2,39
+Brașov,Mar,0.1,49
+Brașov,Apr,5.7,60
+Brașov,May,11.3,91
+Brașov,Jun,15.2,115
+Brașov,Jul,17.3,103
+Brașov,Aug,17.5,72
+Brașov,Sep,12.4,61
+Brașov,Oct,6.8,60
+Brașov,Nov,1.8,45
+Brașov,Dec,-3.8,47
+Bruges,Jan,3.4,67
+Bruges,Feb,3.8,59
+Bruges,Mar,6.1,54
+Bruges,Apr,9.4,39
+Bruges,May,12.8,58
+Bruges,Jun,15.9,62
+Bruges,Jul,17.9,74
+Bruges,Aug,17.7,80
+Bruges,Sep,15.0,58
+Bruges,Oct,11.5,71
+Bruges,Nov,7.4,77
+Bruges,Dec,4.2,79
+Budapest,Jan,-1.6,39
+Budapest,Feb,0.3,40
+Budapest,Mar,5.1,41
+Budapest,Apr,11.2,35
+Budapest,May,16.2,65
+Budapest,Jun,20.5,70
+Budapest,Jul,22.8,66
+Budapest,Aug,22.3,63
+Budapest,Sep,16.8,57
+Budapest,Oct,10.8,51
+Budapest,Nov,5.1,44
+Budapest,Dec,-0.4,43
+Budva,Jan,4.1,156
+Budva,Feb,4.9,152
+Budva,Mar,7.7,138
+Budva,Apr,11.5,103
+Budva,May,15.9,89
+Budva,Jun,20.2,67
+Budva,Jul,23.6,42
+Budva,Aug,24.1,43
+Budva,Sep,19.0,116
+Budva,Oct,14.4,138
+Budva,Nov,10.2,187
+Budva,Dec,5.6,178
+Buenos Aires,Jan,24.8,104
+Buenos Aires,Feb,24.1,121
+Buenos Aires,Mar,22.1,123
+Buenos Aires,Apr,18.8,98
+Buenos Aires,May,15.2,74
+Buenos Aires,Jun,12.2,54
+Buenos Aires,Jul,11.1,72
+Buenos Aires,Aug,12.5,71
+Buenos Aires,Sep,14.4,83
+Buenos Aires,Oct,17.4,109
+Buenos Aires,Nov,20.6,100
+Buenos Aires,Dec,23.1,94
+Busan,Jan,2.2,30
+Busan,Feb,4.3,52
+Busan,Mar,7.9,79
+Busan,Apr,12.5,137
+Busan,May,16.9,144
+Busan,Jun,20.7,175
+Busan,Jul,24.2,299
+Busan,Aug,25.8,244
+Busan,Sep,22.0,176
+Busan,Oct,16.8,75
+Busan,Nov,10.6,46
+Busan,Dec,4.2,33
+Byron Bay,Jan,24.8,160
+Byron Bay,Feb,24.9,169
+Byron Bay,Mar,24.2,168
+Byron Bay,Apr,22.8,96
+Byron Bay,May,20.6,78
+Byron Bay,Jun,18.8,108
+Byron Bay,Jul,17.9,43
+Byron Bay,Aug,18.2,52
+Byron Bay,Sep,19.7,37
+Byron Bay,Oct,21.0,85
+Byron Bay,Nov,22.5,94
+Byron Bay,Dec,23.9,134
+Cabo San Lucas,Jan,21.2,9
+Cabo San Lucas,Feb,20.9,11
+Cabo San Lucas,Mar,21.4,3
+Cabo San Lucas,Apr,22.1,2
+Cabo San Lucas,May,23.2,1
+Cabo San Lucas,Jun,24.8,3
+Cabo San Lucas,Jul,27.5,19
+Cabo San Lucas,Aug,28.5,60
+Cabo San Lucas,Sep,28.2,99
+Cabo San Lucas,Oct,27.3,26
+Cabo San Lucas,Nov,25.1,18
+Cabo San Lucas,Dec,22.1,11
+Cairo,Jan,12.1,8
+Cairo,Feb,13.7,7
+Cairo,Mar,17.1,7
+Cairo,Apr,20.9,9
+Cairo,May,25.3,0
+Cairo,Jun,28.5,0
+Cairo,Jul,29.9,0
+Cairo,Aug,29.9,0
+Cairo,Sep,27.5,0
+Cairo,Oct,23.7,5
+Cairo,Nov,18.7,17
+Cairo,Dec,14.0,7
+Cancun,Jan,23.9,63
+Cancun,Feb,24.6,51
+Cancun,Mar,25.3,38
+Cancun,Apr,26.6,41
+Cancun,May,27.6,92
+Cancun,Jun,27.8,181
+Cancun,Jul,28.1,89
+Cancun,Aug,28.4,114
+Cancun,Sep,28.0,166
+Cancun,Oct,27.0,224
+Cancun,Nov,25.4,124
+Cancun,Dec,24.7,68
+Cape Town,Jan,20.0,14
+Cape Town,Feb,20.3,9
+Cape Town,Mar,19.3,17
+Cape Town,Apr,17.7,37
+Cape Town,May,16.5,51
+Cape Town,Jun,15.1,91
+Cape Town,Jul,14.4,81
+Cape Town,Aug,14.3,76
+Cape Town,Sep,15.0,40
+Cape Town,Oct,16.2,31
+Cape Town,Nov,17.4,30
+Cape Town,Dec,19.1,12
+Cape Verde,Jan,21.9,24
+Cape Verde,Feb,21.1,23
+Cape Verde,Mar,21.1,8
+Cape Verde,Apr,21.5,8
+Cape Verde,May,22.0,5
+Cape Verde,Jun,22.6,4
+Cape Verde,Jul,24.0,7
+Cape Verde,Aug,25.5,30
+Cape Verde,Sep,26.4,44
+Cape Verde,Oct,26.1,23
+Cape Verde,Nov,24.9,27
+Cape Verde,Dec,23.3,42
+Cappadocia,Jan,-1.2,43
+Cappadocia,Feb,0.7,35
+Cappadocia,Mar,4.6,43
+Cappadocia,Apr,9.2,39
+Cappadocia,May,14.2,45
+Cappadocia,Jun,18.7,31
+Cappadocia,Jul,22.0,9
+Cappadocia,Aug,22.4,7
+Cappadocia,Sep,18.3,15
+Cappadocia,Oct,12.3,27
+Cappadocia,Nov,5.5,34
+Cappadocia,Dec,0.7,40
+Capri,Jan,12.2,102
+Capri,Feb,11.8,82
+Capri,Mar,13.1,74
+Capri,Apr,15.2,57
+Capri,May,18.6,41
+Capri,Jun,22.6,30
+Capri,Jul,25.3,21
+Capri,Aug,25.8,24
+Capri,Sep,23.4,77
+Capri,Oct,20.4,88
+Capri,Nov,17.1,130
+Capri,Dec,13.8,101
+Cartagena,Jan,27.3,2
+Cartagena,Feb,27.6,3
+Cartagena,Mar,27.7,10
+Cartagena,Apr,28.1,60
+Cartagena,May,28.3,178
+Cartagena,Jun,28.7,135
+Cartagena,Jul,28.6,160
+Cartagena,Aug,28.5,160
+Cartagena,Sep,28.4,182
+Cartagena,Oct,28.1,242
+Cartagena,Nov,28.1,181
+Cartagena,Dec,27.8,56
+Cebu,Jan,25.8,160
+Cebu,Feb,25.9,103
+Cebu,Mar,26.8,83
+Cebu,Apr,28.1,66
+Cebu,May,28.7,126
+Cebu,Jun,27.9,212
+Cebu,Jul,27.2,238
+Cebu,Aug,27.1,203
+Cebu,Sep,27.1,219
+Cebu,Oct,27.1,238
+Cebu,Nov,26.9,163
+Cebu,Dec,26.4,198
+Chamonix,Jan,-6.7,107
+Chamonix,Feb,-6.4,77
+Chamonix,Mar,-2.8,94
+Chamonix,Apr,2.6,74
+Chamonix,May,7.0,117
+Chamonix,Jun,11.4,105
+Chamonix,Jul,13.1,103
+Chamonix,Aug,12.7,105
+Chamonix,Sep,9.1,76
+Chamonix,Oct,5.2,86
+Chamonix,Nov,-0.7,94
+Chamonix,Dec,-5.0,110
+Charleston,Jan,9.0,61
+Charleston,Feb,10.8,84
+Charleston,Mar,14.3,84
+Charleston,Apr,18.6,82
+Charleston,May,23.1,92
+Charleston,Jun,26.5,140
+Charleston,Jul,27.8,147
+Charleston,Aug,27.3,170
+Charleston,Sep,24.7,119
+Charleston,Oct,20.0,105
+Charleston,Nov,14.4,69
+Charleston,Dec,11.2,91
+Chefchaouen,Jan,7.9,101
+Chefchaouen,Feb,8.7,98
+Chefchaouen,Mar,11.0,121
+Chefchaouen,Apr,13.3,90
+Chefchaouen,May,16.9,46
+Chefchaouen,Jun,22.0,9
+Chefchaouen,Jul,26.6,2
+Chefchaouen,Aug,27.0,6
+Chefchaouen,Sep,22.1,32
+Chefchaouen,Oct,17.6,105
+Chefchaouen,Nov,11.7,141
+Chefchaouen,Dec,9.0,118
+Chengdu,Jan,5.3,12
+Chengdu,Feb,8.3,14
+Chengdu,Mar,13.7,33
+Chengdu,Apr,19.2,60
+Chengdu,May,23.1,96
+Chengdu,Jun,26.1,129
+Chengdu,Jul,27.7,224
+Chengdu,Aug,26.6,201
+Chengdu,Sep,22.6,128
+Chengdu,Oct,17.7,59
+Chengdu,Nov,12.2,23
+Chengdu,Dec,6.5,11
+Chiang Mai,Jan,19.3,15
+Chiang Mai,Feb,21.7,5
+Chiang Mai,Mar,24.6,23
+Chiang Mai,Apr,27.1,63
+Chiang Mai,May,25.8,189
+Chiang Mai,Jun,25.0,141
+Chiang Mai,Jul,24.3,178
+Chiang Mai,Aug,23.8,237
+Chiang Mai,Sep,23.6,222
+Chiang Mai,Oct,22.6,123
+Chiang Mai,Nov,20.8,37
+Chiang Mai,Dec,18.9,13
+Chicago,Jan,-2.5,48
+Chicago,Feb,-2.3,54
+Chicago,Mar,2.0,62
+Chicago,Apr,6.9,94
+Chicago,May,11.8,117
+Chicago,Jun,18.1,102
+Chicago,Jul,22.5,95
+Chicago,Aug,22.6,105
+Chicago,Sep,19.1,86
+Chicago,Oct,12.3,99
+Chicago,Nov,6.0,61
+Chicago,Dec,0.5,58
+Cinque Terre,Jan,10.6,60
+Cinque Terre,Feb,10.3,62
+Cinque Terre,Mar,12.0,72
+Cinque Terre,Apr,14.3,64
+Cinque Terre,May,17.4,55
+Cinque Terre,Jun,21.1,40
+Cinque Terre,Jul,23.7,30
+Cinque Terre,Aug,24.2,42
+Cinque Terre,Sep,21.8,57
+Cinque Terre,Oct,18.5,98
+Cinque Terre,Nov,14.9,142
+Cinque Terre,Dec,12.0,86
+Colombo,Jan,25.4,76
+Colombo,Feb,26.2,71
+Colombo,Mar,27.4,115
+Colombo,Apr,27.6,226
+Colombo,May,27.3,224
+Colombo,Jun,26.6,143
+Colombo,Jul,26.1,99
+Colombo,Aug,26.1,113
+Colombo,Sep,26.2,162
+Colombo,Oct,26.2,292
+Colombo,Nov,26.1,304
+Colombo,Dec,25.6,175
+Cook Islands,Jan,26.4,195
+Cook Islands,Feb,26.8,202
+Cook Islands,Mar,26.8,198
+Cook Islands,Apr,26.3,166
+Cook Islands,May,25.2,150
+Cook Islands,Jun,24.2,62
+Cook Islands,Jul,23.4,77
+Cook Islands,Aug,23.1,63
+Cook Islands,Sep,23.4,83
+Cook Islands,Oct,23.9,95
+Cook Islands,Nov,24.8,144
+Cook Islands,Dec,25.6,175
+Copenhagen,Jan,1.1,61
+Copenhagen,Feb,0.9,48
+Copenhagen,Mar,2.7,42
+Copenhagen,Apr,6.7,34
+Copenhagen,May,11.4,46
+Copenhagen,Jun,15.2,64
+Copenhagen,Jul,17.9,69
+Copenhagen,Aug,17.8,83
+Copenhagen,Sep,14.6,54
+Copenhagen,Oct,10.1,70
+Copenhagen,Nov,6.1,62
+Copenhagen,Dec,2.8,63
+Cornwall,Jan,9.4,107
+Cornwall,Feb,8.7,87
+Cornwall,Mar,9.0,81
+Cornwall,Apr,10.1,63
+Cornwall,May,12.0,62
+Cornwall,Jun,14.5,63
+Cornwall,Jul,16.4,79
+Cornwall,Aug,16.7,75
+Cornwall,Sep,15.7,62
+Cornwall,Oct,13.9,105
+Cornwall,Nov,11.8,116
+Cornwall,Dec,10.3,113
+Corsica,Jan,8.7,100
+Corsica,Feb,8.5,91
+Corsica,Mar,10.6,82
+Corsica,Apr,13.5,63
+Corsica,May,17.2,60
+Corsica,Jun,21.9,24
+Corsica,Jul,24.9,10
+Corsica,Aug,25.2,16
+Corsica,Sep,21.4,57
+Corsica,Oct,17.8,104
+Corsica,Nov,13.3,128
+Corsica,Dec,10.0,99
+Crete,Jan,11.5,98
+Crete,Feb,11.5,90
+Crete,Mar,13.0,51
+Crete,Apr,15.3,27
+Crete,May,19.1,17
+Crete,Jun,23.2,4
+Crete,Jul,25.9,3
+Crete,Aug,26.2,5
+Crete,Sep,23.7,21
+Crete,Oct,20.2,57
+Crete,Nov,16.7,83
+Crete,Dec,13.3,103
+Curaçao,Jan,26.6,41
+Curaçao,Feb,26.2,22
+Curaçao,Mar,26.4,10
+Curaçao,Apr,26.8,13
+Curaçao,May,27.4,18
+Curaçao,Jun,27.6,22
+Curaçao,Jul,27.7,27
+Curaçao,Aug,28.3,26
+Curaçao,Sep,28.7,45
+Curaçao,Oct,28.5,82
+Curaçao,Nov,28.2,117
+Curaçao,Dec,27.4,64
+Cusco,Jan,8.5,129
+Cusco,Feb,8.5,127
+Cusco,Mar,8.3,96
+Cusco,Apr,8.2,44
+Cusco,May,7.9,9
+Cusco,Jun,7.5,4
+Cusco,Jul,7.2,11
+Cusco,Aug,7.9,8
+Cusco,Sep,8.5,18
+Cusco,Oct,8.9,63
+Cusco,Nov,9.1,72
+Cusco,Dec,8.8,137
+Da Nang,Jan,21.0,79
+Da Nang,Feb,21.7,27
+Da Nang,Mar,23.7,39
+Da Nang,Apr,26.0,49
+Da Nang,May,27.8,81
+Da Nang,Jun,28.5,71
+Da Nang,Jul,28.4,102
+Da Nang,Aug,28.2,167
+Da Nang,Sep,27.3,371
+Da Nang,Oct,25.7,562
+Da Nang,Nov,24.2,412
+Da Nang,Dec,21.9,249
+Dahab,Jan,13.4,3
+Dahab,Feb,15.2,4
+Dahab,Mar,18.5,4
+Dahab,Apr,22.4,2
+Dahab,May,26.8,0
+Dahab,Jun,29.5,0
+Dahab,Jul,31.2,0
+Dahab,Aug,31.2,0
+Dahab,Sep,28.9,0
+Dahab,Oct,25.3,1
+Dahab,Nov,19.6,3
+Dahab,Dec,15.1,3
+Dakar,Jan,21.9,11
+Dakar,Feb,20.5,8
+Dakar,Mar,20.5,3
+Dakar,Apr,20.6,6
+Dakar,May,22.2,2
+Dakar,Jun,24.9,14
+Dakar,Jul,26.6,79
+Dakar,Aug,27.3,191
+Dakar,Sep,27.8,170
+Dakar,Oct,28.2,49
+Dakar,Nov,26.9,9
+Dakar,Dec,24.3,13
+Darjeeling,Jan,11.1,6
+Darjeeling,Feb,13.7,12
+Darjeeling,Mar,17.5,30
+Darjeeling,Apr,20.8,64
+Darjeeling,May,22.2,144
+Darjeeling,Jun,23.1,235
+Darjeeling,Jul,22.5,419
+Darjeeling,Aug,22.3,317
+Darjeeling,Sep,21.2,242
+Darjeeling,Oct,18.7,70
+Darjeeling,Nov,15.4,4
+Darjeeling,Dec,12.4,3
+Djerba,Jan,13.2,16
+Djerba,Feb,13.4,17
+Djerba,Mar,15.5,25
+Djerba,Apr,18.0,14
+Djerba,May,21.1,9
+Djerba,Jun,24.4,4
+Djerba,Jul,27.4,1
+Djerba,Aug,28.4,4
+Djerba,Sep,26.9,26
+Djerba,Oct,24.1,28
+Djerba,Nov,19.4,33
+Djerba,Dec,15.1,34
+Doha,Jan,17.5,6
+Doha,Feb,18.6,5
+Doha,Mar,22.2,4
+Doha,Apr,26.9,5
+Doha,May,32.1,0
+Doha,Jun,34.5,0
+Doha,Jul,36.1,0
+Doha,Aug,36.3,0
+Doha,Sep,34.1,0
+Doha,Oct,30.4,2
+Doha,Nov,24.9,10
+Doha,Dec,19.9,9
+Dolomites,Jan,-6.9,41
+Dolomites,Feb,-6.1,44
+Dolomites,Mar,-1.4,56
+Dolomites,Apr,3.5,76
+Dolomites,May,7.8,110
+Dolomites,Jun,12.3,118
+Dolomites,Jul,14.1,124
+Dolomites,Aug,13.7,140
+Dolomites,Sep,9.3,100
+Dolomites,Oct,5.1,101
+Dolomites,Nov,0.1,97
+Dolomites,Dec,-5.2,56
+Dubai,Jan,20.1,17
+Dubai,Feb,20.8,8
+Dubai,Mar,23.3,16
+Dubai,Apr,26.9,9
+Dubai,May,30.7,4
+Dubai,Jun,33.1,4
+Dubai,Jul,35.0,1
+Dubai,Aug,35.4,1
+Dubai,Sep,33.5,2
+Dubai,Oct,30.7,1
+Dubai,Nov,26.5,8
+Dubai,Dec,22.5,14
+Dublin,Jan,5.8,86
+Dublin,Feb,5.6,70
+Dublin,Mar,6.4,70
+Dublin,Apr,8.4,61
+Dublin,May,10.9,67
+Dublin,Jun,13.6,76
+Dublin,Jul,15.1,80
+Dublin,Aug,15.0,91
+Dublin,Sep,13.5,76
+Dublin,Oct,11.2,102
+Dublin,Nov,8.3,106
+Dublin,Dec,6.5,97
+Dubrovnik,Jan,9.2,143
+Dubrovnik,Feb,9.6,142
+Dubrovnik,Mar,11.5,123
+Dubrovnik,Apr,14.4,91
+Dubrovnik,May,18.2,75
+Dubrovnik,Jun,22.5,58
+Dubrovnik,Jul,25.4,35
+Dubrovnik,Aug,25.9,38
+Dubrovnik,Sep,22.0,103
+Dubrovnik,Oct,18.2,123
+Dubrovnik,Nov,14.6,161
+Dubrovnik,Dec,10.7,159
+Easter Island,Jan,23.5,33
+Easter Island,Feb,24.2,25
+Easter Island,Mar,24.1,39
+Easter Island,Apr,23.3,63
+Easter Island,May,21.8,89
+Easter Island,Jun,20.5,73
+Easter Island,Jul,19.7,52
+Easter Island,Aug,19.4,40
+Easter Island,Sep,19.3,50
+Easter Island,Oct,19.8,40
+Easter Island,Nov,20.6,46
+Easter Island,Dec,22.0,32
+Edinburgh,Jan,3.4,74
+Edinburgh,Feb,3.4,60
+Edinburgh,Mar,4.6,60
+Edinburgh,Apr,6.9,53
+Edinburgh,May,9.8,60
+Edinburgh,Jun,12.7,82
+Edinburgh,Jul,14.4,91
+Edinburgh,Aug,14.1,100
+Edinburgh,Sep,12.2,64
+Edinburgh,Oct,9.2,93
+Edinburgh,Nov,6.1,79
+Edinburgh,Dec,3.9,73
+Ella,Jan,22.5,144
+Ella,Feb,23.1,106
+Ella,Mar,24.6,102
+Ella,Apr,25.9,155
+Ella,May,26.1,128
+Ella,Jun,25.7,62
+Ella,Jul,25.9,50
+Ella,Aug,26.1,64
+Ella,Sep,26.0,112
+Ella,Oct,25.3,221
+Ella,Nov,23.9,289
+Ella,Dec,23.0,262
+Essaouira,Jan,15.7,27
+Essaouira,Feb,15.7,29
+Essaouira,Mar,16.6,28
+Essaouira,Apr,17.4,18
+Essaouira,May,18.7,13
+Essaouira,Jun,20.3,3
+Essaouira,Jul,21.5,1
+Essaouira,Aug,22.2,2
+Essaouira,Sep,21.7,9
+Essaouira,Oct,21.0,24
+Essaouira,Nov,18.4,55
+Essaouira,Dec,16.8,37
+Faroe Islands,Jan,5.2,123
+Faroe Islands,Feb,4.9,95
+Faroe Islands,Mar,5.1,95
+Faroe Islands,Apr,6.1,76
+Faroe Islands,May,7.3,73
+Faroe Islands,Jun,9.3,68
+Faroe Islands,Jul,10.8,82
+Faroe Islands,Aug,11.2,95
+Faroe Islands,Sep,10.3,110
+Faroe Islands,Oct,8.5,118
+Faroe Islands,Nov,6.7,117
+Faroe Islands,Dec,5.7,130
+Fes,Jan,9.9,95
+Fes,Feb,10.9,86
+Fes,Mar,13.6,94
+Fes,Apr,16.1,72
+Fes,May,19.8,38
+Fes,Jun,24.5,9
+Fes,Jul,28.6,3
+Fes,Aug,29.3,9
+Fes,Sep,24.8,24
+Fes,Oct,20.5,74
+Fes,Nov,14.2,116
+Fes,Dec,11.2,94
+Fiji,Jan,27.2,273
+Fiji,Feb,27.4,261
+Fiji,Mar,27.1,312
+Fiji,Apr,26.5,229
+Fiji,May,25.3,119
+Fiji,Jun,24.6,94
+Fiji,Jul,23.6,70
+Fiji,Aug,23.7,78
+Fiji,Sep,24.4,100
+Fiji,Oct,25.2,147
+Fiji,Nov,25.9,158
+Fiji,Dec,26.7,224
+Florianópolis,Jan,24.4,189
+Florianópolis,Feb,24.6,146
+Florianópolis,Mar,23.7,141
+Florianópolis,Apr,21.7,101
+Florianópolis,May,18.5,114
+Florianópolis,Jun,16.8,96
+Florianópolis,Jul,15.9,96
+Florianópolis,Aug,16.6,103
+Florianópolis,Sep,17.8,152
+Florianópolis,Oct,19.7,144
+Florianópolis,Nov,21.2,134
+Florianópolis,Dec,23.2,153
+Galápagos,Jan,25.4,44
+Galápagos,Feb,26.6,64
+Galápagos,Mar,26.9,53
+Galápagos,Apr,26.6,60
+Galápagos,May,25.4,17
+Galápagos,Jun,24.2,10
+Galápagos,Jul,23.1,9
+Galápagos,Aug,22.2,9
+Galápagos,Sep,22.1,7
+Galápagos,Oct,22.4,8
+Galápagos,Nov,23.0,9
+Galápagos,Dec,24.0,12
+Galle,Jan,26.8,95
+Galle,Feb,27.1,85
+Galle,Mar,27.8,124
+Galle,Apr,28.2,221
+Galle,May,28.3,243
+Galle,Jun,27.7,146
+Galle,Jul,27.2,116
+Galle,Aug,27.1,139
+Galle,Sep,27.2,189
+Galle,Oct,27.1,280
+Galle,Nov,27.1,334
+Galle,Dec,26.9,202
+Galway,Jan,5.0,108
+Galway,Feb,4.9,84
+Galway,Mar,6.1,81
+Galway,Apr,8.5,68
+Galway,May,11.4,81
+Galway,Jun,14.2,89
+Galway,Jul,15.4,97
+Galway,Aug,15.0,105
+Galway,Sep,13.2,86
+Galway,Oct,10.2,104
+Galway,Nov,7.2,118
+Galway,Dec,5.3,113
+Garden Route,Jan,20.8,38
+Garden Route,Feb,21.0,40
+Garden Route,Mar,19.7,57
+Garden Route,Apr,17.6,44
+Garden Route,May,15.9,33
+Garden Route,Jun,13.6,38
+Garden Route,Jul,13.2,39
+Garden Route,Aug,13.4,56
+Garden Route,Sep,14.7,42
+Garden Route,Oct,16.4,48
+Garden Route,Nov,17.6,56
+Garden Route,Dec,19.4,38
+Goa,Jan,26.3,1
+Goa,Feb,27.1,1
+Goa,Mar,28.2,9
+Goa,Apr,29.3,16
+Goa,May,29.4,75
+Goa,Jun,28.0,583
+Goa,Jul,26.9,625
+Goa,Aug,26.5,454
+Goa,Sep,26.6,267
+Goa,Oct,27.2,140
+Goa,Nov,27.1,27
+Goa,Dec,26.6,4
+Gran Canaria,Jan,17.8,18
+Gran Canaria,Feb,17.5,22
+Gran Canaria,Mar,17.9,15
+Gran Canaria,Apr,18.6,10
+Gran Canaria,May,19.5,6
+Gran Canaria,Jun,20.9,2
+Gran Canaria,Jul,21.8,2
+Gran Canaria,Aug,22.7,5
+Gran Canaria,Sep,23.0,8
+Gran Canaria,Oct,22.7,17
+Gran Canaria,Nov,20.8,24
+Gran Canaria,Dec,19.1,28
+Granada,Jan,8.0,40
+Granada,Feb,8.5,43
+Granada,Mar,10.9,56
+Granada,Apr,13.5,42
+Granada,May,17.6,24
+Granada,Jun,22.9,4
+Granada,Jul,26.2,1
+Granada,Aug,26.0,3
+Granada,Sep,21.6,26
+Granada,Oct,17.1,47
+Granada,Nov,11.4,61
+Granada,Dec,8.9,53
+Grand Canyon,Jan,1.4,47
+Grand Canyon,Feb,2.6,48
+Grand Canyon,Mar,6.5,33
+Grand Canyon,Apr,10.1,18
+Grand Canyon,May,15.3,15
+Grand Canyon,Jun,21.6,6
+Grand Canyon,Jul,23.4,69
+Grand Canyon,Aug,22.1,68
+Grand Canyon,Sep,18.9,37
+Grand Canyon,Oct,12.3,31
+Grand Canyon,Nov,6.3,33
+Grand Canyon,Dec,1.1,51
+Great Barrier Reef,Jan,25.0,352
+Great Barrier Reef,Feb,24.9,392
+Great Barrier Reef,Mar,24.0,392
+Great Barrier Reef,Apr,22.4,191
+Great Barrier Reef,May,20.7,103
+Great Barrier Reef,Jun,19.3,63
+Great Barrier Reef,Jul,18.6,53
+Great Barrier Reef,Aug,19.3,31
+Great Barrier Reef,Sep,21.2,31
+Great Barrier Reef,Oct,23.1,62
+Great Barrier Reef,Nov,24.4,86
+Great Barrier Reef,Dec,25.4,179
+Guanajuato,Jan,12.6,10
+Guanajuato,Feb,14.6,16
+Guanajuato,Mar,17.0,12
+Guanajuato,Apr,20.1,5
+Guanajuato,May,21.7,32
+Guanajuato,Jun,20.8,117
+Guanajuato,Jul,19.2,165
+Guanajuato,Aug,18.9,136
+Guanajuato,Sep,18.1,119
+Guanajuato,Oct,16.8,39
+Guanajuato,Nov,14.4,13
+Guanajuato,Dec,13.0,6
+Guilin,Jan,6.7,66
+Guilin,Feb,9.9,68
+Guilin,Mar,13.9,134
+Guilin,Apr,18.5,184
+Guilin,May,22.1,285
+Guilin,Jun,24.5,382
+Guilin,Jul,25.6,219
+Guilin,Aug,25.4,138
+Guilin,Sep,23.1,92
+Guilin,Oct,18.6,60
+Guilin,Nov,13.6,84
+Guilin,Dec,7.9,54
+Ha Long Bay,Jan,15.8,39
+Ha Long Bay,Feb,17.7,25
+Ha Long Bay,Mar,20.5,50
+Ha Long Bay,Apr,24.0,69
+Ha Long Bay,May,26.9,168
+Ha Long Bay,Jun,28.2,213
+Ha Long Bay,Jul,28.2,302
+Ha Long Bay,Aug,28.0,338
+Ha Long Bay,Sep,27.1,240
+Ha Long Bay,Oct,24.5,122
+Ha Long Bay,Nov,21.1,51
+Ha Long Bay,Dec,16.9,28
+Hanoi,Jan,15.4,32
+Hanoi,Feb,18.2,22
+Hanoi,Mar,21.4,49
+Hanoi,Apr,25.1,78
+Hanoi,May,27.5,179
+Hanoi,Jun,28.5,201
+Hanoi,Jul,28.4,300
+Hanoi,Aug,27.9,322
+Hanoi,Sep,26.7,223
+Hanoi,Oct,23.8,124
+Hanoi,Nov,20.3,52
+Hanoi,Dec,16.0,25
+Havana,Jan,22.4,30
+Havana,Feb,23.5,29
+Havana,Mar,24.5,23
+Havana,Apr,26.5,33
+Havana,May,27.8,64
+Havana,Jun,28.5,108
+Havana,Jul,29.0,83
+Havana,Aug,29.1,108
+Havana,Sep,28.3,102
+Havana,Oct,27.1,87
+Havana,Nov,24.8,45
+Havana,Dec,23.6,30
+Hiroshima,Jan,1.8,63
+Hiroshima,Feb,3.0,75
+Hiroshima,Mar,6.2,109
+Hiroshima,Apr,11.4,125
+Hiroshima,May,16.5,146
+Hiroshima,Jun,20.7,211
+Hiroshima,Jul,24.5,260
+Hiroshima,Aug,25.4,122
+Hiroshima,Sep,21.5,170
+Hiroshima,Oct,15.5,113
+Hiroshima,Nov,9.6,79
+Hiroshima,Dec,4.0,84
+Ho Chi Minh,Jan,26.2,11
+Ho Chi Minh,Feb,28.0,6
+Ho Chi Minh,Mar,29.8,13
+Ho Chi Minh,Apr,30.7,41
+Ho Chi Minh,May,29.4,155
+Ho Chi Minh,Jun,27.4,212
+Ho Chi Minh,Jul,26.7,207
+Ho Chi Minh,Aug,26.6,191
+Ho Chi Minh,Sep,26.5,190
+Ho Chi Minh,Oct,26.5,215
+Ho Chi Minh,Nov,26.3,100
+Ho Chi Minh,Dec,25.7,32
+Hoi An,Jan,21.0,79
+Hoi An,Feb,21.7,27
+Hoi An,Mar,23.7,39
+Hoi An,Apr,26.0,49
+Hoi An,May,27.8,81
+Hoi An,Jun,28.5,71
+Hoi An,Jul,28.4,102
+Hoi An,Aug,28.2,167
+Hoi An,Sep,27.3,371
+Hoi An,Oct,25.7,562
+Hoi An,Nov,24.2,412
+Hoi An,Dec,21.9,249
+Hokkaido,Jan,-6.9,103
+Hokkaido,Feb,-6.7,83
+Hokkaido,Mar,-2.9,72
+Hokkaido,Apr,3.5,62
+Hokkaido,May,10.0,74
+Hokkaido,Jun,14.9,82
+Hokkaido,Jul,18.8,121
+Hokkaido,Aug,19.9,160
+Hokkaido,Sep,16.0,137
+Hokkaido,Oct,9.2,118
+Hokkaido,Nov,2.1,129
+Hokkaido,Dec,-4.6,130
+Hong Kong,Jan,16.0,36
+Hong Kong,Feb,17.8,29
+Hong Kong,Mar,20.2,72
+Hong Kong,Apr,23.3,104
+Hong Kong,May,26.3,210
+Hong Kong,Jun,27.9,282
+Hong Kong,Jul,28.5,185
+Hong Kong,Aug,28.4,218
+Hong Kong,Sep,27.6,160
+Hong Kong,Oct,25.1,49
+Hong Kong,Nov,21.6,30
+Hong Kong,Dec,17.1,25
+Honolulu,Jan,23.0,71
+Honolulu,Feb,22.7,82
+Honolulu,Mar,22.9,94
+Honolulu,Apr,23.6,54
+Honolulu,May,24.6,46
+Honolulu,Jun,25.4,37
+Honolulu,Jul,25.9,40
+Honolulu,Aug,26.3,44
+Honolulu,Sep,26.4,50
+Honolulu,Oct,25.9,73
+Honolulu,Nov,24.9,86
+Honolulu,Dec,23.7,93
+Hualien,Jan,20.1,72
+Hualien,Feb,20.8,63
+Hualien,Mar,21.8,84
+Hualien,Apr,24.1,95
+Hualien,May,26.4,196
+Hualien,Jun,28.2,206
+Hualien,Jul,28.9,167
+Hualien,Aug,28.8,251
+Hualien,Sep,27.9,222
+Hualien,Oct,25.9,89
+Hualien,Nov,24.0,87
+Hualien,Dec,21.2,61
+Hunza Valley,Jan,-15.9,16
+Hunza Valley,Feb,-13.9,20
+Hunza Valley,Mar,-8.8,18
+Hunza Valley,Apr,-2.9,22
+Hunza Valley,May,1.4,16
+Hunza Valley,Jun,5.8,14
+Hunza Valley,Jul,9.2,16
+Hunza Valley,Aug,8.7,15
+Hunza Valley,Sep,4.1,11
+Hunza Valley,Oct,-1.8,7
+Hunza Valley,Nov,-8.1,13
+Hunza Valley,Dec,-13.3,10
+Ibiza,Jan,13.2,46
+Ibiza,Feb,12.8,35
+Ibiza,Mar,13.9,35
+Ibiza,Apr,15.8,41
+Ibiza,May,18.6,31
+Ibiza,Jun,22.7,10
+Ibiza,Jul,25.6,6
+Ibiza,Aug,26.4,24
+Ibiza,Sep,24.3,55
+Ibiza,Oct,21.4,58
+Ibiza,Nov,17.2,74
+Ibiza,Dec,14.4,53
+Iguazú Falls,Jan,27.2,147
+Iguazú Falls,Feb,27.1,129
+Iguazú Falls,Mar,26.2,117
+Iguazú Falls,Apr,23.6,124
+Iguazú Falls,May,19.1,163
+Iguazú Falls,Jun,17.4,108
+Iguazú Falls,Jul,16.8,85
+Iguazú Falls,Aug,18.8,70
+Iguazú Falls,Sep,21.2,121
+Iguazú Falls,Oct,23.9,211
+Iguazú Falls,Nov,25.0,159
+Iguazú Falls,Dec,26.9,179
+Interlaken,Jan,-8.1,81
+Interlaken,Feb,-7.7,69
+Interlaken,Mar,-3.9,89
+Interlaken,Apr,0.9,103
+Interlaken,May,5.7,154
+Interlaken,Jun,10.4,151
+Interlaken,Jul,12.1,148
+Interlaken,Aug,11.7,165
+Interlaken,Sep,7.8,106
+Interlaken,Oct,3.8,107
+Interlaken,Nov,-2.0,114
+Interlaken,Dec,-6.8,92
+Isle of Skye,Jan,5.8,170
+Isle of Skye,Feb,5.4,123
+Isle of Skye,Mar,5.9,119
+Isle of Skye,Apr,7.6,82
+Isle of Skye,May,9.7,95
+Isle of Skye,Jun,12.0,96
+Isle of Skye,Jul,13.4,112
+Isle of Skye,Aug,13.5,129
+Isle of Skye,Sep,12.4,134
+Isle of Skye,Oct,10.3,159
+Isle of Skye,Nov,8.1,151
+Isle of Skye,Dec,6.5,168
+Istanbul,Jan,5.8,79
+Istanbul,Feb,6.5,68
+Istanbul,Mar,8.6,53
+Istanbul,Apr,12.1,42
+Istanbul,May,17.4,35
+Istanbul,Jun,22.3,36
+Istanbul,Jul,25.1,20
+Istanbul,Aug,25.5,22
+Istanbul,Sep,21.9,54
+Istanbul,Oct,16.9,70
+Istanbul,Nov,12.3,63
+Istanbul,Dec,7.8,82
+Jaipur,Jan,14.5,5
+Jaipur,Feb,18.0,10
+Jaipur,Mar,23.9,10
+Jaipur,Apr,30.1,10
+Jaipur,May,34.2,18
+Jaipur,Jun,34.6,61
+Jaipur,Jul,31.2,158
+Jaipur,Aug,28.8,172
+Jaipur,Sep,28.1,63
+Jaipur,Oct,25.8,10
+Jaipur,Nov,21.1,4
+Jaipur,Dec,16.3,3
+Jamaica,Jan,25.9,44
+Jamaica,Feb,26.2,34
+Jamaica,Mar,26.7,47
+Jamaica,Apr,27.7,57
+Jamaica,May,28.3,150
+Jamaica,Jun,28.4,150
+Jamaica,Jul,28.7,109
+Jamaica,Aug,29.0,146
+Jamaica,Sep,28.9,190
+Jamaica,Oct,28.3,217
+Jamaica,Nov,27.2,131
+Jamaica,Dec,26.5,50
+Jasper,Jan,-11.7,34
+Jasper,Feb,-11.8,29
+Jasper,Mar,-8.0,46
+Jasper,Apr,-3.0,50
+Jasper,May,3.9,69
+Jasper,Jun,8.2,103
+Jasper,Jul,11.2,99
+Jasper,Aug,10.2,69
+Jasper,Sep,5.3,58
+Jasper,Oct,-1.2,47
+Jasper,Nov,-8.2,43
+Jasper,Dec,-12.7,29
+Jeju,Jan,7.4,50
+Jeju,Feb,7.9,66
+Jeju,Mar,9.9,90
+Jeju,Apr,13.1,136
+Jeju,May,16.6,141
+Jeju,Jun,20.6,192
+Jeju,Jul,24.8,240
+Jeju,Aug,26.8,261
+Jeju,Sep,23.6,185
+Jeju,Oct,19.3,89
+Jeju,Nov,14.5,72
+Jeju,Dec,9.6,56
+Kampot,Jan,26.7,23
+Kampot,Feb,28.0,18
+Kampot,Mar,29.1,53
+Kampot,Apr,29.6,104
+Kampot,May,28.8,197
+Kampot,Jun,27.7,298
+Kampot,Jul,27.2,323
+Kampot,Aug,27.0,276
+Kampot,Sep,26.9,330
+Kampot,Oct,27.0,218
+Kampot,Nov,26.8,112
+Kampot,Dec,26.3,44
+Kandy,Jan,22.9,116
+Kandy,Feb,23.9,89
+Kandy,Mar,25.7,96
+Kandy,Apr,26.9,154
+Kandy,May,26.4,133
+Kandy,Jun,25.7,73
+Kandy,Jul,25.5,62
+Kandy,Aug,25.6,70
+Kandy,Sep,25.7,101
+Kandy,Oct,25.3,228
+Kandy,Nov,24.3,279
+Kandy,Dec,23.4,243
+Kathmandu,Jan,11.1,10
+Kathmandu,Feb,13.8,17
+Kathmandu,Mar,18.1,21
+Kathmandu,Apr,22.4,37
+Kathmandu,May,24.2,89
+Kathmandu,Jun,24.8,170
+Kathmandu,Jul,23.3,280
+Kathmandu,Aug,22.8,238
+Kathmandu,Sep,21.6,169
+Kathmandu,Oct,19.0,45
+Kathmandu,Nov,15.5,3
+Kathmandu,Dec,12.3,5
+Kerala,Jan,27.3,13
+Kerala,Feb,28.6,27
+Kerala,Mar,29.4,54
+Kerala,Apr,29.0,129
+Kerala,May,28.2,284
+Kerala,Jun,27.0,494
+Kerala,Jul,26.1,439
+Kerala,Aug,25.9,350
+Kerala,Sep,26.2,293
+Kerala,Oct,26.6,358
+Kerala,Nov,26.8,174
+Kerala,Dec,26.7,38
+Key West,Jan,21.8,33
+Key West,Feb,22.4,34
+Key West,Mar,23.3,26
+Key West,Apr,25.0,44
+Key West,May,26.6,96
+Key West,Jun,28.4,157
+Key West,Jul,29.1,127
+Key West,Aug,29.5,156
+Key West,Sep,28.9,177
+Key West,Oct,27.6,116
+Key West,Nov,25.0,49
+Key West,Dec,23.4,39
+Kigali,Jan,20.3,96
+Kigali,Feb,20.8,102
+Kigali,Mar,20.2,153
+Kigali,Apr,19.5,178
+Kigali,May,19.2,139
+Kigali,Jun,18.8,50
+Kigali,Jul,19.0,31
+Kigali,Aug,20.1,56
+Kigali,Sep,20.5,88
+Kigali,Oct,20.1,129
+Kigali,Nov,19.4,160
+Kigali,Dec,19.7,109
+Kilimanjaro,Jan,25.7,52
+Kilimanjaro,Feb,26.3,49
+Kilimanjaro,Mar,25.7,85
+Kilimanjaro,Apr,24.1,122
+Kilimanjaro,May,22.4,87
+Kilimanjaro,Jun,21.2,19
+Kilimanjaro,Jul,21.0,11
+Kilimanjaro,Aug,22.0,14
+Kilimanjaro,Sep,23.5,17
+Kilimanjaro,Oct,24.5,60
+Kilimanjaro,Nov,24.7,99
+Kilimanjaro,Dec,25.0,85
+Koh Samui,Jan,26.8,135
+Koh Samui,Feb,27.1,38
+Koh Samui,Mar,27.9,114
+Koh Samui,Apr,29.0,90
+Koh Samui,May,29.2,170
+Koh Samui,Jun,28.7,167
+Koh Samui,Jul,28.3,166
+Koh Samui,Aug,28.1,144
+Koh Samui,Sep,27.9,181
+Koh Samui,Oct,27.7,246
+Koh Samui,Nov,27.7,375
+Koh Samui,Dec,27.2,262
+Komodo,Jan,26.2,318
+Komodo,Feb,26.2,300
+Komodo,Mar,26.5,319
+Komodo,Apr,26.9,241
+Komodo,May,26.6,131
+Komodo,Jun,25.9,49
+Komodo,Jul,25.6,33
+Komodo,Aug,25.8,25
+Komodo,Sep,27.0,71
+Komodo,Oct,27.9,120
+Komodo,Nov,28.0,239
+Komodo,Dec,26.9,356
+Kotor,Jan,4.1,156
+Kotor,Feb,4.9,152
+Kotor,Mar,7.7,138
+Kotor,Apr,11.5,103
+Kotor,May,15.9,89
+Kotor,Jun,20.2,67
+Kotor,Jul,23.6,42
+Kotor,Aug,24.1,43
+Kotor,Sep,19.0,116
+Kotor,Oct,14.4,138
+Kotor,Nov,10.2,187
+Kotor,Dec,5.6,178
+Krabi,Jan,26.1,93
+Krabi,Feb,26.7,25
+Krabi,Mar,27.9,106
+Krabi,Apr,28.5,130
+Krabi,May,28.0,237
+Krabi,Jun,27.5,259
+Krabi,Jul,27.2,243
+Krabi,Aug,27.1,277
+Krabi,Sep,26.8,326
+Krabi,Oct,26.8,317
+Krabi,Nov,26.8,232
+Krabi,Dec,26.2,139
+Kraków,Jan,-3.3,46
+Kraków,Feb,-1.7,43
+Kraków,Mar,2.6,48
+Kraków,Apr,8.7,53
+Kraków,May,13.8,99
+Kraków,Jun,17.7,96
+Kraków,Jul,20.0,106
+Kraków,Aug,19.7,76
+Kraków,Sep,14.5,74
+Kraków,Oct,8.8,58
+Kraków,Nov,3.8,46
+Kraków,Dec,-1.3,41
+Kruger,Jan,24.3,137
+Kruger,Feb,24.3,95
+Kruger,Mar,23.4,81
+Kruger,Apr,21.0,50
+Kruger,May,18.6,12
+Kruger,Jun,16.2,8
+Kruger,Jul,15.9,8
+Kruger,Aug,18.3,10
+Kruger,Sep,20.9,23
+Kruger,Oct,22.5,52
+Kruger,Nov,23.5,89
+Kruger,Dec,24.5,122
+Kuala Lumpur,Jan,24.7,206
+Kuala Lumpur,Feb,25.0,157
+Kuala Lumpur,Mar,25.8,194
+Kuala Lumpur,Apr,26.2,250
+Kuala Lumpur,May,26.3,172
+Kuala Lumpur,Jun,25.8,155
+Kuala Lumpur,Jul,25.3,169
+Kuala Lumpur,Aug,25.4,184
+Kuala Lumpur,Sep,25.4,195
+Kuala Lumpur,Oct,25.5,263
+Kuala Lumpur,Nov,25.3,314
+Kuala Lumpur,Dec,24.8,263
+Kyoto,Jan,2.2,97
+Kyoto,Feb,3.2,92
+Kyoto,Mar,6.3,114
+Kyoto,Apr,11.5,119
+Kyoto,May,16.6,140
+Kyoto,Jun,20.8,178
+Kyoto,Jul,24.9,210
+Kyoto,Aug,25.7,149
+Kyoto,Sep,22.0,192
+Kyoto,Oct,16.0,161
+Kyoto,Nov,10.2,96
+Kyoto,Dec,4.7,108
+La Paz,Jan,8.8,136
+La Paz,Feb,8.6,114
+La Paz,Mar,8.6,79
+La Paz,Apr,8.0,35
+La Paz,May,6.6,13
+La Paz,Jun,5.7,9
+La Paz,Jul,5.1,16
+La Paz,Aug,6.0,22
+La Paz,Sep,7.3,24
+La Paz,Oct,8.6,48
+La Paz,Nov,9.4,44
+La Paz,Dec,9.1,107
+Ladakh,Jan,-16.0,23
+Ladakh,Feb,-14.6,24
+Ladakh,Mar,-9.4,28
+Ladakh,Apr,-2.8,23
+Ladakh,May,1.5,18
+Ladakh,Jun,6.1,20
+Ladakh,Jul,10.2,31
+Ladakh,Aug,9.8,35
+Ladakh,Sep,4.8,20
+Ladakh,Oct,-1.7,8
+Ladakh,Nov,-8.0,16
+Ladakh,Dec,-13.6,14
+Lagos,Jan,26.2,25
+Lagos,Feb,27.2,32
+Lagos,Mar,27.6,71
+Lagos,Apr,27.5,125
+Lagos,May,27.1,189
+Lagos,Jun,26.1,243
+Lagos,Jul,25.1,205
+Lagos,Aug,24.7,114
+Lagos,Sep,25.3,244
+Lagos,Oct,26.1,202
+Lagos,Nov,26.8,71
+Lagos,Dec,26.6,24
+Lake Atitlán,Jan,20.8,4
+Lake Atitlán,Feb,22.0,6
+Lake Atitlán,Mar,23.3,18
+Lake Atitlán,Apr,24.4,64
+Lake Atitlán,May,23.8,231
+Lake Atitlán,Jun,22.9,316
+Lake Atitlán,Jul,23.0,234
+Lake Atitlán,Aug,22.9,292
+Lake Atitlán,Sep,22.4,346
+Lake Atitlán,Oct,22.1,302
+Lake Atitlán,Nov,21.4,61
+Lake Atitlán,Dec,20.9,8
+Lake Bled,Jan,-3.0,45
+Lake Bled,Feb,-1.9,56
+Lake Bled,Mar,2.3,61
+Lake Bled,Apr,7.3,71
+Lake Bled,May,12.0,100
+Lake Bled,Jun,16.4,110
+Lake Bled,Jul,18.5,114
+Lake Bled,Aug,18.0,125
+Lake Bled,Sep,12.8,124
+Lake Bled,Oct,8.2,94
+Lake Bled,Nov,3.4,91
+Lake Bled,Dec,-1.6,67
+Lake Como,Jan,-2.0,57
+Lake Como,Feb,-0.5,63
+Lake Como,Mar,3.8,72
+Lake Como,Apr,8.2,105
+Lake Como,May,12.5,140
+Lake Como,Jun,17.0,123
+Lake Como,Jul,19.0,111
+Lake Como,Aug,18.5,130
+Lake Como,Sep,14.2,105
+Lake Como,Oct,9.6,116
+Lake Como,Nov,4.3,149
+Lake Como,Dec,-0.7,78
+Lake District,Jan,3.9,125
+Lake District,Feb,3.7,100
+Lake District,Mar,4.8,87
+Lake District,Apr,7.2,67
+Lake District,May,10.2,80
+Lake District,Jun,13.1,96
+Lake District,Jul,14.7,113
+Lake District,Aug,14.5,128
+Lake District,Sep,12.7,100
+Lake District,Oct,9.9,130
+Lake District,Nov,6.8,129
+Lake District,Dec,4.7,135
+Lake Ohrid,Jan,-0.2,76
+Lake Ohrid,Feb,1.1,68
+Lake Ohrid,Mar,4.7,64
+Lake Ohrid,Apr,8.9,61
+Lake Ohrid,May,13.7,61
+Lake Ohrid,Jun,18.5,44
+Lake Ohrid,Jul,22.0,30
+Lake Ohrid,Aug,22.3,29
+Lake Ohrid,Sep,16.7,70
+Lake Ohrid,Oct,11.6,81
+Lake Ohrid,Nov,6.4,92
+Lake Ohrid,Dec,1.3,92
+Lamu,Jan,27.9,11
+Lamu,Feb,28.1,5
+Lamu,Mar,28.8,29
+Lamu,Apr,28.7,118
+Lamu,May,27.4,230
+Lamu,Jun,26.2,99
+Lamu,Jul,25.5,51
+Lamu,Aug,25.4,33
+Lamu,Sep,26.0,36
+Lamu,Oct,26.9,88
+Lamu,Nov,27.5,98
+Lamu,Dec,28.1,55
+Langkawi,Jan,26.5,77
+Langkawi,Feb,27.2,36
+Langkawi,Mar,28.1,115
+Langkawi,Apr,28.6,166
+Langkawi,May,28.4,207
+Langkawi,Jun,28.1,176
+Langkawi,Jul,27.7,194
+Langkawi,Aug,27.6,225
+Langkawi,Sep,27.3,257
+Langkawi,Oct,27.1,304
+Langkawi,Nov,26.9,268
+Langkawi,Dec,26.5,174
+Lapland,Jan,-12.8,48
+Lapland,Feb,-11.9,38
+Lapland,Mar,-7.4,41
+Lapland,Apr,-1.3,46
+Lapland,May,6.6,70
+Lapland,Jun,12.1,83
+Lapland,Jul,15.5,92
+Lapland,Aug,13.1,85
+Lapland,Sep,8.0,82
+Lapland,Oct,0.8,65
+Lapland,Nov,-5.4,61
+Lapland,Dec,-9.6,56
+Las Vegas,Jan,7.7,18
+Las Vegas,Feb,9.7,23
+Las Vegas,Mar,14.2,12
+Las Vegas,Apr,18.3,8
+Las Vegas,May,24.1,3
+Las Vegas,Jun,30.4,1
+Las Vegas,Jul,33.5,15
+Las Vegas,Aug,32.2,15
+Las Vegas,Sep,27.9,9
+Las Vegas,Oct,20.2,13
+Las Vegas,Nov,12.8,12
+Las Vegas,Dec,7.1,18
+Lima,Jan,19.4,3
+Lima,Feb,20.0,5
+Lima,Mar,20.1,4
+Lima,Apr,19.3,1
+Lima,May,18.1,1
+Lima,Jun,17.2,1
+Lima,Jul,16.7,1
+Lima,Aug,16.9,1
+Lima,Sep,17.3,1
+Lima,Oct,17.4,1
+Lima,Nov,17.8,2
+Lima,Dec,18.5,3
+Lisbon,Jan,12.9,65
+Lisbon,Feb,12.8,51
+Lisbon,Mar,13.8,60
+Lisbon,Apr,15.0,54
+Lisbon,May,16.9,31
+Lisbon,Jun,18.9,11
+Lisbon,Jul,19.9,3
+Lisbon,Aug,20.5,6
+Lisbon,Sep,20.0,25
+Lisbon,Oct,18.6,79
+Lisbon,Nov,15.5,92
+Lisbon,Dec,13.5,64
+Livigno,Jan,-10.3,55
+Livigno,Feb,-9.8,47
+Livigno,Mar,-5.9,61
+Livigno,Apr,-0.5,81
+Livigno,May,4.5,120
+Livigno,Jun,9.1,129
+Livigno,Jul,10.9,129
+Livigno,Aug,10.5,144
+Livigno,Sep,6.5,99
+Livigno,Oct,2.3,99
+Livigno,Nov,-3.4,102
+Livigno,Dec,-8.8,65
+Ljubljana,Jan,-1.2,60
+Ljubljana,Feb,-0.1,73
+Ljubljana,Mar,4.0,71
+Ljubljana,Apr,9.0,73
+Ljubljana,May,13.5,96
+Ljubljana,Jun,17.8,88
+Ljubljana,Jul,19.9,83
+Ljubljana,Aug,19.6,94
+Ljubljana,Sep,14.5,118
+Ljubljana,Oct,9.7,104
+Ljubljana,Nov,4.9,109
+Ljubljana,Dec,0.1,85
+Lofoten,Jan,0.2,122
+Lofoten,Feb,-0.1,106
+Lofoten,Mar,0.5,108
+Lofoten,Apr,3.2,83
+Lofoten,May,6.3,71
+Lofoten,Jun,9.7,82
+Lofoten,Jul,12.8,92
+Lofoten,Aug,12.7,93
+Lofoten,Sep,10.1,139
+Lofoten,Oct,6.3,135
+Lofoten,Nov,3.6,137
+Lofoten,Dec,1.8,145
+Lombok,Jan,26.4,289
+Lombok,Feb,26.4,240
+Lombok,Mar,26.6,206
+Lombok,Apr,26.9,125
+Lombok,May,26.4,82
+Lombok,Jun,25.6,40
+Lombok,Jul,25.1,28
+Lombok,Aug,25.3,11
+Lombok,Sep,26.3,39
+Lombok,Oct,27.4,65
+Lombok,Nov,27.7,175
+Lombok,Dec,26.9,284
+London,Jan,4.1,65
+London,Feb,4.3,54
+London,Mar,6.1,50
+London,Apr,9.0,42
+London,May,12.3,55
+London,Jun,15.5,56
+London,Jul,17.6,60
+London,Aug,17.3,66
+London,Sep,14.7,44
+London,Oct,11.3,73
+London,Nov,7.3,74
+London,Dec,4.8,71
+Los Angeles,Jan,12.0,73
+Los Angeles,Feb,12.2,75
+Los Angeles,Mar,13.8,42
+Los Angeles,Apr,15.1,19
+Los Angeles,May,17.5,9
+Los Angeles,Jun,20.4,1
+Los Angeles,Jul,23.4,2
+Los Angeles,Aug,23.9,1
+Los Angeles,Sep,23.0,3
+Los Angeles,Oct,19.5,17
+Los Angeles,Nov,15.5,25
+Los Angeles,Dec,11.8,65
+Luang Prabang,Jan,18.9,14
+Luang Prabang,Feb,21.5,6
+Luang Prabang,Mar,24.1,31
+Luang Prabang,Apr,26.2,61
+Luang Prabang,May,26.4,121
+Luang Prabang,Jun,26.0,116
+Luang Prabang,Jul,24.9,219
+Luang Prabang,Aug,24.6,234
+Luang Prabang,Sep,24.5,127
+Luang Prabang,Oct,23.6,55
+Luang Prabang,Nov,21.2,23
+Luang Prabang,Dec,18.5,12
+Luxor,Jan,13.3,1
+Luxor,Feb,15.9,0
+Luxor,Mar,20.1,0
+Luxor,Apr,24.8,0
+Luxor,May,29.3,0
+Luxor,Jun,31.9,0
+Luxor,Jul,32.5,0
+Luxor,Aug,32.5,0
+Luxor,Sep,30.0,0
+Luxor,Oct,26.3,0
+Luxor,Nov,19.9,0
+Luxor,Dec,15.0,0
+Lyon,Jan,1.5,54
+Lyon,Feb,2.3,46
+Lyon,Mar,6.0,54
+Lyon,Apr,10.0,61
+Lyon,May,13.8,82
+Lyon,Jun,18.4,67
+Lyon,Jul,20.6,65
+Lyon,Aug,20.1,66
+Lyon,Sep,15.9,62
+Lyon,Oct,11.6,82
+Lyon,Nov,6.0,85
+Lyon,Dec,2.3,63
+Maasai Mara,Jan,19.1,86
+Maasai Mara,Feb,20.0,53
+Maasai Mara,Mar,20.0,128
+Maasai Mara,Apr,18.3,209
+Maasai Mara,May,16.9,134
+Maasai Mara,Jun,15.9,64
+Maasai Mara,Jul,15.6,43
+Maasai Mara,Aug,16.4,59
+Maasai Mara,Sep,17.4,70
+Maasai Mara,Oct,18.2,84
+Maasai Mara,Nov,18.1,133
+Maasai Mara,Dec,18.5,121
+Macau,Jan,17.3,40
+Macau,Feb,18.3,31
+Macau,Mar,20.3,85
+Macau,Apr,23.1,112
+Macau,May,26.4,247
+Macau,Jun,28.4,294
+Macau,Jul,29.0,216
+Macau,Aug,28.9,253
+Macau,Sep,28.3,195
+Macau,Oct,26.1,69
+Macau,Nov,22.8,32
+Macau,Dec,18.8,26
+Madagascar,Jan,19.2,475
+Madagascar,Feb,19.1,379
+Madagascar,Mar,18.7,304
+Madagascar,Apr,17.4,159
+Madagascar,May,15.5,86
+Madagascar,Jun,13.2,84
+Madagascar,Jul,12.4,85
+Madagascar,Aug,13.1,58
+Madagascar,Sep,14.8,46
+Madagascar,Oct,17.2,96
+Madagascar,Nov,18.7,222
+Madagascar,Dec,19.4,388
+Madeira,Jan,16.6,37
+Madeira,Feb,16.1,45
+Madeira,Mar,16.3,44
+Madeira,Apr,16.9,29
+Madeira,May,18.2,20
+Madeira,Jun,20.2,10
+Madeira,Jul,21.6,5
+Madeira,Aug,22.6,8
+Madeira,Sep,22.5,21
+Madeira,Oct,21.4,41
+Madeira,Nov,19.2,51
+Madeira,Dec,17.6,53
+Madrid,Jan,3.8,38
+Madrid,Feb,4.7,39
+Madrid,Mar,7.9,48
+Madrid,Apr,11.2,52
+Madrid,May,15.7,42
+Madrid,Jun,21.8,22
+Madrid,Jul,25.3,9
+Madrid,Aug,24.8,14
+Madrid,Sep,20.0,24
+Madrid,Oct,14.1,66
+Madrid,Nov,7.6,54
+Madrid,Dec,4.4,40
+Malacca,Jan,26.4,154
+Malacca,Feb,26.7,104
+Malacca,Mar,27.5,159
+Malacca,Apr,28.2,202
+Malacca,May,28.5,175
+Malacca,Jun,28.1,169
+Malacca,Jul,27.6,187
+Malacca,Aug,27.6,206
+Malacca,Sep,27.6,169
+Malacca,Oct,27.6,221
+Malacca,Nov,27.3,260
+Malacca,Dec,26.8,230
+Maldives,Jan,27.3,53
+Maldives,Feb,27.5,37
+Maldives,Mar,28.1,50
+Maldives,Apr,28.6,98
+Maldives,May,28.7,191
+Maldives,Jun,28.3,148
+Maldives,Jul,27.9,165
+Maldives,Aug,27.8,193
+Maldives,Sep,27.6,185
+Maldives,Oct,27.6,186
+Maldives,Nov,27.4,232
+Maldives,Dec,27.4,184
+Mallorca,Jan,12.8,46
+Mallorca,Feb,12.3,40
+Mallorca,Mar,13.6,36
+Mallorca,Apr,15.6,47
+Mallorca,May,18.6,37
+Mallorca,Jun,22.9,14
+Mallorca,Jul,26.0,10
+Mallorca,Aug,26.5,25
+Mallorca,Sep,24.1,63
+Mallorca,Oct,21.2,63
+Mallorca,Nov,16.9,80
+Mallorca,Dec,14.1,51
+Malta,Jan,14.6,74
+Malta,Feb,13.9,65
+Malta,Mar,14.7,51
+Malta,Apr,16.2,33
+Malta,May,18.8,17
+Malta,Jun,22.7,11
+Malta,Jul,25.7,4
+Malta,Aug,26.6,10
+Malta,Sep,25.1,63
+Malta,Oct,22.8,82
+Malta,Nov,19.7,95
+Malta,Dec,16.4,82
+Manila,Jan,23.5,148
+Manila,Feb,24.0,148
+Manila,Mar,25.4,119
+Manila,Apr,27.2,102
+Manila,May,27.9,171
+Manila,Jun,27.1,248
+Manila,Jul,26.3,312
+Manila,Aug,26.1,289
+Manila,Sep,26.2,301
+Manila,Oct,25.8,341
+Manila,Nov,25.2,345
+Manila,Dec,24.3,393
+Marrakech,Jan,10.2,36
+Marrakech,Feb,11.4,31
+Marrakech,Mar,14.3,40
+Marrakech,Apr,16.6,27
+Marrakech,May,20.3,16
+Marrakech,Jun,24.4,4
+Marrakech,Jul,28.8,7
+Marrakech,Aug,28.9,7
+Marrakech,Sep,24.2,14
+Marrakech,Oct,20.5,23
+Marrakech,Nov,14.6,54
+Marrakech,Dec,11.4,32
+Maui,Jan,22.5,61
+Maui,Feb,22.1,63
+Maui,Mar,22.2,83
+Maui,Apr,22.7,47
+Maui,May,23.4,37
+Maui,Jun,24.0,28
+Maui,Jul,24.6,32
+Maui,Aug,25.0,40
+Maui,Sep,25.1,38
+Maui,Oct,24.9,55
+Maui,Nov,24.1,64
+Maui,Dec,23.1,71
+Mauritius,Jan,27.2,128
+Mauritius,Feb,27.6,116
+Mauritius,Mar,27.3,122
+Mauritius,Apr,26.6,67
+Mauritius,May,25.3,41
+Mauritius,Jun,23.9,28
+Mauritius,Jul,23.0,26
+Mauritius,Aug,22.8,21
+Mauritius,Sep,23.0,24
+Mauritius,Oct,23.8,29
+Mauritius,Nov,25.0,29
+Mauritius,Dec,26.4,44
+Medellín,Jan,17.5,134
+Medellín,Feb,17.9,111
+Medellín,Mar,18.1,155
+Medellín,Apr,17.9,230
+Medellín,May,17.9,246
+Medellín,Jun,17.8,178
+Medellín,Jul,17.8,183
+Medellín,Aug,17.8,206
+Medellín,Sep,17.8,202
+Medellín,Oct,17.3,232
+Medellín,Nov,17.1,221
+Medellín,Dec,17.3,172
+Melbourne,Jan,20.0,45
+Melbourne,Feb,19.9,49
+Melbourne,Mar,18.5,46
+Melbourne,Apr,15.6,61
+Melbourne,May,12.6,60
+Melbourne,Jun,10.3,64
+Melbourne,Jul,9.5,64
+Melbourne,Aug,9.9,70
+Melbourne,Sep,11.7,61
+Melbourne,Oct,13.8,61
+Melbourne,Nov,16.4,74
+Melbourne,Dec,18.1,60
+Mendoza,Jan,25.5,47
+Mendoza,Feb,24.0,49
+Mendoza,Mar,21.2,37
+Mendoza,Apr,16.4,28
+Mendoza,May,11.8,19
+Mendoza,Jun,8.6,8
+Mendoza,Jul,8.0,10
+Mendoza,Aug,10.4,9
+Mendoza,Sep,13.7,8
+Mendoza,Oct,17.9,15
+Mendoza,Nov,21.6,32
+Mendoza,Dec,24.2,30
+Mérida,Jan,23.3,33
+Mérida,Feb,24.9,29
+Mérida,Mar,26.6,20
+Mérida,Apr,28.8,26
+Mérida,May,29.5,73
+Mérida,Jun,28.2,183
+Mérida,Jul,27.8,128
+Mérida,Aug,27.8,152
+Mérida,Sep,27.1,188
+Mérida,Oct,26.0,127
+Mérida,Nov,24.4,52
+Mérida,Dec,23.9,34
+Mexico City,Jan,10.4,9
+Mexico City,Feb,12.3,12
+Mexico City,Mar,14.1,15
+Mexico City,Apr,16.4,22
+Mexico City,May,17.2,55
+Mexico City,Jun,16.1,135
+Mexico City,Jul,15.0,154
+Mexico City,Aug,14.8,153
+Mexico City,Sep,14.1,148
+Mexico City,Oct,13.1,64
+Mexico City,Nov,11.6,19
+Mexico City,Dec,10.8,6
+Miami,Jan,21.2,44
+Miami,Feb,22.1,49
+Miami,Mar,23.0,56
+Miami,Apr,24.7,76
+Miami,May,26.3,135
+Miami,Jun,28.0,191
+Miami,Jul,28.7,165
+Miami,Aug,29.0,182
+Miami,Sep,28.3,190
+Miami,Oct,26.9,124
+Miami,Nov,24.4,64
+Miami,Dec,22.8,51
+Monte Carlo,Jan,10.7,55
+Monte Carlo,Feb,10.5,53
+Monte Carlo,Mar,12.1,62
+Monte Carlo,Apr,14.2,56
+Monte Carlo,May,17.4,48
+Monte Carlo,Jun,21.3,29
+Monte Carlo,Jul,23.9,17
+Monte Carlo,Aug,24.2,23
+Monte Carlo,Sep,21.5,46
+Monte Carlo,Oct,18.2,88
+Monte Carlo,Nov,14.6,123
+Monte Carlo,Dec,11.9,81
+Monteverde,Jan,23.9,13
+Monteverde,Feb,24.8,9
+Monteverde,Mar,26.2,10
+Monteverde,Apr,27.2,40
+Monteverde,May,26.5,187
+Monteverde,Jun,25.2,177
+Monteverde,Jul,25.0,131
+Monteverde,Aug,25.1,175
+Monteverde,Sep,24.8,252
+Monteverde,Oct,24.3,289
+Monteverde,Nov,23.8,132
+Monteverde,Dec,23.7,28
+Montevideo,Jan,23.2,102
+Montevideo,Feb,22.9,106
+Montevideo,Mar,21.1,118
+Montevideo,Apr,18.0,114
+Montevideo,May,14.6,84
+Montevideo,Jun,11.7,98
+Montevideo,Jul,10.3,92
+Montevideo,Aug,11.5,89
+Montevideo,Sep,13.0,96
+Montevideo,Oct,15.8,103
+Montevideo,Nov,18.8,96
+Montevideo,Dec,21.4,86
+Montreal,Jan,-11.2,72
+Montreal,Feb,-9.6,68
+Montreal,Mar,-3.3,76
+Montreal,Apr,5.4,95
+Montreal,May,13.2,93
+Montreal,Jun,18.5,109
+Montreal,Jul,21.7,95
+Montreal,Aug,21.1,98
+Montreal,Sep,16.9,88
+Montreal,Oct,8.8,114
+Montreal,Nov,1.4,81
+Montreal,Dec,-6.6,98
+Mumbai,Jan,23.2,0
+Mumbai,Feb,25.7,2
+Mumbai,Mar,28.7,5
+Mumbai,Apr,30.7,3
+Mumbai,May,31.2,22
+Mumbai,Jun,28.7,535
+Mumbai,Jul,26.6,834
+Mumbai,Aug,26.1,606
+Mumbai,Sep,26.2,376
+Mumbai,Oct,26.2,104
+Mumbai,Nov,24.6,17
+Mumbai,Dec,23.3,5
+Munich,Jan,-1.6,78
+Munich,Feb,-0.7,61
+Munich,Mar,3.5,72
+Munich,Apr,8.4,69
+Munich,May,12.7,124
+Munich,Jun,16.7,143
+Munich,Jul,18.3,138
+Munich,Aug,17.9,143
+Munich,Sep,13.4,95
+Munich,Oct,9.0,80
+Munich,Nov,3.7,62
+Munich,Dec,-0.3,68
+Muscat,Jan,19.2,18
+Muscat,Feb,20.9,14
+Muscat,Mar,24.3,21
+Muscat,Apr,29.0,12
+Muscat,May,33.4,6
+Muscat,Jun,34.8,12
+Muscat,Jul,34.8,11
+Muscat,Aug,33.7,8
+Muscat,Sep,31.9,4
+Muscat,Oct,28.9,6
+Muscat,Nov,24.3,9
+Muscat,Dec,20.7,10
+Mykonos,Jan,13.1,100
+Mykonos,Feb,13.2,84
+Mykonos,Mar,14.3,48
+Mykonos,Apr,15.9,28
+Mykonos,May,18.9,21
+Mykonos,Jun,22.5,9
+Mykonos,Jul,24.2,3
+Mykonos,Aug,24.7,2
+Mykonos,Sep,23.1,20
+Mykonos,Oct,20.3,46
+Mykonos,Nov,17.3,68
+Mykonos,Dec,14.4,93
+Nairobi,Jan,20.5,39
+Nairobi,Feb,21.4,29
+Nairobi,Mar,21.6,64
+Nairobi,Apr,20.5,114
+Nairobi,May,19.3,73
+Nairobi,Jun,18.7,25
+Nairobi,Jul,18.7,16
+Nairobi,Aug,19.2,22
+Nairobi,Sep,20.3,20
+Nairobi,Oct,20.8,53
+Nairobi,Nov,20.2,81
+Nairobi,Dec,20.0,65
+Namib Desert,Jan,19.2,18
+Namib Desert,Feb,19.8,21
+Namib Desert,Mar,19.7,20
+Namib Desert,Apr,19.1,21
+Namib Desert,May,18.6,2
+Namib Desert,Jun,17.2,1
+Namib Desert,Jul,17.1,1
+Namib Desert,Aug,15.3,0
+Namib Desert,Sep,15.4,2
+Namib Desert,Oct,15.8,5
+Namib Desert,Nov,16.9,10
+Namib Desert,Dec,18.0,12
+Napa Valley,Jan,7.5,120
+Napa Valley,Feb,8.6,123
+Napa Valley,Mar,10.3,97
+Napa Valley,Apr,12.0,46
+Napa Valley,May,15.6,22
+Napa Valley,Jun,19.9,6
+Napa Valley,Jul,22.4,1
+Napa Valley,Aug,22.1,1
+Napa Valley,Sep,21.0,3
+Napa Valley,Oct,16.8,34
+Napa Valley,Nov,11.1,72
+Napa Valley,Dec,7.5,163
+Naples,Jan,7.2,88
+Naples,Feb,7.6,68
+Naples,Mar,10.0,70
+Naples,Apr,13.3,56
+Naples,May,17.5,47
+Naples,Jun,22.5,33
+Naples,Jul,25.5,25
+Naples,Aug,25.7,24
+Naples,Sep,21.1,68
+Naples,Oct,17.1,76
+Naples,Nov,12.6,116
+Naples,Dec,8.5,84
+Nashville,Jan,2.3,102
+Nashville,Feb,4.2,129
+Nashville,Mar,9.3,115
+Nashville,Apr,14.8,128
+Nashville,May,19.6,129
+Nashville,Jun,24.1,102
+Nashville,Jul,26.1,124
+Nashville,Aug,26.0,102
+Nashville,Sep,22.4,92
+Nashville,Oct,15.6,101
+Nashville,Nov,8.9,100
+Nashville,Dec,4.3,126
+New Caledonia,Jan,25.9,109
+New Caledonia,Feb,26.6,99
+New Caledonia,Mar,26.1,161
+New Caledonia,Apr,25.0,104
+New Caledonia,May,23.6,94
+New Caledonia,Jun,22.3,80
+New Caledonia,Jul,21.2,68
+New Caledonia,Aug,20.9,58
+New Caledonia,Sep,21.4,42
+New Caledonia,Oct,22.5,41
+New Caledonia,Nov,23.5,65
+New Caledonia,Dec,25.0,78
+New Orleans,Jan,12.0,98
+New Orleans,Feb,14.0,107
+New Orleans,Mar,17.3,104
+New Orleans,Apr,21.0,128
+New Orleans,May,24.7,119
+New Orleans,Jun,27.9,176
+New Orleans,Jul,28.5,173
+New Orleans,Aug,28.5,190
+New Orleans,Sep,26.8,129
+New Orleans,Oct,22.3,104
+New Orleans,Nov,17.0,76
+New Orleans,Dec,13.5,128
+New York City,Jan,1.1,99
+New York City,Feb,1.4,95
+New York City,Mar,4.2,113
+New York City,Apr,9.1,107
+New York City,May,14.3,101
+New York City,Jun,19.9,115
+New York City,Jul,23.7,114
+New York City,Aug,23.7,114
+New York City,Sep,20.6,97
+New York City,Oct,14.9,124
+New York City,Nov,9.2,101
+New York City,Dec,4.5,133
+Nice,Jan,10.7,55
+Nice,Feb,10.5,53
+Nice,Mar,12.1,62
+Nice,Apr,14.2,56
+Nice,May,17.4,48
+Nice,Jun,21.3,29
+Nice,Jul,23.9,17
+Nice,Aug,24.2,23
+Nice,Sep,21.5,46
+Nice,Oct,18.2,88
+Nice,Nov,14.6,123
+Nice,Dec,11.9,81
+Nova Scotia,Jan,-2.9,107
+Nova Scotia,Feb,-2.9,104
+Nova Scotia,Mar,-0.3,101
+Nova Scotia,Apr,3.8,105
+Nova Scotia,May,8.4,100
+Nova Scotia,Jun,13.2,109
+Nova Scotia,Jul,17.6,85
+Nova Scotia,Aug,18.4,90
+Nova Scotia,Sep,15.8,97
+Nova Scotia,Oct,11.0,135
+Nova Scotia,Nov,5.7,126
+Nova Scotia,Dec,0.8,141
+Oaxaca,Jan,14.0,7
+Oaxaca,Feb,16.0,6
+Oaxaca,Mar,17.9,13
+Oaxaca,Apr,20.0,32
+Oaxaca,May,19.9,73
+Oaxaca,Jun,18.1,198
+Oaxaca,Jul,17.2,151
+Oaxaca,Aug,17.2,169
+Oaxaca,Sep,16.9,203
+Oaxaca,Oct,15.9,100
+Oaxaca,Nov,14.3,18
+Oaxaca,Dec,14.1,8
+Okavango Delta,Jan,27.3,124
+Okavango Delta,Feb,26.6,106
+Okavango Delta,Mar,25.9,80
+Okavango Delta,Apr,24.1,28
+Okavango Delta,May,20.7,3
+Okavango Delta,Jun,17.6,3
+Okavango Delta,Jul,17.0,0
+Okavango Delta,Aug,20.4,1
+Okavango Delta,Sep,24.9,2
+Okavango Delta,Oct,28.7,17
+Okavango Delta,Nov,29.1,48
+Okavango Delta,Dec,28.2,104
+Okinawa,Jan,18.9,61
+Okinawa,Feb,19.0,50
+Okinawa,Mar,19.8,81
+Okinawa,Apr,21.8,124
+Okinawa,May,24.5,209
+Okinawa,Jun,27.0,293
+Okinawa,Jul,28.8,125
+Okinawa,Aug,29.0,175
+Okinawa,Sep,28.2,186
+Okinawa,Oct,26.2,126
+Okinawa,Nov,23.6,83
+Okinawa,Dec,20.6,67
+Osaka,Jan,2.6,66
+Osaka,Feb,3.7,80
+Osaka,Mar,6.8,116
+Osaka,Apr,12.1,135
+Osaka,May,17.1,159
+Osaka,Jun,21.1,213
+Osaka,Jul,25.1,220
+Osaka,Aug,25.9,178
+Osaka,Sep,22.3,225
+Osaka,Oct,16.3,192
+Osaka,Nov,10.6,93
+Osaka,Dec,5.0,76
+Oslo,Jan,-5.9,78
+Oslo,Feb,-5.4,60
+Oslo,Mar,-1.8,56
+Oslo,Apr,4.1,61
+Oslo,May,9.6,92
+Oslo,Jun,13.8,96
+Oslo,Jul,16.1,112
+Oslo,Aug,14.8,122
+Oslo,Sep,10.5,96
+Oslo,Oct,4.5,104
+Oslo,Nov,-0.5,94
+Oslo,Dec,-4.9,78
+Pai,Jan,18.1,16
+Pai,Feb,20.4,5
+Pai,Mar,23.2,23
+Pai,Apr,25.8,68
+Pai,May,24.8,197
+Pai,Jun,24.0,154
+Pai,Jul,23.3,216
+Pai,Aug,23.0,267
+Pai,Sep,22.9,231
+Pai,Oct,21.8,122
+Pai,Nov,19.8,38
+Pai,Dec,17.7,15
+Palawan,Jan,26.9,67
+Palawan,Feb,26.8,34
+Palawan,Mar,27.6,37
+Palawan,Apr,28.6,56
+Palawan,May,28.8,126
+Palawan,Jun,28.2,204
+Palawan,Jul,27.9,216
+Palawan,Aug,27.9,208
+Palawan,Sep,27.8,194
+Palawan,Oct,27.9,209
+Palawan,Nov,27.9,182
+Palawan,Dec,27.5,153
+Palm Springs,Jan,8.3,23
+Palm Springs,Feb,9.4,23
+Palm Springs,Mar,12.8,10
+Palm Springs,Apr,15.8,6
+Palm Springs,May,20.7,2
+Palm Springs,Jun,26.4,0
+Palm Springs,Jul,29.9,9
+Palm Springs,Aug,29.2,8
+Palm Springs,Sep,25.6,6
+Palm Springs,Oct,19.0,8
+Palm Springs,Nov,12.8,10
+Palm Springs,Dec,7.7,22
+Panama City,Jan,26.6,20
+Panama City,Feb,26.9,9
+Panama City,Mar,27.5,18
+Panama City,Apr,28.1,107
+Panama City,May,27.8,245
+Panama City,Jun,27.4,253
+Panama City,Jul,27.2,204
+Panama City,Aug,27.2,220
+Panama City,Sep,27.1,245
+Panama City,Oct,26.8,260
+Panama City,Nov,26.7,248
+Panama City,Dec,26.8,108
+Paraty,Jan,22.2,228
+Paraty,Feb,22.2,181
+Paraty,Mar,21.4,167
+Paraty,Apr,19.9,92
+Paraty,May,17.4,61
+Paraty,Jun,16.7,43
+Paraty,Jul,16.2,48
+Paraty,Aug,17.4,38
+Paraty,Sep,19.2,63
+Paraty,Oct,20.5,120
+Paraty,Nov,20.5,176
+Paraty,Dec,21.7,203
+Paris,Jan,3.0,54
+Paris,Feb,3.6,50
+Paris,Mar,6.7,52
+Paris,Apr,10.3,39
+Paris,May,13.8,64
+Paris,Jun,17.4,60
+Paris,Jul,19.3,55
+Paris,Aug,18.9,59
+Paris,Sep,15.6,42
+Paris,Oct,11.6,57
+Paris,Nov,6.9,61
+Paris,Dec,3.5,69
+Patagonia,Jan,6.1,71
+Patagonia,Feb,6.3,62
+Patagonia,Mar,4.6,75
+Patagonia,Apr,2.1,70
+Patagonia,May,-1.1,71
+Patagonia,Jun,-3.8,68
+Patagonia,Jul,-4.4,61
+Patagonia,Aug,-3.4,63
+Patagonia,Sep,-0.6,51
+Patagonia,Oct,1.8,54
+Patagonia,Nov,3.5,57
+Patagonia,Dec,5.2,68
+Penang,Jan,25.3,118
+Penang,Feb,25.8,67
+Penang,Mar,26.6,138
+Penang,Apr,27.1,182
+Penang,May,27.0,216
+Penang,Jun,26.6,150
+Penang,Jul,26.3,174
+Penang,Aug,26.2,200
+Penang,Sep,26.0,249
+Penang,Oct,25.9,311
+Penang,Nov,25.9,316
+Penang,Dec,25.4,232
+Perth,Jan,22.8,18
+Perth,Feb,23.4,17
+Perth,Mar,22.5,20
+Perth,Apr,20.4,34
+Perth,May,18.4,84
+Perth,Jun,16.7,113
+Perth,Jul,15.7,128
+Perth,Aug,15.6,106
+Perth,Sep,15.8,70
+Perth,Oct,17.2,32
+Perth,Nov,19.3,25
+Perth,Dec,21.2,12
+Petra,Jan,6.3,45
+Petra,Feb,8.1,36
+Petra,Mar,11.4,19
+Petra,Apr,15.3,10
+Petra,May,19.9,4
+Petra,Jun,22.9,0
+Petra,Jul,24.6,0
+Petra,Aug,24.5,0
+Petra,Sep,22.6,1
+Petra,Oct,19.1,7
+Petra,Nov,13.1,15
+Petra,Dec,8.4,26
+Phnom Penh,Jan,27.7,16
+Phnom Penh,Feb,29.7,11
+Phnom Penh,Mar,31.2,30
+Phnom Penh,Apr,31.3,62
+Phnom Penh,May,29.6,129
+Phnom Penh,Jun,28.1,190
+Phnom Penh,Jul,27.4,163
+Phnom Penh,Aug,27.2,167
+Phnom Penh,Sep,27.0,190
+Phnom Penh,Oct,26.9,167
+Phnom Penh,Nov,26.8,89
+Phnom Penh,Dec,26.7,28
+Phuket,Jan,26.9,80
+Phuket,Feb,27.6,27
+Phuket,Mar,28.4,112
+Phuket,Apr,28.8,145
+Phuket,May,28.5,265
+Phuket,Jun,28.1,281
+Phuket,Jul,27.9,264
+Phuket,Aug,27.7,310
+Phuket,Sep,27.4,352
+Phuket,Oct,27.2,336
+Phuket,Nov,27.4,219
+Phuket,Dec,27.1,137
+Pokhara,Jan,0.2,16
+Pokhara,Feb,1.5,23
+Pokhara,Mar,4.7,30
+Pokhara,Apr,9.0,42
+Pokhara,May,11.6,103
+Pokhara,Jun,13.9,218
+Pokhara,Jul,14.4,358
+Pokhara,Aug,14.0,264
+Pokhara,Sep,12.6,190
+Pokhara,Oct,8.4,63
+Pokhara,Nov,5.0,3
+Pokhara,Dec,2.3,6
+Porto,Jan,5.9,82
+Porto,Feb,6.2,58
+Porto,Mar,9.3,63
+Porto,Apr,12.2,58
+Porto,May,15.6,66
+Porto,Jun,19.5,56
+Porto,Jul,21.5,41
+Porto,Aug,21.4,46
+Porto,Sep,18.6,46
+Porto,Oct,14.6,68
+Porto,Nov,9.6,85
+Porto,Dec,6.3,80
+Prague,Jan,-2.2,42
+Prague,Feb,-0.7,32
+Prague,Mar,3.3,39
+Prague,Apr,8.8,36
+Prague,May,13.6,69
+Prague,Jun,17.9,78
+Prague,Jul,20.1,79
+Prague,Aug,19.5,81
+Prague,Sep,14.4,52
+Prague,Oct,8.8,46
+Prague,Nov,3.6,43
+Prague,Dec,-0.6,41
+Provence,Jan,4.2,49
+Provence,Feb,4.8,40
+Provence,Mar,8.4,44
+Provence,Apr,12.2,56
+Provence,May,16.4,56
+Provence,Jun,21.7,37
+Provence,Jul,24.6,25
+Provence,Aug,23.9,31
+Provence,Sep,19.1,62
+Provence,Oct,14.5,85
+Provence,Nov,8.7,98
+Provence,Dec,5.0,52
+Puerto Vallarta,Jan,19.6,16
+Puerto Vallarta,Feb,20.4,25
+Puerto Vallarta,Mar,21.9,12
+Puerto Vallarta,Apr,23.8,1
+Puerto Vallarta,May,25.4,10
+Puerto Vallarta,Jun,25.0,155
+Puerto Vallarta,Jul,23.8,317
+Puerto Vallarta,Aug,23.7,343
+Puerto Vallarta,Sep,23.4,334
+Puerto Vallarta,Oct,23.0,131
+Puerto Vallarta,Nov,21.3,27
+Puerto Vallarta,Dec,19.7,17
+Punta Cana,Jan,25.9,38
+Punta Cana,Feb,25.6,26
+Punta Cana,Mar,25.6,26
+Punta Cana,Apr,26.2,46
+Punta Cana,May,27.0,75
+Punta Cana,Jun,27.9,50
+Punta Cana,Jul,28.2,55
+Punta Cana,Aug,28.5,67
+Punta Cana,Sep,28.6,74
+Punta Cana,Oct,28.4,68
+Punta Cana,Nov,27.6,79
+Punta Cana,Dec,26.7,46
+Quebec City,Jan,-13.9,66
+Quebec City,Feb,-12.3,64
+Quebec City,Mar,-7.1,72
+Quebec City,Apr,1.4,93
+Quebec City,May,9.8,95
+Quebec City,Jun,15.2,113
+Quebec City,Jul,18.1,123
+Quebec City,Aug,17.2,108
+Quebec City,Sep,13.1,109
+Quebec City,Oct,5.8,119
+Quebec City,Nov,-1.5,90
+Quebec City,Dec,-9.3,95
+Queenstown,Jan,11.0,121
+Queenstown,Feb,10.9,100
+Queenstown,Mar,9.1,95
+Queenstown,Apr,6.1,98
+Queenstown,May,3.2,121
+Queenstown,Jun,0.7,103
+Queenstown,Jul,0.0,96
+Queenstown,Aug,1.4,89
+Queenstown,Sep,3.2,110
+Queenstown,Oct,4.9,117
+Queenstown,Nov,7.3,109
+Queenstown,Dec,9.8,120
+Quito,Jan,17.2,139
+Quito,Feb,17.3,143
+Quito,Mar,17.5,176
+Quito,Apr,17.7,177
+Quito,May,17.8,122
+Quito,Jun,17.5,58
+Quito,Jul,17.4,34
+Quito,Aug,17.7,25
+Quito,Sep,17.8,38
+Quito,Oct,17.4,76
+Quito,Nov,17.2,90
+Quito,Dec,17.2,100
+Raja Ampat,Jan,27.5,164
+Raja Ampat,Feb,27.4,175
+Raja Ampat,Mar,27.6,217
+Raja Ampat,Apr,27.8,232
+Raja Ampat,May,27.7,291
+Raja Ampat,Jun,27.0,359
+Raja Ampat,Jul,26.4,336
+Raja Ampat,Aug,26.3,254
+Raja Ampat,Sep,26.6,248
+Raja Ampat,Oct,27.4,180
+Raja Ampat,Nov,27.9,181
+Raja Ampat,Dec,27.8,190
+Reykjavik,Jan,0.0,169
+Reykjavik,Feb,0.0,152
+Reykjavik,Mar,0.8,153
+Reykjavik,Apr,3.1,119
+Reykjavik,May,5.8,93
+Reykjavik,Jun,9.3,83
+Reykjavik,Jul,11.1,99
+Reykjavik,Aug,10.5,121
+Reykjavik,Sep,7.8,181
+Reykjavik,Oct,4.2,147
+Reykjavik,Nov,1.8,149
+Reykjavik,Dec,0.3,172
+Riga,Jan,-4.9,59
+Riga,Feb,-5.1,48
+Riga,Mar,-1.1,46
+Riga,Apr,5.1,48
+Riga,May,11.3,51
+Riga,Jun,15.2,76
+Riga,Jul,18.2,82
+Riga,Aug,17.3,80
+Riga,Sep,12.9,59
+Riga,Oct,6.7,78
+Riga,Nov,2.2,74
+Riga,Dec,-1.9,63
+Rio de Janeiro,Jan,25.7,208
+Rio de Janeiro,Feb,25.8,152
+Rio de Janeiro,Mar,25.4,173
+Rio de Janeiro,Apr,24.3,100
+Rio de Janeiro,May,22.3,71
+Rio de Janeiro,Jun,21.5,49
+Rio de Janeiro,Jul,20.9,45
+Rio de Janeiro,Aug,21.2,42
+Rio de Janeiro,Sep,22.0,69
+Rio de Janeiro,Oct,22.9,108
+Rio de Janeiro,Nov,23.4,220
+Rio de Janeiro,Dec,24.7,232
+Rishikesh,Jan,12.9,33
+Rishikesh,Feb,16.1,40
+Rishikesh,Mar,21.3,34
+Rishikesh,Apr,27.5,26
+Rishikesh,May,31.8,42
+Rishikesh,Jun,32.4,159
+Rishikesh,Jul,28.9,381
+Rishikesh,Aug,27.1,364
+Rishikesh,Sep,25.6,177
+Rishikesh,Oct,22.5,18
+Rishikesh,Nov,18.2,5
+Rishikesh,Dec,14.3,11
+Rome,Jan,7.0,73
+Rome,Feb,7.6,77
+Rome,Mar,10.3,69
+Rome,Apr,13.9,56
+Rome,May,18.0,57
+Rome,Jun,22.8,34
+Rome,Jul,26.0,26
+Rome,Aug,26.1,26
+Rome,Sep,21.4,70
+Rome,Oct,17.2,82
+Rome,Nov,12.4,114
+Rome,Dec,8.1,91
+Rotorua,Jan,18.5,72
+Rotorua,Feb,18.8,73
+Rotorua,Mar,17.0,80
+Rotorua,Apr,14.3,104
+Rotorua,May,11.7,103
+Rotorua,Jun,9.4,112
+Rotorua,Jul,8.3,113
+Rotorua,Aug,9.0,98
+Rotorua,Sep,10.5,82
+Rotorua,Oct,12.2,81
+Rotorua,Nov,14.3,57
+Rotorua,Dec,16.7,96
+Saint Lucia,Jan,26.4,68
+Saint Lucia,Feb,26.2,44
+Saint Lucia,Mar,26.4,48
+Saint Lucia,Apr,27.0,97
+Saint Lucia,May,27.6,102
+Saint Lucia,Jun,27.9,136
+Saint Lucia,Jul,28.0,154
+Saint Lucia,Aug,28.4,179
+Saint Lucia,Sep,28.6,182
+Saint Lucia,Oct,28.4,189
+Saint Lucia,Nov,27.9,159
+Saint Lucia,Dec,27.1,85
+Saint-Tropez,Jan,7.9,58
+Saint-Tropez,Feb,8.1,55
+Saint-Tropez,Mar,10.4,62
+Saint-Tropez,Apr,13.3,56
+Saint-Tropez,May,17.1,52
+Saint-Tropez,Jun,21.8,29
+Saint-Tropez,Jul,24.8,14
+Saint-Tropez,Aug,24.7,20
+Saint-Tropez,Sep,20.7,50
+Saint-Tropez,Oct,16.6,98
+Saint-Tropez,Nov,12.1,126
+Saint-Tropez,Dec,8.9,84
+Salar de Uyuni,Jan,11.3,92
+Salar de Uyuni,Feb,10.9,79
+Salar de Uyuni,Mar,10.0,50
+Salar de Uyuni,Apr,7.3,12
+Salar de Uyuni,May,3.5,2
+Salar de Uyuni,Jun,2.2,2
+Salar de Uyuni,Jul,1.9,2
+Salar de Uyuni,Aug,3.4,2
+Salar de Uyuni,Sep,5.7,7
+Salar de Uyuni,Oct,8.2,20
+Salar de Uyuni,Nov,10.2,22
+Salar de Uyuni,Dec,11.6,64
+Salta,Jan,17.6,184
+Salta,Feb,16.9,164
+Salta,Mar,15.8,116
+Salta,Apr,13.7,57
+Salta,May,10.6,11
+Salta,Jun,9.5,5
+Salta,Jul,9.0,2
+Salta,Aug,10.7,3
+Salta,Sep,12.8,4
+Salta,Oct,15.9,29
+Salta,Nov,17.1,65
+Salta,Dec,17.7,141
+Salvador,Jan,27.0,83
+Salvador,Feb,27.1,87
+Salvador,Mar,27.3,100
+Salvador,Apr,26.6,147
+Salvador,May,25.4,166
+Salvador,Jun,24.3,138
+Salvador,Jul,23.5,128
+Salvador,Aug,23.4,96
+Salvador,Sep,24.2,71
+Salvador,Oct,25.4,69
+Salvador,Nov,26.3,72
+Salvador,Dec,26.9,57
+Salzburg,Jan,-1.5,92
+Salzburg,Feb,-0.6,72
+Salzburg,Mar,3.7,84
+Salzburg,Apr,8.8,72
+Salzburg,May,13.1,136
+Salzburg,Jun,17.1,158
+Salzburg,Jul,18.7,146
+Salzburg,Aug,18.4,153
+Salzburg,Sep,13.7,112
+Salzburg,Oct,9.2,90
+Salzburg,Nov,4.0,69
+Salzburg,Dec,-0.1,79
+Samoa,Jan,27.8,258
+Samoa,Feb,27.8,241
+Samoa,Mar,27.8,165
+Samoa,Apr,27.8,169
+Samoa,May,27.6,128
+Samoa,Jun,27.2,91
+Samoa,Jul,26.7,75
+Samoa,Aug,26.7,56
+Samoa,Sep,27.0,92
+Samoa,Oct,27.3,141
+Samoa,Nov,27.4,213
+Samoa,Dec,27.6,229
+San Cristóbal de las Casas,Jan,16.3,21
+San Cristóbal de las Casas,Feb,18.1,18
+San Cristóbal de las Casas,Mar,20.0,19
+San Cristóbal de las Casas,Apr,21.9,37
+San Cristóbal de las Casas,May,21.7,140
+San Cristóbal de las Casas,Jun,20.0,245
+San Cristóbal de las Casas,Jul,19.7,166
+San Cristóbal de las Casas,Aug,19.7,219
+San Cristóbal de las Casas,Sep,19.3,269
+San Cristóbal de las Casas,Oct,18.6,165
+San Cristóbal de las Casas,Nov,16.9,46
+San Cristóbal de las Casas,Dec,16.3,27
+San Diego,Jan,12.4,41
+San Diego,Feb,12.5,55
+San Diego,Mar,13.8,29
+San Diego,Apr,14.8,17
+San Diego,May,16.6,7
+San Diego,Jun,19.1,14
+San Diego,Jul,22.5,4
+San Diego,Aug,23.1,4
+San Diego,Sep,22.4,6
+San Diego,Oct,19.1,15
+San Diego,Nov,15.6,25
+San Diego,Dec,12.2,51
+San Francisco,Jan,9.3,100
+San Francisco,Feb,10.3,102
+San Francisco,Mar,11.4,82
+San Francisco,Apr,12.2,42
+San Francisco,May,14.0,18
+San Francisco,Jun,16.0,6
+San Francisco,Jul,16.8,1
+San Francisco,Aug,17.3,1
+San Francisco,Sep,17.6,4
+San Francisco,Oct,15.8,29
+San Francisco,Nov,12.4,62
+San Francisco,Dec,9.6,138
+San Juan,Jan,25.2,51
+San Juan,Feb,25.2,45
+San Juan,Mar,25.5,61
+San Juan,Apr,26.3,76
+San Juan,May,27.0,129
+San Juan,Jun,27.6,90
+San Juan,Jul,27.9,100
+San Juan,Aug,28.1,130
+San Juan,Sep,28.1,162
+San Juan,Oct,27.6,161
+San Juan,Nov,26.6,137
+San Juan,Dec,25.7,64
+San Sebastián,Jan,9.2,126
+San Sebastián,Feb,8.9,95
+San Sebastián,Mar,10.7,90
+San Sebastián,Apr,12.5,86
+San Sebastián,May,15.0,82
+San Sebastián,Jun,18.3,68
+San Sebastián,Jul,20.1,48
+San Sebastián,Aug,20.8,51
+San Sebastián,Sep,19.1,64
+San Sebastián,Oct,16.5,94
+San Sebastián,Nov,12.3,149
+San Sebastián,Dec,9.9,117
+Santa Barbara,Jan,12.2,90
+Santa Barbara,Feb,11.9,78
+Santa Barbara,Mar,12.8,63
+Santa Barbara,Apr,13.7,27
+Santa Barbara,May,16.1,11
+Santa Barbara,Jun,19.1,3
+Santa Barbara,Jul,21.5,2
+Santa Barbara,Aug,21.6,1
+Santa Barbara,Sep,21.0,3
+Santa Barbara,Oct,18.3,22
+Santa Barbara,Nov,15.0,32
+Santa Barbara,Dec,12.0,72
+Santa Fe,Jan,-0.3,19
+Santa Fe,Feb,1.7,17
+Santa Fe,Mar,6.3,18
+Santa Fe,Apr,10.7,19
+Santa Fe,May,16.1,20
+Santa Fe,Jun,22.5,19
+Santa Fe,Jul,23.9,62
+Santa Fe,Aug,22.4,50
+Santa Fe,Sep,18.3,41
+Santa Fe,Oct,11.4,30
+Santa Fe,Nov,4.8,19
+Santa Fe,Dec,-0.2,24
+Santiago,Jan,22.1,8
+Santiago,Feb,21.2,8
+Santiago,Mar,19.6,10
+Santiago,Apr,16.1,12
+Santiago,May,12.5,44
+Santiago,Jun,9.2,63
+Santiago,Jul,8.4,47
+Santiago,Aug,9.7,40
+Santiago,Sep,11.8,15
+Santiago,Oct,14.6,12
+Santiago,Nov,18.0,9
+Santiago,Dec,20.5,7
+Santorini,Jan,13.6,96
+Santorini,Feb,13.7,81
+Santorini,Mar,14.8,44
+Santorini,Apr,16.5,26
+Santorini,May,19.6,19
+Santorini,Jun,23.3,5
+Santorini,Jul,25.2,2
+Santorini,Aug,25.8,2
+Santorini,Sep,24.0,18
+Santorini,Oct,21.1,44
+Santorini,Nov,18.0,64
+Santorini,Dec,15.1,87
+São Paulo,Jan,22.3,230
+São Paulo,Feb,22.4,175
+São Paulo,Mar,21.6,145
+São Paulo,Apr,20.0,84
+São Paulo,May,17.1,67
+São Paulo,Jun,16.3,58
+São Paulo,Jul,15.9,61
+São Paulo,Aug,17.2,36
+São Paulo,Sep,19.1,68
+São Paulo,Oct,20.7,104
+São Paulo,Nov,20.9,148
+São Paulo,Dec,22.1,177
+Sapa,Jan,12.3,41
+Sapa,Feb,15.0,23
+Sapa,Mar,18.5,53
+Sapa,Apr,22.0,110
+Sapa,May,24.1,173
+Sapa,Jun,25.1,214
+Sapa,Jul,24.9,287
+Sapa,Aug,24.6,330
+Sapa,Sep,23.2,190
+Sapa,Oct,20.3,96
+Sapa,Nov,16.8,50
+Sapa,Dec,12.7,33
+Sarajevo,Jan,-1.7,77
+Sarajevo,Feb,-0.7,74
+Sarajevo,Mar,3.0,74
+Sarajevo,Apr,7.9,68
+Sarajevo,May,12.4,81
+Sarajevo,Jun,16.5,82
+Sarajevo,Jul,19.1,54
+Sarajevo,Aug,19.5,55
+Sarajevo,Sep,14.1,78
+Sarajevo,Oct,9.6,76
+Sarajevo,Nov,4.8,91
+Sarajevo,Dec,-0.3,89
+Sardinia,Jan,12.3,52
+Sardinia,Feb,11.8,51
+Sardinia,Mar,13.1,48
+Sardinia,Apr,15.1,46
+Sardinia,May,18.0,35
+Sardinia,Jun,22.1,10
+Sardinia,Jul,25.2,3
+Sardinia,Aug,25.9,12
+Sardinia,Sep,23.4,38
+Sardinia,Oct,20.6,51
+Sardinia,Nov,16.8,90
+Sardinia,Dec,13.7,67
+Seattle,Jan,4.4,174
+Seattle,Feb,4.6,108
+Seattle,Mar,6.7,138
+Seattle,Apr,9.0,95
+Seattle,May,12.8,70
+Seattle,Jun,15.2,51
+Seattle,Jul,18.2,19
+Seattle,Aug,18.3,29
+Seattle,Sep,15.4,58
+Seattle,Oct,10.8,125
+Seattle,Nov,6.7,188
+Seattle,Dec,3.8,175
+Sedona,Jan,1.4,47
+Sedona,Feb,2.6,48
+Sedona,Mar,6.5,33
+Sedona,Apr,10.1,18
+Sedona,May,15.3,15
+Sedona,Jun,21.6,6
+Sedona,Jul,23.4,69
+Sedona,Aug,22.1,68
+Sedona,Sep,18.9,37
+Sedona,Oct,12.3,31
+Sedona,Nov,6.3,33
+Sedona,Dec,1.1,51
+Seoul,Jan,-3.3,20
+Seoul,Feb,-0.9,31
+Seoul,Mar,3.7,37
+Seoul,Apr,9.8,72
+Seoul,May,15.8,84
+Seoul,Jun,20.9,116
+Seoul,Jul,24.0,361
+Seoul,Aug,24.9,260
+Seoul,Sep,20.4,138
+Seoul,Oct,13.9,53
+Seoul,Nov,6.5,47
+Seoul,Dec,-1.0,22
+Serengeti,Jan,23.6,88
+Serengeti,Feb,24.0,73
+Serengeti,Mar,23.4,105
+Serengeti,Apr,21.9,147
+Serengeti,May,20.3,90
+Serengeti,Jun,19.2,18
+Serengeti,Jul,19.1,9
+Serengeti,Aug,20.1,14
+Serengeti,Sep,21.7,17
+Serengeti,Oct,22.6,66
+Serengeti,Nov,22.8,133
+Serengeti,Dec,23.2,110
+Seville,Jan,9.0,48
+Seville,Feb,10.0,49
+Seville,Mar,12.7,58
+Seville,Apr,15.6,53
+Seville,May,19.9,28
+Seville,Jun,25.3,5
+Seville,Jul,28.6,1
+Seville,Aug,28.6,3
+Seville,Sep,24.2,24
+Seville,Oct,19.1,71
+Seville,Nov,12.8,71
+Seville,Dec,9.8,57
+Seychelles,Jan,27.3,206
+Seychelles,Feb,27.6,108
+Seychelles,Mar,28.2,106
+Seychelles,Apr,28.6,115
+Seychelles,May,28.2,94
+Seychelles,Jun,27.0,80
+Seychelles,Jul,26.0,55
+Seychelles,Aug,26.0,62
+Seychelles,Sep,26.7,108
+Seychelles,Oct,27.1,117
+Seychelles,Nov,27.3,124
+Seychelles,Dec,27.4,164
+Shanghai,Jan,4.4,67
+Shanghai,Feb,6.1,78
+Shanghai,Mar,9.9,88
+Shanghai,Apr,15.3,95
+Shanghai,May,20.6,104
+Shanghai,Jun,24.5,195
+Shanghai,Jul,28.5,148
+Shanghai,Aug,28.5,173
+Shanghai,Sep,24.6,136
+Shanghai,Oct,19.3,77
+Shanghai,Nov,13.6,71
+Shanghai,Dec,6.7,53
+Siargao,Jan,27.3,608
+Siargao,Feb,27.1,398
+Siargao,Mar,27.3,282
+Siargao,Apr,27.9,187
+Siargao,May,28.4,173
+Siargao,Jun,28.3,227
+Siargao,Jul,28.1,228
+Siargao,Aug,28.1,186
+Siargao,Sep,28.1,204
+Siargao,Oct,28.0,267
+Siargao,Nov,28.1,404
+Siargao,Dec,27.8,508
+Sicily,Jan,10.3,97
+Sicily,Feb,10.1,86
+Sicily,Mar,11.9,74
+Sicily,Apr,14.5,56
+Sicily,May,18.1,27
+Sicily,Jun,22.7,18
+Sicily,Jul,26.0,7
+Sicily,Aug,26.4,13
+Sicily,Sep,23.0,61
+Sicily,Oct,19.6,91
+Sicily,Nov,15.4,87
+Sicily,Dec,11.8,95
+Siem Reap,Jan,27.0,12
+Siem Reap,Feb,29.1,16
+Siem Reap,Mar,30.6,46
+Siem Reap,Apr,30.6,75
+Siem Reap,May,29.4,140
+Siem Reap,Jun,28.0,168
+Siem Reap,Jul,27.2,197
+Siem Reap,Aug,27.1,195
+Siem Reap,Sep,27.0,231
+Siem Reap,Oct,26.9,138
+Siem Reap,Nov,26.4,37
+Siem Reap,Dec,26.0,7
+Singapore,Jan,25.9,235
+Singapore,Feb,26.2,102
+Singapore,Mar,27.0,168
+Singapore,Apr,27.8,193
+Singapore,May,28.1,199
+Singapore,Jun,27.6,164
+Singapore,Jul,27.1,174
+Singapore,Aug,27.1,173
+Singapore,Sep,27.1,167
+Singapore,Oct,27.3,210
+Singapore,Nov,26.9,283
+Singapore,Dec,26.3,300
+Sofia,Jan,-2.3,51
+Sofia,Feb,-0.3,45
+Sofia,Mar,4.0,57
+Sofia,Apr,8.8,57
+Sofia,May,14.1,80
+Sofia,Jun,18.3,85
+Sofia,Jul,21.1,68
+Sofia,Aug,21.2,58
+Sofia,Sep,16.3,54
+Sofia,Oct,10.5,57
+Sofia,Nov,5.1,42
+Sofia,Dec,-0.6,51
+Split,Jan,7.0,91
+Split,Feb,7.4,89
+Split,Mar,9.9,78
+Split,Apr,13.3,65
+Split,May,17.5,57
+Split,Jun,22.0,51
+Split,Jul,25.0,29
+Split,Aug,25.2,41
+Split,Sep,20.6,90
+Split,Oct,16.5,88
+Split,Nov,12.6,126
+Split,Dec,8.4,116
+Stockholm,Jan,-3.1,46
+Stockholm,Feb,-2.7,40
+Stockholm,Mar,0.1,39
+Stockholm,Apr,5.1,37
+Stockholm,May,10.5,50
+Stockholm,Jun,15.1,78
+Stockholm,Jul,18.4,70
+Stockholm,Aug,17.4,72
+Stockholm,Sep,12.8,55
+Stockholm,Oct,6.9,63
+Stockholm,Nov,2.5,61
+Stockholm,Dec,-1.2,54
+Sydney,Jan,22.9,83
+Sydney,Feb,22.8,134
+Sydney,Mar,21.8,104
+Sydney,Apr,19.8,73
+Sydney,May,17.1,54
+Sydney,Jun,15.1,87
+Sydney,Jul,14.0,44
+Sydney,Aug,14.5,46
+Sydney,Sep,16.6,43
+Sydney,Oct,18.4,64
+Sydney,Nov,19.9,83
+Sydney,Dec,21.4,72
+Taghazout,Jan,13.8,26
+Taghazout,Feb,14.9,36
+Taghazout,Mar,17.4,34
+Taghazout,Apr,19.1,18
+Taghazout,May,22.2,12
+Taghazout,Jun,25.4,2
+Taghazout,Jul,29.4,1
+Taghazout,Aug,29.2,4
+Taghazout,Sep,25.2,9
+Taghazout,Oct,22.6,24
+Taghazout,Nov,18.1,61
+Taghazout,Dec,14.9,39
+Taipei,Jan,14.3,95
+Taipei,Feb,15.2,88
+Taipei,Mar,17.2,126
+Taipei,Apr,20.8,122
+Taipei,May,24.1,227
+Taipei,Jun,26.3,270
+Taipei,Jul,27.7,169
+Taipei,Aug,27.3,263
+Taipei,Sep,25.6,243
+Taipei,Oct,22.6,108
+Taipei,Nov,20.0,107
+Taipei,Dec,16.1,96
+Tallinn,Jan,-3.9,52
+Tallinn,Feb,-4.7,42
+Tallinn,Mar,-1.8,40
+Tallinn,Apr,3.6,40
+Tallinn,May,9.6,48
+Tallinn,Jun,14.2,72
+Tallinn,Jul,18.2,65
+Tallinn,Aug,17.5,72
+Tallinn,Sep,13.2,57
+Tallinn,Oct,7.0,71
+Tallinn,Nov,2.5,68
+Tallinn,Dec,-1.2,57
+Tamarindo,Jan,27.1,4
+Tamarindo,Feb,28.0,3
+Tamarindo,Mar,29.1,4
+Tamarindo,Apr,29.9,29
+Tamarindo,May,28.7,222
+Tamarindo,Jun,27.2,226
+Tamarindo,Jul,27.2,165
+Tamarindo,Aug,27.4,222
+Tamarindo,Sep,26.9,317
+Tamarindo,Oct,26.2,359
+Tamarindo,Nov,26.0,163
+Tamarindo,Dec,26.3,17
+Tasmania,Jan,16.6,56
+Tasmania,Feb,16.2,44
+Tasmania,Mar,15.2,57
+Tasmania,Apr,12.8,53
+Tasmania,May,10.6,55
+Tasmania,Jun,8.9,65
+Tasmania,Jul,8.3,60
+Tasmania,Aug,8.5,75
+Tasmania,Sep,9.7,67
+Tasmania,Oct,11.3,64
+Tasmania,Nov,13.2,63
+Tasmania,Dec,14.9,61
+Tbilisi,Jan,1.0,18
+Tbilisi,Feb,2.6,17
+Tbilisi,Mar,7.2,28
+Tbilisi,Apr,11.7,49
+Tbilisi,May,17.6,58
+Tbilisi,Jun,22.8,49
+Tbilisi,Jul,26.0,27
+Tbilisi,Aug,25.6,27
+Tbilisi,Sep,20.4,25
+Tbilisi,Oct,14.0,38
+Tbilisi,Nov,7.1,25
+Tbilisi,Dec,2.2,17
+Tenerife,Jan,17.2,25
+Tenerife,Feb,16.9,32
+Tenerife,Mar,17.3,22
+Tenerife,Apr,18.0,15
+Tenerife,May,19.1,7
+Tenerife,Jun,20.6,3
+Tenerife,Jul,21.6,2
+Tenerife,Aug,22.5,5
+Tenerife,Sep,22.8,10
+Tenerife,Oct,22.2,25
+Tenerife,Nov,20.2,35
+Tenerife,Dec,18.6,39
+Tofino,Jan,5.3,315
+Tofino,Feb,4.9,163
+Tofino,Mar,5.8,213
+Tofino,Apr,7.6,146
+Tofino,May,10.5,76
+Tofino,Jun,12.6,69
+Tofino,Jul,14.6,47
+Tofino,Aug,15.0,56
+Tofino,Sep,13.4,104
+Tofino,Oct,10.2,199
+Tofino,Nov,7.2,314
+Tofino,Dec,5.0,282
+Tokyo,Jan,4.7,80
+Tokyo,Feb,5.6,75
+Tokyo,Mar,8.8,124
+Tokyo,Apr,13.5,135
+Tokyo,May,18.2,148
+Tokyo,Jun,21.8,185
+Tokyo,Jul,25.5,153
+Tokyo,Aug,26.9,134
+Tokyo,Sep,23.6,211
+Tokyo,Oct,18.1,246
+Tokyo,Nov,12.7,120
+Tokyo,Dec,7.3,83
+Toronto,Jan,-2.7,54
+Toronto,Feb,-2.8,49
+Toronto,Mar,0.7,53
+Toronto,Apr,5.5,71
+Toronto,May,11.3,73
+Toronto,Jun,17.6,71
+Toronto,Jul,21.7,75
+Toronto,Aug,21.6,59
+Toronto,Sep,18.2,66
+Toronto,Oct,11.5,74
+Toronto,Nov,5.4,66
+Toronto,Dec,0.5,63
+Tromsø,Jan,-8.0,106
+Tromsø,Feb,-7.8,109
+Tromsø,Mar,-5.3,120
+Tromsø,Apr,-1.4,89
+Tromsø,May,4.2,95
+Tromsø,Jun,8.7,106
+Tromsø,Jul,12.5,112
+Tromsø,Aug,11.0,113
+Tromsø,Sep,6.9,136
+Tromsø,Oct,0.9,122
+Tromsø,Nov,-3.4,114
+Tromsø,Dec,-5.8,124
+Tulum,Jan,24.1,50
+Tulum,Feb,25.0,41
+Tulum,Mar,25.7,41
+Tulum,Apr,26.9,41
+Tulum,May,27.8,110
+Tulum,Jun,27.6,181
+Tulum,Jul,27.8,116
+Tulum,Aug,28.0,149
+Tulum,Sep,27.6,185
+Tulum,Oct,26.6,208
+Tulum,Nov,25.1,111
+Tulum,Dec,24.6,60
+Tunis,Jan,11.3,64
+Tunis,Feb,11.2,50
+Tunis,Mar,13.3,63
+Tunis,Apr,16.1,54
+Tunis,May,19.6,35
+Tunis,Jun,24.3,20
+Tunis,Jul,27.5,7
+Tunis,Aug,27.8,21
+Tunis,Sep,24.5,64
+Tunis,Oct,21.1,61
+Tunis,Nov,16.1,57
+Tunis,Dec,12.6,66
+Tuscany,Jan,2.2,55
+Tuscany,Feb,2.9,66
+Tuscany,Mar,6.3,63
+Tuscany,Apr,10.2,57
+Tuscany,May,14.5,63
+Tuscany,Jun,19.7,44
+Tuscany,Jul,22.8,33
+Tuscany,Aug,22.4,40
+Tuscany,Sep,17.3,66
+Tuscany,Oct,12.6,84
+Tuscany,Nov,7.6,96
+Tuscany,Dec,3.4,70
+Udaipur,Jan,16.4,2
+Udaipur,Feb,19.8,2
+Udaipur,Mar,24.9,3
+Udaipur,Apr,30.0,4
+Udaipur,May,32.8,9
+Udaipur,Jun,31.4,68
+Udaipur,Jul,27.6,221
+Udaipur,Aug,25.7,223
+Udaipur,Sep,25.6,100
+Udaipur,Oct,24.8,7
+Udaipur,Nov,21.5,5
+Udaipur,Dec,17.9,2
+Ulaanbaatar,Jan,-20.9,3
+Ulaanbaatar,Feb,-17.9,4
+Ulaanbaatar,Mar,-8.9,6
+Ulaanbaatar,Apr,0.5,10
+Ulaanbaatar,May,7.3,29
+Ulaanbaatar,Jun,14.8,48
+Ulaanbaatar,Jul,17.3,68
+Ulaanbaatar,Aug,14.7,61
+Ulaanbaatar,Sep,7.8,25
+Ulaanbaatar,Oct,-1.3,11
+Ulaanbaatar,Nov,-11.4,8
+Ulaanbaatar,Dec,-19.0,4
+Uluru,Jan,31.9,25
+Uluru,Feb,30.5,30
+Uluru,Mar,27.3,34
+Uluru,Apr,23.0,11
+Uluru,May,17.1,11
+Uluru,Jun,12.7,15
+Uluru,Jul,12.9,14
+Uluru,Aug,15.4,4
+Uluru,Sep,20.7,8
+Uluru,Oct,25.2,20
+Uluru,Nov,28.3,31
+Uluru,Dec,30.1,40
+Valencia,Jan,8.3,30
+Valencia,Feb,8.8,25
+Valencia,Mar,11.6,40
+Valencia,Apr,14.4,42
+Valencia,May,18.3,38
+Valencia,Jun,23.3,21
+Valencia,Jul,26.2,9
+Valencia,Aug,25.9,18
+Valencia,Sep,22.0,49
+Valencia,Oct,17.8,44
+Valencia,Nov,11.9,46
+Valencia,Dec,8.8,33
+Valparaíso,Jan,17.1,2
+Valparaíso,Feb,17.4,1
+Valparaíso,Mar,16.8,4
+Valparaíso,Apr,15.0,9
+Valparaíso,May,13.8,45
+Valparaíso,Jun,12.6,55
+Valparaíso,Jul,11.8,47
+Valparaíso,Aug,11.8,42
+Valparaíso,Sep,12.2,13
+Valparaíso,Oct,13.1,12
+Valparaíso,Nov,14.4,6
+Valparaíso,Dec,15.8,3
+Vancouver,Jan,4.5,194
+Vancouver,Feb,4.7,103
+Vancouver,Mar,6.5,142
+Vancouver,Apr,9.1,87
+Vancouver,May,12.8,60
+Vancouver,Jun,15.3,46
+Vancouver,Jul,18.1,26
+Vancouver,Aug,18.3,33
+Vancouver,Sep,15.3,70
+Vancouver,Oct,10.8,140
+Vancouver,Nov,6.9,206
+Vancouver,Dec,4.3,177
+Vanuatu,Jan,27.7,197
+Vanuatu,Feb,28.1,173
+Vanuatu,Mar,27.9,232
+Vanuatu,Apr,27.4,204
+Vanuatu,May,26.3,110
+Vanuatu,Jun,25.5,98
+Vanuatu,Jul,24.5,69
+Vanuatu,Aug,24.3,61
+Vanuatu,Sep,24.7,58
+Vanuatu,Oct,25.4,94
+Vanuatu,Nov,26.1,110
+Vanuatu,Dec,27.1,139
+Varanasi,Jan,16.1,12
+Varanasi,Feb,20.3,14
+Varanasi,Mar,26.5,10
+Varanasi,Apr,32.6,11
+Varanasi,May,36.0,23
+Varanasi,Jun,35.6,110
+Varanasi,Jul,30.8,249
+Varanasi,Aug,29.3,200
+Varanasi,Sep,28.3,146
+Varanasi,Oct,25.8,33
+Varanasi,Nov,21.2,2
+Varanasi,Dec,16.9,5
+Venice,Jan,5.2,53
+Venice,Feb,6.1,73
+Venice,Mar,9.4,71
+Venice,Apr,13.7,71
+Venice,May,18.2,93
+Venice,Jun,22.8,72
+Venice,Jul,25.4,66
+Venice,Aug,25.2,80
+Venice,Sep,20.9,95
+Venice,Oct,16.1,87
+Venice,Nov,11.1,105
+Venice,Dec,6.6,77
+Victoria Falls,Jan,24.8,139
+Victoria Falls,Feb,24.2,126
+Victoria Falls,Mar,23.9,92
+Victoria Falls,Apr,22.6,33
+Victoria Falls,May,20.2,2
+Victoria Falls,Jun,17.6,6
+Victoria Falls,Jul,17.0,0
+Victoria Falls,Aug,20.4,0
+Victoria Falls,Sep,24.5,2
+Victoria Falls,Oct,27.8,12
+Victoria Falls,Nov,27.6,63
+Victoria Falls,Dec,25.6,136
+Vienna,Jan,-1.6,42
+Vienna,Feb,-0.1,38
+Vienna,Mar,4.2,46
+Vienna,Apr,9.8,41
+Vienna,May,14.4,85
+Vienna,Jun,18.8,91
+Vienna,Jul,20.9,88
+Vienna,Aug,20.4,86
+Vienna,Sep,15.1,79
+Vienna,Oct,9.6,54
+Vienna,Nov,4.4,45
+Vienna,Dec,-0.4,42
+Wadi Rum,Jan,10.7,9
+Wadi Rum,Feb,12.5,10
+Wadi Rum,Mar,15.9,5
+Wadi Rum,Apr,19.7,4
+Wadi Rum,May,24.1,1
+Wadi Rum,Jun,26.6,0
+Wadi Rum,Jul,28.2,0
+Wadi Rum,Aug,28.1,0
+Wadi Rum,Sep,26.1,2
+Wadi Rum,Oct,22.7,3
+Wadi Rum,Nov,17.1,6
+Wadi Rum,Dec,12.5,5
+Washington DC,Jan,0.1,67
+Washington DC,Feb,1.3,70
+Washington DC,Mar,5.8,84
+Washington DC,Apr,12.2,92
+Washington DC,May,17.6,109
+Washington DC,Jun,22.8,118
+Washington DC,Jul,25.8,116
+Washington DC,Aug,25.1,109
+Washington DC,Sep,21.3,107
+Washington DC,Oct,14.4,105
+Washington DC,Nov,7.8,80
+Washington DC,Dec,2.8,95
+Wellington,Jan,16.7,51
+Wellington,Feb,16.9,58
+Wellington,Mar,15.9,58
+Wellington,Apr,14.0,70
+Wellington,May,12.5,80
+Wellington,Jun,10.7,92
+Wellington,Jul,9.8,86
+Wellington,Aug,10.1,82
+Wellington,Sep,10.9,70
+Wellington,Oct,11.9,77
+Wellington,Nov,13.3,64
+Wellington,Dec,15.3,69
+Whistler,Jan,-5.6,264
+Whistler,Feb,-6.4,138
+Whistler,Mar,-4.0,214
+Whistler,Apr,-1.6,121
+Whistler,May,3.8,88
+Whistler,Jun,9.3,89
+Whistler,Jul,13.0,56
+Whistler,Aug,12.8,66
+Whistler,Sep,8.9,116
+Whistler,Oct,2.7,205
+Whistler,Nov,-3.2,293
+Whistler,Dec,-6.9,243
+Whitsundays,Jan,27.0,219
+Whitsundays,Feb,26.9,228
+Whitsundays,Mar,26.2,155
+Whitsundays,Apr,24.6,66
+Whitsundays,May,22.5,36
+Whitsundays,Jun,20.5,35
+Whitsundays,Jul,19.6,24
+Whitsundays,Aug,20.2,16
+Whitsundays,Sep,22.3,14
+Whitsundays,Oct,24.2,27
+Whitsundays,Nov,25.7,50
+Whitsundays,Dec,27.0,115
+Xi'an,Jan,-0.0,9
+Xi'an,Feb,3.6,13
+Xi'an,Mar,9.7,23
+Xi'an,Apr,16.1,40
+Xi'an,May,21.2,69
+Xi'an,Jun,25.8,84
+Xi'an,Jul,27.5,124
+Xi'an,Aug,26.1,114
+Xi'an,Sep,20.5,125
+Xi'an,Oct,14.4,60
+Xi'an,Nov,7.3,27
+Xi'an,Dec,1.1,6
+Yellowstone,Jan,-11.4,76
+Yellowstone,Feb,-10.3,68
+Yellowstone,Mar,-5.5,71
+Yellowstone,Apr,-0.4,76
+Yellowstone,May,6.0,77
+Yellowstone,Jun,11.2,68
+Yellowstone,Jul,17.2,36
+Yellowstone,Aug,16.1,37
+Yellowstone,Sep,10.5,48
+Yellowstone,Oct,2.3,63
+Yellowstone,Nov,-5.3,71
+Yellowstone,Dec,-11.4,86
+Yogyakarta,Jan,26.0,346
+Yogyakarta,Feb,26.1,342
+Yogyakarta,Mar,26.2,222
+Yogyakarta,Apr,26.5,191
+Yogyakarta,May,26.1,148
+Yogyakarta,Jun,25.3,96
+Yogyakarta,Jul,24.6,55
+Yogyakarta,Aug,24.7,31
+Yogyakarta,Sep,25.6,66
+Yogyakarta,Oct,26.4,140
+Yogyakarta,Nov,26.5,231
+Yogyakarta,Dec,26.1,294
+Yosemite,Jan,6.8,111
+Yosemite,Feb,7.2,107
+Yosemite,Mar,9.4,99
+Yosemite,Apr,11.8,59
+Yosemite,May,16.7,31
+Yosemite,Jun,22.6,7
+Yosemite,Jul,26.9,5
+Yosemite,Aug,25.6,4
+Yosemite,Sep,22.4,5
+Yosemite,Oct,16.6,37
+Yosemite,Nov,10.7,62
+Yosemite,Dec,6.3,125
+Zanzibar,Jan,28.1,62
+Zanzibar,Feb,28.4,51
+Zanzibar,Mar,28.6,119
+Zanzibar,Apr,28.2,256
+Zanzibar,May,27.2,186
+Zanzibar,Jun,26.2,29
+Zanzibar,Jul,25.5,13
+Zanzibar,Aug,25.5,14
+Zanzibar,Sep,25.9,22
+Zanzibar,Oct,26.9,64
+Zanzibar,Nov,27.8,101
+Zanzibar,Dec,28.3,92
+Zermatt,Jan,-10.0,63
+Zermatt,Feb,-9.8,50
+Zermatt,Mar,-6.3,63
+Zermatt,Apr,-1.1,70
+Zermatt,May,3.8,109
+Zermatt,Jun,8.3,97
+Zermatt,Jul,9.9,96
+Zermatt,Aug,9.6,99
+Zermatt,Sep,5.9,68
+Zermatt,Oct,1.9,72
+Zermatt,Nov,-4.0,91
+Zermatt,Dec,-8.8,68
+Zion,Jan,2.2,29
+Zion,Feb,3.7,34
+Zion,Mar,8.0,26
+Zion,Apr,11.8,20
+Zion,May,17.3,13
+Zion,Jun,24.0,5
+Zion,Jul,26.9,34
+Zion,Aug,25.5,34
+Zion,Sep,21.2,24
+Zion,Oct,13.8,28
+Zion,Nov,6.9,20
+Zion,Dec,1.7,30

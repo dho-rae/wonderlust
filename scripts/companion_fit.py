@@ -21,9 +21,11 @@ How a fit is worked out:
 2. Adjustments: +0.5 for a romantic reputation (partner); -0.5 when the
    country is expensive (friends, solo); -0.6 when the place is remote and
    isn't a wellness place (solo).
-3. Score bands become Great / Good / Less suited. For partner, family and
-   friends the two cut-offs are chosen to agree as often as possible with
-   Rae's own 89 labels; solo uses the friends cut-offs.
+3. Places are ranked by score and banded so the new places get Great, Good
+   and Less suited in the same proportions as Rae gave her own 89 (solo
+   follows her friends proportions). Ties go to the cheaper place, or for
+   partner to the stronger first trip type. Ranking her own 89 the same way
+   and comparing with her labels is the check on the rules.
 """
 
 from __future__ import annotations
@@ -115,3 +117,27 @@ def calibrate(scores, labels):
             if hits > best_hits:
                 best, best_hits = (great, good), hits
     return best, best_hits
+
+
+def rank_bands(items, rae_labels):
+    """Band places by rank so they get Rae's own mix of Great/Good/Less suited.
+
+    items: list of (name, score, tiebreak). Higher score first; among equal
+    scores the higher tiebreak first, then the name. Returns {name: 1|2|3}.
+    """
+    n = len(rae_labels)
+    share_great = sum(l == 1 for l in rae_labels) / n
+    share_good = sum(l == 2 for l in rae_labels) / n
+    ranked = sorted(items, key=lambda x: (-x[1], -x[2], x[0]))
+    n_great = round(share_great * len(ranked))
+    n_good = round((share_great + share_good) * len(ranked))
+    return {name: 1 if i < n_great else 2 if i < n_good else 3
+            for i, (name, _, _) in enumerate(ranked)}
+
+
+def tiebreak(companion, t1, price_level):
+    """Breaks ties between equal scores: cheaper first, or for partner the
+    stronger first trip type."""
+    if companion == "romance":
+        return WEIGHTS["romance"][t1]
+    return -(price_level if price_level is not None else 60)

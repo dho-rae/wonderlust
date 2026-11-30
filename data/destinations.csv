@@ -1,90 +1,301 @@
-destination,type_1,type_2,hot_months,cold_months,low_budget_months,romance_fit,family_fit,friends_fit,located_at,lat,lon,km_from_BOS,km_from_LHR,km_from_IST,km_from_SIN
-Algarve,Luxury Escape,Wellness,June|July|August,January|February|December,January|February|March|November|December,1,2,3,Faro,37.0187,-7.9272,5306,1711,3174,11840
-Amsterdam,Urban Nightscape,Cultural Immersion,June|July|August,January|February|December,January|February|November,2,3,1,Amsterdam,52.374,4.8897,5553,380,2179,10503
-Aspen,Adventure Tourism,Luxury Escape,June|July|August,January|February|December,April|May|June|July|August|September|October|November,3,1,2,Aspen,39.1911,-106.8175,3013,7673,10002,14519
-Bali,Wellness,Nature Retreat,April|May|June|July|August|September|October,January|February|March|November|December,January|February|March|April|May|September|October|November,1,2,2,Denpasar,-8.65,115.2167,16217,12522,10348,1670
-Banff,Nature Retreat,Adventure Tourism,June|July|August,January|February|December,April|May|September|October,3,1,2,Banff,51.1762,-115.5698,3473,7079,9169,13086
-Bangkok,Urban Nightscape,Gastronomy,March|April|May,January|February|November|December,May|June|July|August|September|October,3,2,1,Bangkok,13.754,100.5014,13715,9555,7487,1430
-Barcelona,Gastronomy,Urban Nightscape,June|July|August,January|February|December,January|February|November|December,2,2,1,Barcelona,41.3888,2.159,5860,1139,2212,10890
-Bergen,Nature Retreat,Wellness,June|July|August,January|February|December,January|February|March|April|October|November|December,2,1,2,Bergen,60.393,5.3242,5312,1054,2658,10350
-Berlin,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|March|November,3,2,1,Berlin,52.5244,13.4105,6077,955,1703,9926
-Bora Bora,Luxury Escape,Adventure Tourism,May|June|July|August|September|October,January|February|March|April|November|December,January|February|March|April|November|December,1,2,3,Papeete,-17.5347,-149.5684,10411,15367,17370,11795
-Borneo,Nature Retreat,Adventure Tourism,March|April|May|June|July|August|September|October,January|February|November|December,January|February|November|December,1,1,3,Kota Kinabalu,5.9749,116.0724,14592,11260,9346,1435
-Bruges,Cultural Immersion,Gastronomy,June|July|August,January|February|December,January|February|March|November|December,2,2,2,Brugge,51.2089,3.2242,5491,257,2236,10636
-Budapest,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|November,2,2,1,Budapest,47.4984,19.0404,6698,1471,1035,9517
-Budva,Luxury Escape,Adventure Tourism,June|July|August,January|February|December,March|April|May|September|October|November,1,2,2,Budva,42.2872,18.8392,6999,1778,829,9507
-Buenos Aires,Urban Nightscape,Cultural Immersion,January|February|December,June|July|August,May|June|July|August|September,3,2,1,Buenos Aires,-34.6131,-58.3772,8656,11109,12243,15890
-Byron Bay,Nature Retreat,Wellness,January|February|December,June|July|August,May|June|July|August|September,1,1,1,Byron Bay,-28.6499,153.6125,15754,16688,14888,6244
-Cancun,Luxury Escape,Adventure Tourism,May|June|July|August,January|February|December,September|October|November,1,2,3,Cancun,21.1743,-86.8466,2781,7938,10419,17246
-Cape Town,Adventure Tourism,Gastronomy,January|February|December,June|July|August,May|June|July|August|September,1,1,1,Cape Town,-33.9258,18.4232,12422,9673,8428,9684
-Capri,Luxury Escape,Gastronomy,June|July|August,January|February|December,January|February|March|November|December,1,2,3,Capri,40.5507,14.2426,6785,1656,1220,9888
-Chiang Mai,Wellness,Nature Retreat,March|April|May,January|February|November|December,February|March|April,2,2,1,Chiang Mai,18.7904,98.9847,13138,9014,7012,2013
-Cusco,Adventure Tourism,Nature Retreat,May|June|July|August|September|October,January|February|March|April|November|December,January|February|March|November|December,3,2,1,Cusco,-13.5319,-71.967,6216,9950,11884,18591
-Da Nang,Nature Retreat,Wellness,May|June|July|August,January|February|December,February|March|April,2,1,1,Da Nang,16.0678,108.2208,13517,9849,7969,1699
-Dolomites,Adventure Tourism,Nature Retreat,June|July|August,January|February|December,May|June|July|August|September,2,1,1,Cortina d'Ampezzo,46.5369,12.139,6299,1068,1450,10039
-Dubai,Urban Nightscape,Luxury Escape,June|July|August|September,January|February|December,June|July|August,2,1,2,Dubai,25.0772,55.3093,10715,5508,3038,5844
-Dublin,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|November,2,2,1,Dublin,53.3331,-6.2489,4807,444,2920,11209
-Dubrovnik,Cultural Immersion,Nature Retreat,June|July|August,January|February|December,March|April|May|September|October|November,1,3,2,Dubrovnik,42.6412,18.1091,6927,1707,892,9568
-Edinburgh,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|November,2,1,1,Edinburgh,55.9521,-3.1965,4936,530,2820,10939
-Goa,Wellness,Gastronomy,January|February|March|November|December,June|July|August|September,April|May|June|July|August|September,1,2,1,Panaji,15.4957,73.8262,12643,7582,5176,3662
-Gran Canaria,Nature Retreat,Wellness,June|July|August|September,January|February|December,May|June|July|August|September,1,3,1,Las Palmas de Gran Canaria,28.1018,-15.4157,5194,2883,4243,12782
-Granada,Cultural Immersion,Nature Retreat,June|July|August,January|February|December,January|February|December,2,1,2,Granada,37.1882,-3.6067,5637,1607,2807,11463
-Hanoi,Gastronomy,Cultural Immersion,May|June|July|August|September,January|February|December,January|February|March|April|October|November|December,2,2,1,Hanoi,21.0245,105.8412,12959,9257,7431,2195
-Ho Chi Minh,Cultural Immersion,Gastronomy,February|March|April|May,January|November|December,May|June|July|August|September|October,3,2,1,Ho Chi Minh City,10.823,106.6296,14096,10217,8207,1091
-Hoi An,Wellness,Gastronomy,May|June|July|August,January|February|December,February|March|April|September|October|November,1,3,1,Hoi An,15.8794,108.335,13538,9873,7991,1683
-Hong Kong,Gastronomy,Urban Nightscape,June|July|August|September,January|February|December,April|May|September|October|November,3,2,1,Hong Kong,22.2783,114.1747,12807,9648,8029,2573
-Honolulu,Luxury Escape,Wellness,June|July|August|September,January|February|December,April|May|June|September|October|November|December,2,1,3,Honolulu,21.3069,-157.8583,8182,11628,13023,10796
-Ibiza,Urban Nightscape,Gastronomy,June|July|August,January|February|December,April|May|June|September|October,1,3,1,Ibiza,38.9088,1.433,5934,1404,2329,10994
-Istanbul,Gastronomy,Wellness,June|July|August,January|February|December,January|February|November|December,2,2,1,Istanbul,41.0138,28.9497,7758,2519,33,8657
-Koh Samui,Wellness,Luxury Escape,January|February|March,November|December,September|October|November,1,2,2,Ko Samui,9.5357,99.9357,14171,9888,7741,1013
-Kyoto,Cultural Immersion,Nature Retreat,June|July|August,January|February|December,January|February|December,1,2,3,Kyoto,35.0211,135.7538,10990,9493,8734,4980
-Lake Como,Luxury Escape,Nature Retreat,June|July|August,January|February|December,January|February|March|November|December,1,2,3,Como,45.8082,9.0832,6130,941,1659,10279
-Las Vegas,Urban Nightscape,Luxury Escape,June|July|August,January|February|December,January|February|December,2,3,1,Las Vegas,36.175,-115.1372,3817,8386,10650,14203
-Lisbon,Gastronomy,Cultural Immersion,June|July|August,January|February|December,January|February|March|November|December,2,2,1,Lisbon,38.7251,-9.1498,5126,1570,3215,11893
-Livigno,Adventure Tourism,Nature Retreat,June|July|August,January|February|December,January|February|March|December,2,1,1,Livigno,46.5363,10.1335,6164,946,1597,10192
-London,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|November,3,2,1,London,51.5085,-0.1257,5261,23,2468,10858
-Manila,Gastronomy,Urban Nightscape,March|April|May,January|February|December,June|July|August|September|October,3,2,1,Manila,14.6042,120.9822,13562,10756,9125,2377
-Marrakech,Gastronomy,Luxury Escape,June|July|August,January|February|December,May|June|July|August|September,2,1,2,Marrakesh,31.6342,-7.9999,5592,2290,3428,11991
-Medellín,Urban Nightscape,Cultural Immersion,January|February|December,June|July|August,April|May|June|September|October|November,3,2,1,Medellín,6.245,-75.5715,4042,8436,10729,19168
-Mexico City,Urban Nightscape,Gastronomy,March|April|May,January|February|November|December,April|May|June|September|October|November,3,2,1,Mexico City,19.4285,-99.1277,3669,8909,11393,16593
-Miami,Urban Nightscape,Luxury Escape,June|July|August|September,January|February|December,September|October|November,2,3,1,Miami,25.7743,-80.1937,2027,7104,9580,16964
-Monte Carlo,Luxury Escape,Urban Nightscape,June|July|August,January|February|December,January|February|March|November|December,1,3,2,Monte-Carlo,43.7398,7.4273,6121,1042,1764,10429
-Napa Valley,Luxury Escape,Gastronomy,June|July|August,January|February|December,January|February|March|November|December,1,2,2,Napa,38.2971,-122.2855,4304,8549,10692,13548
-Naples,Gastronomy,Cultural Immersion,June|July|August,January|February|December,January|February|March|November|December,2,2,1,Naples,40.8522,14.2681,6768,1631,1214,9885
-New Orleans,Urban Nightscape,Gastronomy,June|July|August,January|February|December,May|June|July|August|September,3,2,1,New Orleans,29.9547,-90.0751,2190,7426,9909,16226
-New York City,Cultural Immersion,Urban Nightscape,June|July|August,January|February|December,January|February|March|November,3,2,1,New York City,40.7143,-74.006,310,5550,8036,15332
-Palawan,Nature Retreat,Wellness,March|April|May,January|February|December,June|July|August|September,1,3,2,Puerto Princesa,9.7392,118.7353,14137,11077,9294,1877
-Palm Springs,Luxury Escape,Wellness,June|July|August,January|February|December,June|July|August|September,2,2,1,Palm Springs,33.8303,-116.5453,4045,8673,10941,14251
-Paris,Gastronomy,Luxury Escape,June|July|August,January|February|December,January|February|November,1,3,2,Paris,48.8534,2.3488,5527,353,2224,10741
-Patagonia,Nature Retreat,Adventure Tourism,January|February|December,June|July|August,April|May|June|July|August|September,2,1,1,El Calafate,-50.3407,-72.2768,10309,13184,14104,14558
-Phuket,Luxury Escape,Adventure Tourism,January|February|March,November|December,May|June|July|August|September|October,1,2,2,Phuket,7.8906,98.3981,14324,9928,7733,954
-Pokhara,Adventure Tourism,Nature Retreat,March|April|May,January|February|December,January|February|November|December,2,2,1,Pokhara,28.2669,83.9685,11753,7219,5156,3671
-Porto,Cultural Immersion,Gastronomy,June|July|August,January|February|December,January|February|November|December,1,3,1,Porto,44.8412,-0.5805,5494,737,2402,11041
-Queenstown,Adventure Tourism,Luxury Escape,January|February|December,June|July|August,May|June|July|August|September,2,1,2,Queenstown,-45.0302,168.6627,15319,18939,16770,8164
-Reykjavik,Adventure Tourism,Urban Nightscape,June|July|August,January|February|December,January|February|March|April|October|November|December,1,3,1,Reykjavik,64.1355,-21.8954,3912,1878,4084,11514
-Rio de Janeiro,Urban Nightscape,Adventure Tourism,January|February|December,June|July|August,May|June|July|August|September,2,3,1,Rio de Janeiro,-22.9064,-43.1822,7800,9260,10276,15739
-Rishikesh,Wellness,Adventure Tourism,April|May|June,January|February|November|December,February|March|April|September|October|November,3,2,1,Rishikesh,30.1078,78.2926,11366,6690,4577,4192
-Rome,Cultural Immersion,Gastronomy,June|July|August,January|February|December,January|February|March|November|December,1,3,2,Rome,41.8919,12.5113,6583,1449,1350,10029
-Rotorua,Adventure Tourism,Nature Retreat,January|February|December,June|July|August,May|June|July|August|September,3,2,1,Rotorua,-38.1387,176.2452,14439,18510,17229,8562
-Saint-Tropez,Luxury Escape,Urban Nightscape,June|July|August,January|February|December,January|February|March|November,1,2,3,Saint-Tropez,43.2676,6.6405,6090,1056,1827,10497
-Salzburg,Nature Retreat,Cultural Immersion,June|July|August,January|February|December,January|February|November,2,1,1,Salzburg,47.7994,13.044,6293,1052,1437,9966
-Santa Barbara,Luxury Escape,Wellness,June|July|August|September|October,January|February|December,January|February|March|November|December,2,1,3,Santa Barbara,34.4208,-119.6982,4274,8782,11002,13972
-Santa Fe,Wellness,Cultural Immersion,June|July|August,January|February|December,January|February|November|December,3,2,1,Santa Fe,35.687,-105.9378,3084,7924,10291,14857
-Santorini,Luxury Escape,Wellness,June|July|August,January|February|December,March|April|May|September|October|November,1,2,3,Firá,36.4211,25.4309,7842,2639,611,8895
-São Paulo,Urban Nightscape,Gastronomy,January|February|December,June|July|August,May|June|July|August|September,3,2,1,São Paulo,-23.5475,-46.6361,7745,9479,10580,16003
-Sedona,Wellness,Adventure Tourism,June|July|August,January|February|December,May|June|July|August|September,1,3,1,Sedona,34.8697,-111.761,3601,8322,10638,14533
-Seville,Cultural Immersion,Gastronomy,June|July|August,January|February|December,January|February|March|November|December,1,1,1,Sevilla,37.3828,-5.9732,5441,1625,2998,11662
-Shanghai,Urban Nightscape,Cultural Immersion,June|July|August|September,January|February|December,January|February|December,3,2,1,Shanghai,31.2222,121.4581,11734,9216,7989,3794
-Siem Reap,Cultural Immersion,Adventure Tourism,January|February|March|November|December,June|July|August,May|June|July|August|September,3,1,1,Siem Reap,13.3618,103.8606,13796,9810,7795,1334
-Singapore,Gastronomy,Urban Nightscape,June|July|August,January|February|December,June|July|August,3,2,1,Singapore,1.2897,103.8501,15133,10878,8672,18
-Taghazout,Adventure Tourism,Wellness,June|July|August,January|February|December,January|February|December,2,3,1,Agadir,30.4202,-9.5982,5532,2459,3627,12170
-Taipei,Gastronomy,Urban Nightscape,June|July|August|September,January|February|December,January|February|December,3,2,1,Taipei,25.0531,121.5264,12409,9801,8421,3237
-Tamarindo,Wellness,Adventure Tourism,January|February|March|April|December,June|July|August,September|October|November,2,3,1,Tamarindo,10.2991,-85.8411,3846,8795,11224,18322
-Tokyo,Urban Nightscape,Cultural Immersion,June|July|August,January|February|December,January|February|December,2,3,1,Tokyo,35.6895,139.6917,10792,9574,8941,5302
-Tulum,Wellness,Nature Retreat,January|February|March|April|December,June|July|August,May|June|July|August|September,1,3,2,Tulum,20.2117,-87.4633,2906,8061,10541,17311
-Tuscany,Luxury Escape,Nature Retreat,June|July|August,January|February|December,January|February|March|November|December,1,2,3,Florence,43.7792,11.2463,6388,1222,1458,10123
-Valencia,Gastronomy,Cultural Immersion,June|July|August,January|February|December,January|February|March|November|December,2,3,1,Valencia,39.4739,-0.3797,5767,1334,2464,11137
-Vancouver,Nature Retreat,Adventure Tourism,June|July|August,January|February|December,January|February|March|November|December,3,1,2,Vancouver,49.2497,-123.1193,4028,7571,9580,12812
-Venice,Cultural Immersion,Luxury Escape,June|July|August,January|February|December,January|February|March|November|December,1,3,2,Venice,45.4371,12.3326,6372,1155,1403,10029
-Whistler,Adventure Tourism,Nature Retreat,June|July|August,January|February|December,April|May|June|September|October|November,2,1,1,Whistler,50.1182,-122.954,4002,7485,9485,12764
-Zermatt,Adventure Tourism,Luxury Escape,June|July|August,January|February|December,May|June|September|October|November,2,1,3,Zermatt,46.02,7.7486,6027,853,1764,10380
+destination,country_code,located_at,lat,lon,type_1,type_2,romance_fit,family_fit,friends_fit,solo_fit,fit_source,price_level_index,price_year,languages,remote,town_population,km_from_BOS,km_from_LHR,km_from_IST,km_from_SIN,added
+Abu Dhabi,AE,Abu Dhabi,24.4512,54.397,Luxury Escape,Cultural Immersion,2,2,3,2,rules,69.8,2024,Arabic,0,1807000,10715,5497,3019,5910,2026
+Accra,GH,Accra,5.556,-0.1969,Urban Nightscape,Gastronomy,2,3,1,1,rules,41.8,2025,English,0,1963264,8020,5105,4901,11562,2026
+Addis Ababa,ET,Addis Ababa,9.025,38.7469,Cultural Immersion,Gastronomy,2,1,1,1,rules,22.6,2025,Amharic|English,0,3860000,10909,5912,3718,7266,2026
+Alaska,US,Anchorage,61.2181,-149.9003,Nature Retreat,Adventure Tourism,1,2,2,3,rules,100.0,2025,English|Spanish,0,289600,5422,7194,8618,10727,2026
+Albanian Riviera,AL,Sarandë,39.8753,20.0048,Nature Retreat,Wellness,1,2,1,2,rules,54.3,2025,Albanian,0,22613,7232,2035,755,9397,2026
+Algarve,PT,Faro,37.0187,-7.9272,Luxury Escape,Wellness,1,2,3,2,Rae 2024 (solo by rule),64.9,2025,Portuguese,0,70347,5306,1711,3174,11840,2024
+Amalfi Coast,IT,Amalfi,40.6349,14.6024,Luxury Escape,Gastronomy,1,2,3,2,rules,72.9,2025,Italian,0,4933,6805,1667,1189,9857,2026
+Amazon (Brazil),BR,Manaus,-3.1019,-60.025,Nature Retreat,Adventure Tourism,1,1,1,2,rules,46.2,2025,Portuguese,0,2219580,5175,8248,10133,18229,2026
+Amazon (Peru),PE,Iquitos,-3.7481,-73.2529,Nature Retreat,Adventure Tourism,1,1,1,2,rules,54.0,2025,Spanish|Quechua,0,377609,5133,9160,11285,19610,2026
+Amsterdam,NL,Amsterdam,52.374,4.8897,Urban Nightscape,Cultural Immersion,2,3,1,1,Rae 2024 (solo by rule),86.7,2025,Dutch,0,741636,5553,380,2179,10503,2024
+Antalya,TR,Antalya,36.9081,30.6956,Luxury Escape,Cultural Immersion,2,2,3,1,rules,45.0,2025,Turkish,0,1335002,8167,2931,514,8437,2026
+Antigua Guatemala,GT,Antigua Guatemala,14.5564,-90.7332,Cultural Immersion,Nature Retreat,2,1,1,1,rules,44.7,2025,Spanish,0,46054,3624,8766,11240,17615,2026
+Arequipa,PE,Arequipa,-16.399,-71.5375,Cultural Immersion,Nature Retreat,2,1,2,1,rules,54.0,2025,Spanish|Quechua,0,1195700,6535,10180,12049,18273,2026
+Aspen,US,Aspen,39.1911,-106.8175,Adventure Tourism,Luxury Escape,3,1,2,2,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,6882,3013,7673,10002,14519,2024
+Atacama Desert,CL,San Pedro de Atacama,-22.9111,-68.2011,Nature Retreat,Adventure Tourism,1,1,1,3,rules,51.2,2025,Spanish,1,10960,7264,10564,12222,17475,2026
+Athens,GR,Athens,37.9838,23.7278,Cultural Immersion,Gastronomy,2,2,2,1,rules,65.5,2025,Greek,0,664046,7616,2409,565,9062,2026
+Auckland,NZ,Auckland,-36.8485,174.7635,Urban Nightscape,Adventure Tourism,2,3,1,1,rules,89.8,2025,English|Maori,0,1547200,14488,18346,17059,8403,2026
+Austin,US,Austin,30.2672,-97.7431,Urban Nightscape,Gastronomy,2,3,1,1,rules,100.0,2025,English|Spanish,0,974447,2730,7892,10349,15811,2026
+Azores,PT,Ponta Delgada,37.7395,-25.6687,Adventure Tourism,Nature Retreat,1,2,1,1,rules,64.9,2025,Portuguese,0,20056,3847,2492,4609,13270,2026
+Bahamas,BS,Nassau,25.0582,-77.3431,Luxury Escape,Wellness,1,3,3,3,rules,109.0,2025,English,0,227940,2010,6967,9429,17074,2026
+Bali,ID,Denpasar,-8.65,115.2167,Wellness,Nature Retreat,1,2,2,2,Rae 2024 (solo by rule),30.7,2025,Indonesian|Balinese,0,670210,16217,12522,10348,1670,2024
+Banff,CA,Banff,51.1762,-115.5698,Nature Retreat,Adventure Tourism,3,1,2,3,Rae 2024 (solo by rule),90.2,2025,English|French,0,8305,3473,7079,9169,13086,2024
+Bangkok,TH,Bangkok,13.754,100.5014,Urban Nightscape,Gastronomy,3,2,1,1,Rae 2024 (solo by rule),32.3,2025,Thai,0,5104476,13715,9555,7487,1430,2024
+Barbados,BB,Bridgetown,13.1073,-59.6202,Luxury Escape,Wellness,1,3,3,3,rules,131.9,2021,English,0,98511,3434,6757,8917,17595,2026
+Barcelona,ES,Barcelona,41.3888,2.159,Gastronomy,Urban Nightscape,2,2,1,1,Rae 2024 (solo by rule),68.7,2025,Catalan|Spanish,0,1686208,5860,1139,2212,10890,2024
+Bariloche,AR,San Carlos de Bariloche,-41.1456,-71.3082,Nature Retreat,Adventure Tourism,1,1,1,1,rules,45.3,2021,Spanish,0,95394,9286,12360,13588,15566,2026
+Beijing,CN,Beijing,39.9075,116.3972,Cultural Immersion,Gastronomy,2,1,1,1,rules,48.1,2025,Chinese,0,18960744,10836,8159,7056,4466,2026
+Beirut,LB,Beirut,33.8933,35.5016,Urban Nightscape,Gastronomy,2,3,1,1,rules,65.3,2025,Arabic|French,0,1916100,8715,3476,1013,7949,2026
+Belize,BZ,San Pedro,17.916,-87.9659,Adventure Tourism,Wellness,1,2,1,1,rules,54.4,2025,English,1,17429,3156,8290,10765,17503,2026
+Bergen,NO,Bergen,60.393,5.3242,Nature Retreat,Wellness,2,1,2,3,Rae 2024 (solo by rule),96.2,2025,Norwegian,0,294029,5312,1054,2658,10350,2024
+Berlin,DE,Berlin,52.5244,13.4105,Cultural Immersion,Urban Nightscape,3,2,1,1,Rae 2024 (solo by rule),81.2,2025,German,0,3426354,6077,955,1703,9926,2024
+Bhutan,BT,Paro,27.4305,89.4133,Wellness,Cultural Immersion,2,2,1,1,rules,24.2,2025,Dzongkha,0,11448,11999,7650,5659,3288,2026
+Big Sur,US,Monterey,36.6002,-121.8947,Nature Retreat,Luxury Escape,1,2,3,3,rules,100.0,2025,English|Spanish,0,28338,4348,8688,10855,13676,2026
+Bocas del Toro,PA,Bocas del Toro,9.3403,-82.242,Wellness,Urban Nightscape,2,3,1,1,rules,49.7,2025,Spanish,1,5380,3832,8629,11022,18639,2026
+Bogotá,CO,Bogotá,4.6097,-74.0817,Urban Nightscape,Gastronomy,3,3,1,1,rules,41.1,2025,Spanish,0,7674366,4209,8477,10731,19317,2026
+Bologna,IT,Bologna,44.4938,11.3387,Gastronomy,Cultural Immersion,2,2,2,1,rules,72.9,2025,Italian,0,394843,6355,1169,1460,10112,2026
+Bora Bora,PF,Papeete,-17.5347,-149.5684,Luxury Escape,Adventure Tourism,1,2,3,3,Rae 2024 (solo by rule),101.0,2021,French|Tahitian,0,26357,10411,15367,17370,11795,2024
+Boracay,PH,"Balabag, Boracay",11.9674,121.9248,Luxury Escape,Urban Nightscape,2,3,2,1,rules,35.7,2025,Tagalog|English,0,30000,13831,11058,9394,2302,2026
+Bordeaux,FR,Bordeaux,44.8412,-0.5805,Gastronomy,Luxury Escape,1,2,3,2,rules,82.8,2025,French,0,265328,5494,737,2402,11041,2026
+Borneo,MY,Kota Kinabalu,5.9749,116.0724,Nature Retreat,Adventure Tourism,1,1,3,1,Rae 2024 (solo by rule),33.4,2025,Malay|English,0,500421,14592,11260,9346,1435,2024
+Brașov,RO,Brașov,45.6486,25.6061,Cultural Immersion,Nature Retreat,3,1,1,1,rules,48.8,2025,Romanian,0,253200,7230,2012,548,8998,2026
+Bruges,BE,Brugge,51.2089,3.2242,Cultural Immersion,Gastronomy,2,2,2,1,Rae 2024 (solo by rule),87.2,2025,Dutch|French,0,118509,5491,257,2236,10636,2024
+Budapest,HU,Budapest,47.4984,19.0404,Cultural Immersion,Urban Nightscape,2,2,1,1,Rae 2024 (solo by rule),57.9,2025,Hungarian,0,1741041,6698,1471,1035,9517,2024
+Budva,ME,Budva,42.2872,18.8392,Luxury Escape,Adventure Tourism,1,2,2,1,Rae 2024 (solo by rule),49.5,2025,Montenegrin,0,18000,6999,1778,829,9507,2024
+Buenos Aires,AR,Buenos Aires,-34.6131,-58.3772,Urban Nightscape,Cultural Immersion,3,2,1,1,Rae 2024 (solo by rule),45.3,2021,Spanish,0,2891082,8656,11109,12243,15890,2024
+Busan,KR,Busan,35.1017,129.03,Gastronomy,Urban Nightscape,2,3,1,1,rules,61.9,2025,Korean,0,3285147,11163,9204,8268,4559,2026
+Byron Bay,AU,Byron Bay,-28.6499,153.6125,Nature Retreat,Wellness,1,1,1,3,Rae 2024 (solo by rule),94.8,2025,English,0,6330,15754,16688,14888,6244,2024
+Cabo San Lucas,MX,Cabo San Lucas,22.8909,-109.9124,Luxury Escape,Urban Nightscape,2,3,2,2,rules,58.8,2025,Spanish,0,202694,4186,9285,11705,15460,2026
+Cairo,EG,Cairo,30.0626,31.2497,Cultural Immersion,Urban Nightscape,3,2,1,1,rules,15.6,2025,Arabic,0,9606916,8713,3528,1267,8275,2026
+Cancun,MX,Cancun,21.1743,-86.8466,Luxury Escape,Adventure Tourism,1,2,3,2,Rae 2024 (solo by rule),58.8,2025,Spanish,0,888797,2781,7938,10419,17246,2024
+Cape Town,ZA,Cape Town,-33.9258,18.4232,Adventure Tourism,Gastronomy,1,1,1,1,Rae 2024 (solo by rule),43.3,2025,English|Zulu,0,4772846,12422,9673,8428,9684,2024
+Cape Verde,CV,Espargos,16.7552,-22.9446,Wellness,Adventure Tourism,1,2,1,1,rules,54.1,2025,Portuguese,0,24500,5355,4342,5614,13859,2026
+Cappadocia,TR,Göreme,38.6428,34.8289,Adventure Tourism,Cultural Immersion,2,1,1,1,rules,45.0,2025,Turkish,0,6350,8310,3076,595,8116,2026
+Capri,IT,Capri,40.5507,14.2426,Luxury Escape,Gastronomy,1,2,3,3,Rae 2024 (solo by rule),72.9,2025,Italian,0,6770,6785,1656,1220,9888,2024
+Cartagena,CO,Cartagena,10.3982,-75.4933,Cultural Immersion,Urban Nightscape,2,3,1,1,rules,41.1,2025,Spanish,0,914552,3581,8071,10408,18706,2026
+Cebu,PH,Cebu City,10.3167,123.8907,Adventure Tourism,Nature Retreat,1,1,1,1,rules,35.7,2025,Tagalog|English,0,965332,13963,11327,9677,2414,2026
+Chamonix,FR,Chamonix-Mont-Blanc,45.9237,6.8693,Adventure Tourism,Nature Retreat,1,2,1,1,rules,82.8,2025,French,0,10614,5971,817,1830,10448,2026
+Charleston,US,Charleston,32.7763,-79.9327,Gastronomy,Cultural Immersion,1,2,3,1,rules,100.0,2025,English|Spanish,0,132609,1323,6530,9018,16197,2026
+Chefchaouen,MA,Chefchaouen,35.1688,-5.2636,Cultural Immersion,Nature Retreat,2,1,1,1,rules,42.3,2025,Arabic|French,0,46721,5614,1853,3028,11655,2026
+Chengdu,CN,Chengdu,30.6667,104.0667,Gastronomy,Cultural Immersion,2,1,1,1,rules,48.1,2025,Chinese,0,13568357,11879,8301,6669,3258,2026
+Chiang Mai,TH,Chiang Mai,18.7904,98.9847,Wellness,Nature Retreat,2,2,1,2,Rae 2024 (solo by rule),32.3,2025,Thai,0,127240,13138,9014,7012,2013,2024
+Chicago,US,Chicago,41.85,-87.65,Cultural Immersion,Gastronomy,3,2,3,1,rules,100.0,2025,English|Spanish,0,2664452,1372,6338,8782,15069,2026
+Cinque Terre,IT,Monterosso al Mare,44.1467,9.6549,Nature Retreat,Gastronomy,1,2,2,2,rules,72.9,2025,Italian,0,1372,6256,1108,1589,10248,2026
+Colombo,LK,Colombo,6.9355,79.8487,Gastronomy,Urban Nightscape,2,2,1,1,rules,27.0,2025,Sinhala|Tamil,0,648034,13789,8734,6311,2747,2026
+Cook Islands,CK,Avarua,-21.2075,-159.7755,Wellness,Luxury Escape,1,3,1,2,rules,,,English|Maori,1,13373,11479,16204,17644,10709,2026
+Copenhagen,DK,Copenhagen,55.6759,12.5655,Gastronomy,Cultural Immersion,2,2,3,1,rules,104.5,2025,Danish,0,1153615,5883,976,1986,9972,2026
+Cornwall,GB,"St Ives, Cornwall",50.2083,-5.4908,Nature Retreat,Gastronomy,1,2,3,3,rules,92.4,2025,English,0,11000,4944,380,2807,11259,2026
+Corsica,FR,Ajaccio,41.9189,8.7381,Nature Retreat,Adventure Tourism,1,2,1,2,rules,82.8,2025,French,0,54364,6312,1270,1662,10340,2026
+Crete,GR,Chania,35.5112,24.0292,Nature Retreat,Gastronomy,1,2,2,2,rules,65.5,2025,Greek,0,53910,7807,2632,761,9012,2026
+Curaçao,CW,Willemstad,12.1225,-68.8864,Wellness,Adventure Tourism,1,2,1,1,rules,78.7,2021,Dutch|Papiamento,0,125000,3369,7468,9747,18322,2026
+Cusco,PE,Cusco,-13.5319,-71.967,Adventure Tourism,Nature Retreat,3,2,1,1,Rae 2024 (solo by rule),54.0,2025,Spanish|Quechua,0,428450,6216,9950,11884,18591,2024
+Da Nang,VN,Da Nang,16.0678,108.2208,Nature Retreat,Wellness,2,1,1,2,Rae 2024 (solo by rule),28.9,2025,Vietnamese,0,1276000,13517,9849,7969,1699,2024
+Dahab,EG,Dahab,28.4821,34.495,Adventure Tourism,Wellness,1,2,1,1,rules,15.6,2025,Arabic,1,8000,9063,3862,1515,7938,2026
+Dakar,SN,Dakar,14.6937,-17.4441,Urban Nightscape,Cultural Immersion,3,3,1,1,rules,38.9,2025,French|Wolof,0,2646503,5944,4361,5325,13331,2026
+Darjeeling,IN,Darjeeling,27.0333,88.2667,Nature Retreat,Wellness,1,2,1,2,rules,22.7,2025,Hindi|English,0,123797,12011,7607,5587,3311,2026
+Djerba,TN,Houmt Souk,33.8758,10.8575,Wellness,Luxury Escape,1,3,1,2,rules,32.7,2025,Arabic|French,0,89228,6945,2158,1774,10212,2026
+Doha,QA,Doha,25.2855,51.531,Luxury Escape,Cultural Immersion,2,2,3,2,rules,75.7,2024,Arabic,0,344939,10464,5235,2750,6213,2026
+Dolomites,IT,Cortina d'Ampezzo,46.5369,12.139,Adventure Tourism,Nature Retreat,2,1,1,1,Rae 2024 (solo by rule),72.9,2025,Italian,0,5423,6299,1068,1450,10039,2024
+Dubai,AE,Dubai,25.0772,55.3093,Urban Nightscape,Luxury Escape,2,1,2,1,Rae 2024 (solo by rule),69.8,2024,Arabic,0,3790000,10715,5508,3038,5844,2024
+Dublin,IE,Dublin,53.3331,-6.2489,Cultural Immersion,Urban Nightscape,2,2,1,1,Rae 2024 (solo by rule),102.1,2025,English,0,1024027,4807,444,2920,11209,2024
+Dubrovnik,HR,Dubrovnik,42.6412,18.1091,Cultural Immersion,Nature Retreat,1,3,2,1,Rae 2024 (solo by rule),58.8,2025,Croatian,0,26922,6927,1707,892,9568,2024
+Easter Island,CL,Hanga Roa,-27.1525,-109.4244,Cultural Immersion,Nature Retreat,3,1,2,2,rules,51.2,2025,Spanish,1,7322,8675,13621,15909,15443,2026
+Edinburgh,GB,Edinburgh,55.9521,-3.1965,Cultural Immersion,Urban Nightscape,2,1,1,1,Rae 2024 (solo by rule),92.4,2025,English,0,514990,4936,530,2820,10939,2024
+Ella,LK,Ella,6.8756,81.0463,Nature Retreat,Adventure Tourism,1,1,1,1,rules,27.0,2025,Sinhala|Tamil,0,5000,13851,8822,6409,2616,2026
+Essaouira,MA,Essaouira,31.5125,-9.77,Wellness,Cultural Immersion,1,2,1,1,rules,42.3,2025,Arabic|French,0,85137,5455,2346,3582,12157,2026
+Faroe Islands,FO,Tórshavn,62.0097,-6.7716,Nature Retreat,Adventure Tourism,1,2,2,3,rules,103.9,2021,Faroese,1,13200,4645,1232,3290,10937,2026
+Fes,MA,Fes,34.0331,-5.0003,Cultural Immersion,Gastronomy,3,1,1,1,rules,42.3,2025,Arabic|French,0,1191905,5697,1973,3057,11659,2026
+Fiji,FJ,Nadi,-17.8031,177.4162,Luxury Escape,Wellness,1,3,2,2,rules,38.7,2025,English|Fijian,0,42284,13087,16267,16054,8304,2026
+Florianópolis,BR,Florianópolis,-27.5967,-48.5492,Wellness,Urban Nightscape,2,3,1,1,rules,46.2,2025,Portuguese,0,508826,8113,9967,11026,15886,2026
+Galápagos,EC,Puerto Ayora,-0.7402,-90.3138,Nature Retreat,Adventure Tourism,1,1,1,3,rules,44.2,2025,Spanish,1,12696,5169,10062,12447,18423,2026
+Galle,LK,Galle,6.0461,80.2103,Cultural Immersion,Wellness,3,2,1,1,rules,27.0,2025,Sinhala|Tamil,0,93118,13895,8836,6410,2689,2026
+Galway,IE,Galway,53.2724,-9.051,Cultural Immersion,Urban Nightscape,3,3,2,1,rules,102.1,2025,English,0,85910,4626,617,3101,11388,2026
+Garden Route,ZA,Knysna,-34.0363,23.0471,Nature Retreat,Adventure Tourism,1,1,1,1,rules,43.3,2025,English|Zulu,0,68659,12772,9781,8395,9260,2026
+Goa,IN,Panaji,15.4957,73.8262,Wellness,Gastronomy,1,2,1,1,Rae 2024 (solo by rule),22.7,2025,Konkani|English,0,70991,12643,7582,5176,3662,2024
+Gran Canaria,ES,Las Palmas de Gran Canaria,28.1018,-15.4157,Nature Retreat,Wellness,1,3,1,3,Rae 2024 (solo by rule),68.7,2025,Spanish,0,383516,5194,2883,4243,12782,2024
+Granada,ES,Granada,37.1882,-3.6067,Cultural Immersion,Nature Retreat,2,1,2,1,Rae 2024 (solo by rule),68.7,2025,Spanish,0,233532,5637,1607,2807,11463,2024
+Grand Canyon,US,Flagstaff,35.1981,-111.6513,Adventure Tourism,Nature Retreat,1,2,1,2,rules,100.0,2025,English|Spanish,0,70320,3576,8287,10601,14517,2026
+Great Barrier Reef,AU,Cairns,-16.9237,145.7661,Adventure Tourism,Nature Retreat,1,2,1,2,rules,94.8,2025,English,0,153075,15531,15157,13481,5011,2026
+Guanajuato,MX,Guanajuato,21.0186,-101.2591,Cultural Immersion,Urban Nightscape,3,3,1,1,rules,58.8,2025,Spanish,0,72237,3683,8909,11384,16309,2026
+Guilin,CN,Guilin,25.2802,110.2964,Nature Retreat,Adventure Tourism,1,1,1,2,rules,48.1,2025,Chinese,0,1572300,12492,9148,7513,2744,2026
+Ha Long Bay,VN,Ha Long,20.9505,107.0734,Nature Retreat,Luxury Escape,1,2,2,3,rules,28.9,2025,Vietnamese,0,270054,12972,9340,7538,2203,2026
+Hanoi,VN,Hanoi,21.0245,105.8412,Gastronomy,Cultural Immersion,2,2,1,1,Rae 2024 (solo by rule),28.9,2025,Vietnamese,0,8053663,12959,9257,7431,2195,2024
+Havana,CU,Havana,23.133,-82.383,Cultural Immersion,Urban Nightscape,2,3,1,1,rules,,,Spanish,0,2163824,2383,7471,9944,17205,2026
+Hiroshima,JP,Hiroshima,34.4,132.45,Cultural Immersion,Gastronomy,3,2,2,1,rules,69.0,2025,Japanese,0,1200754,11151,9420,8556,4713,2026
+Ho Chi Minh,VN,Ho Chi Minh City,10.823,106.6296,Cultural Immersion,Gastronomy,3,2,1,1,Rae 2024 (solo by rule),28.9,2025,Vietnamese,0,14002598,14096,10217,8207,1091,2024
+Hoi An,VN,Hoi An,15.8794,108.335,Wellness,Gastronomy,1,3,1,1,Rae 2024 (solo by rule),28.9,2025,Vietnamese,0,32757,13538,9873,7991,1683,2024
+Hokkaido,JP,Sapporo,43.0667,141.35,Adventure Tourism,Nature Retreat,1,2,1,1,rules,69.0,2025,Japanese,0,1973832,9981,8877,8467,5933,2026
+Hong Kong,HK,Hong Kong,22.2783,114.1747,Gastronomy,Urban Nightscape,3,2,1,1,Rae 2024 (solo by rule),74.0,2025,Cantonese|English,0,7396076,12807,9648,8029,2573,2024
+Honolulu,US,Honolulu,21.3069,-157.8583,Luxury Escape,Wellness,2,1,3,3,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,350964,8182,11628,13023,10796,2024
+Hualien,TW,Hualien City,23.9769,121.6044,Nature Retreat,Adventure Tourism,1,2,1,2,rules,,,Chinese,0,99458,12525,9907,8503,3149,2026
+Hunza Valley,PK,Karimabad,36.3269,74.6614,Nature Retreat,Adventure Tourism,1,1,1,1,rules,23.4,2025,Urdu|English,0,16000,10597,5969,3970,4921,2026
+Ibiza,ES,Ibiza,38.9088,1.433,Urban Nightscape,Gastronomy,1,3,1,1,Rae 2024 (solo by rule),68.7,2025,Catalan|Spanish,0,49727,5934,1404,2329,10994,2024
+Iguazú Falls,AR,Puerto Iguazú,-25.5991,-54.5735,Nature Retreat,Adventure Tourism,1,1,1,2,rules,45.3,2021,Spanish,0,32038,7743,10063,11331,16474,2026
+Interlaken,CH,Interlaken,46.6839,7.8664,Adventure Tourism,Nature Retreat,1,2,1,2,rules,128.2,2025,German|French,0,5067,6002,806,1770,10364,2026
+Isle of Skye,GB,Portree,57.4129,-6.1942,Nature Retreat,Adventure Tourism,1,2,2,3,rules,92.4,2025,English,1,2310,4727,757,3050,11068,2026
+Istanbul,TR,Istanbul,41.0138,28.9497,Gastronomy,Wellness,2,2,1,1,Rae 2024 (solo by rule),45.0,2025,Turkish,0,15701602,7758,2519,33,8657,2024
+Jaipur,IN,Jaipur,26.9196,75.7878,Cultural Immersion,Luxury Escape,3,2,2,1,rules,22.7,2025,Hindi|English,0,3046163,11592,6772,4553,4138,2026
+Jamaica,JM,Montego Bay,18.4712,-77.9188,Wellness,Urban Nightscape,2,3,1,1,rules,61.7,2025,English,0,82867,2736,7551,9979,17800,2026
+Jasper,CA,Jasper,52.8795,-118.0804,Nature Retreat,Adventure Tourism,1,2,2,3,rules,90.2,2025,English|French,1,3948,3642,7038,9072,12831,2026
+Jeju,KR,Jeju City,33.5097,126.5219,Nature Retreat,Wellness,1,2,1,2,rules,61.9,2025,Korean,0,488844,11391,9245,8203,4276,2026
+Kampot,KH,Kampot,10.6104,104.1814,Wellness,Nature Retreat,1,2,1,2,rules,36.7,2025,Khmer,0,22691,14104,10075,8018,1028,2026
+Kandy,LK,Kandy,7.2906,80.6336,Cultural Immersion,Nature Retreat,3,1,1,1,rules,27.0,2025,Sinhala|Tamil,0,111701,13790,8757,6344,2671,2026
+Kathmandu,NP,Kathmandu,27.7017,85.3206,Cultural Immersion,Adventure Tourism,3,1,1,1,rules,25.9,2025,Nepali,0,1442271,11855,7356,5302,3539,2026
+Kerala,IN,Kochi,9.9399,76.2602,Wellness,Nature Retreat,1,2,1,2,rules,22.7,2025,Malayalam|English,0,633553,13313,8226,5796,3210,2026
+Key West,US,Key West,24.5552,-81.7816,Wellness,Urban Nightscape,2,3,1,1,rules,100.0,2025,English|Spanish,0,25755,2214,7312,9789,17066,2026
+Kigali,RW,Kigali,-1.95,30.0588,Cultural Immersion,Nature Retreat,3,1,1,1,rules,26.1,2025,Kinyarwanda|English,0,1132686,11062,6600,4808,8228,2026
+Kilimanjaro,TZ,Moshi,-3.35,37.3333,Adventure Tourism,Nature Retreat,1,1,1,1,rules,26.0,2025,Swahili|English,0,221733,11759,7064,5038,7427,2026
+Koh Samui,TH,Ko Samui,9.5357,99.9357,Wellness,Luxury Escape,1,2,2,2,Rae 2024 (solo by rule),32.3,2025,Thai,0,50000,14171,9888,7741,1013,2024
+Komodo,ID,Labuan Bajo,-8.4964,119.8877,Adventure Tourism,Nature Retreat,1,1,1,1,rules,30.7,2025,Indonesian,0,188724,16101,12817,10724,2075,2026
+Kotor,ME,Kotor,42.4207,18.7682,Cultural Immersion,Nature Retreat,2,1,2,1,rules,49.5,2025,Montenegrin,0,5345,6986,1764,836,9513,2026
+Krabi,TH,Krabi,8.0726,98.9105,Nature Retreat,Adventure Tourism,1,1,1,1,rules,32.3,2025,Thai,0,31219,14314,9947,7762,934,2026
+Kraków,PL,Kraków,50.0614,19.9366,Cultural Immersion,Gastronomy,3,2,2,1,rules,54.9,2025,Polish,0,816614,6606,1438,1191,9467,2026
+Kruger,ZA,Mbombela,-25.4751,30.9693,Nature Retreat,Adventure Tourism,1,1,1,1,rules,43.3,2025,English|Zulu,0,110159,12827,9091,7426,8376,2026
+Kuala Lumpur,MY,Kuala Lumpur,3.1412,101.6865,Gastronomy,Urban Nightscape,2,2,1,1,rules,33.4,2025,Malay|English,0,1453975,14902,10569,8356,323,2026
+Kyoto,JP,Kyoto,35.0211,135.7538,Cultural Immersion,Nature Retreat,1,2,3,1,Rae 2024 (solo by rule),69.0,2025,Japanese,0,1463723,10990,9493,8734,4980,2024
+La Paz,BO,La Paz,-16.5,-68.15,Cultural Immersion,Adventure Tourism,3,1,1,1,rules,39.1,2025,Spanish|Quechua,0,2004652,6552,9979,11776,18125,2026
+Ladakh,IN,Leh,34.165,77.584,Adventure Tourism,Nature Retreat,1,1,1,1,rules,22.7,2025,Hindi|English,0,37475,10924,6327,4310,4563,2026
+Lagos,NG,Lagos,6.4541,3.3947,Urban Nightscape,Gastronomy,3,3,1,1,rules,20.9,2025,English|Yoruba,0,15388000,8245,5018,4614,11161,2026
+Lake Atitlán,GT,Panajachel,14.7418,-91.1568,Wellness,Nature Retreat,1,2,1,2,rules,44.7,2025,Spanish,0,11142,3627,8779,11255,17568,2026
+Lake Bled,SI,Bled,46.3686,14.1165,Nature Retreat,Wellness,1,2,1,2,rules,67.0,2025,Slovenian,0,5181,6441,1203,1301,9888,2026
+Lake Como,IT,Como,45.8082,9.0832,Luxury Escape,Nature Retreat,1,2,3,3,Rae 2024 (solo by rule),72.9,2025,Italian,0,84808,6130,941,1659,10279,2024
+Lake District,GB,Keswick,54.5995,-3.1326,Nature Retreat,Adventure Tourism,1,2,2,2,rules,92.4,2025,English,0,4658,4973,391,2763,10974,2026
+Lake Ohrid,MK,Ohrid,41.117,20.8017,Nature Retreat,Cultural Immersion,2,1,1,1,rules,41.0,2025,Macedonian,0,42033,7207,1986,665,9338,2026
+Lamu,KE,Lamu,-2.2717,40.902,Wellness,Cultural Immersion,2,2,1,1,rules,34.8,2025,English|Swahili,0,25385,11964,7132,4996,7025,2026
+Langkawi,MY,Kuah,6.3265,99.8432,Wellness,Luxury Escape,1,3,1,2,rules,33.4,2025,Malay|English,0,30212,14522,10163,7968,718,2026
+Lapland,FI,Rovaniemi,66.499,25.6887,Adventure Tourism,Nature Retreat,1,2,1,2,rules,90.6,2025,Finnish|Swedish,0,65670,6037,2211,2811,9352,2026
+Las Vegas,US,Las Vegas,36.175,-115.1372,Urban Nightscape,Luxury Escape,2,3,1,2,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,641903,3817,8386,10650,14203,2024
+Lima,PE,Lima,-12.0432,-77.0282,Gastronomy,Cultural Immersion,2,1,2,1,rules,54.0,2025,Spanish|Quechua,0,7737002,6081,10146,12201,18822,2026
+Lisbon,PT,Lisbon,38.7251,-9.1498,Gastronomy,Cultural Immersion,2,2,1,1,Rae 2024 (solo by rule),64.9,2025,Portuguese,0,517802,5126,1570,3215,11893,2024
+Livigno,IT,Livigno,46.5363,10.1335,Adventure Tourism,Nature Retreat,2,1,1,1,Rae 2024 (solo by rule),72.9,2025,Italian,0,4437,6164,946,1597,10192,2024
+Ljubljana,SI,Ljubljana,46.0511,14.5051,Cultural Immersion,Nature Retreat,3,2,2,1,rules,67.0,2025,Slovenian,0,272220,6484,1248,1261,9859,2026
+Lofoten,NO,Svolvær,68.2342,14.5683,Nature Retreat,Adventure Tourism,1,2,2,3,rules,96.2,2025,Norwegian,1,4720,5525,2031,3115,9843,2026
+Lombok,ID,Mataram,-8.5833,116.1167,Nature Retreat,Adventure Tourism,1,1,1,1,rules,30.7,2025,Indonesian,0,441147,16194,12576,10417,1741,2026
+London,GB,London,51.5085,-0.1257,Cultural Immersion,Urban Nightscape,3,2,1,1,Rae 2024 (solo by rule),92.4,2025,English,0,8961989,5261,23,2468,10858,2024
+Los Angeles,US,Los Angeles,34.0522,-118.2437,Urban Nightscape,Cultural Immersion,3,3,1,1,rules,100.0,2025,English|Spanish,0,3820914,4174,8741,10985,14107,2026
+Luang Prabang,LA,Luang Prabang,19.8933,102.1525,Cultural Immersion,Wellness,2,2,1,1,rules,28.7,2025,Lao,0,55027,13057,9123,7201,2070,2026
+Luxor,EG,Luxor,25.6989,32.6421,Cultural Immersion,Luxury Escape,2,2,2,1,rules,15.6,2025,Arabic,0,422407,9144,3998,1769,8077,2026
+Lyon,FR,Lyon,45.7491,4.8479,Gastronomy,Cultural Immersion,2,2,2,1,rules,82.8,2025,French,0,520774,5839,746,1983,10606,2026
+Maasai Mara,KE,Narok,-1.0808,35.8711,Nature Retreat,Luxury Escape,1,2,2,3,rules,34.8,2025,English|Swahili,0,65430,11468,6767,4764,7579,2026
+Macau,MO,Macau,22.2006,113.5461,Luxury Escape,Urban Nightscape,2,3,2,2,rules,61.6,2025,Cantonese|Portuguese,0,649335,12820,9619,7983,2537,2026
+Madagascar,MG,Antananarivo,-18.9137,47.5361,Nature Retreat,Adventure Tourism,1,1,1,1,rules,29.0,2025,Malagasy|French,0,1349501,13736,9107,6967,6562,2026
+Madeira,PT,Funchal,32.6657,-16.9255,Nature Retreat,Adventure Tourism,1,2,1,2,rules,64.9,2025,Portuguese,0,105795,4807,2481,4120,12766,2026
+Madrid,ES,Madrid,40.4165,-3.7026,Urban Nightscape,Cultural Immersion,3,3,1,1,rules,68.7,2025,Spanish,0,3255944,5467,1254,2716,11394,2026
+Malacca,MY,Malacca,2.196,102.2405,Cultural Immersion,Gastronomy,3,1,1,1,rules,33.4,2025,Malay|English,0,579000,15014,10689,8472,215,2026
+Maldives,MV,Malé,4.1752,73.5092,Luxury Escape,Wellness,1,3,2,2,rules,62.1,2025,Divehi,0,103693,13725,8538,6063,3399,2026
+Mallorca,ES,Palma,39.5694,2.6502,Luxury Escape,Nature Retreat,1,2,3,3,rules,68.7,2025,Catalan|Spanish,0,438234,5991,1345,2209,10879,2026
+Malta,MT,Valletta,35.8997,14.5148,Cultural Immersion,Adventure Tourism,3,2,1,1,rules,69.0,2025,Maltese|English,0,6794,7092,2100,1372,9871,2026
+Manila,PH,Manila,14.6042,120.9822,Gastronomy,Urban Nightscape,3,2,1,1,Rae 2024 (solo by rule),35.7,2025,Tagalog|English,0,1600000,13562,10756,9125,2377,2024
+Marrakech,MA,Marrakesh,31.6342,-7.9999,Gastronomy,Luxury Escape,2,1,2,2,Rae 2024 (solo by rule),42.3,2025,Arabic|French,0,995871,5592,2290,3428,11991,2024
+Maui,US,Kahului,20.8893,-156.4729,Luxury Escape,Nature Retreat,1,2,3,3,rules,100.0,2025,English|Spanish,0,26337,8101,11636,13082,10943,2026
+Mauritius,MU,Port Louis,-20.1619,57.4989,Luxury Escape,Wellness,1,3,2,2,rules,43.7,2025,English,0,155226,14635,9749,7447,5601,2026
+Medellín,CO,Medellín,6.245,-75.5715,Urban Nightscape,Cultural Immersion,3,2,1,1,Rae 2024 (solo by rule),41.1,2025,Spanish,0,1999979,4042,8436,10729,19168,2024
+Melbourne,AU,Melbourne,-37.814,144.9633,Gastronomy,Cultural Immersion,2,2,3,1,rules,94.8,2025,English,0,5435590,16937,16927,14657,6052,2026
+Mendoza,AR,Mendoza,-32.8895,-68.8458,Gastronomy,Luxury Escape,1,2,2,2,rules,45.3,2021,Spanish,0,114893,8371,11500,12922,16431,2026
+Mérida,MX,Mérida,20.967,-89.6232,Cultural Immersion,Gastronomy,3,2,2,1,rules,58.8,2025,Spanish,0,1201000,2946,8144,10629,17124,2026
+Mexico City,MX,Mexico City,19.4285,-99.1277,Urban Nightscape,Gastronomy,3,2,1,1,Rae 2024 (solo by rule),58.8,2025,Spanish,0,12294193,3669,8909,11393,16593,2024
+Miami,US,Miami,25.7743,-80.1937,Urban Nightscape,Luxury Escape,2,3,1,2,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,487014,2027,7104,9580,16964,2024
+Monte Carlo,MC,Monte-Carlo,43.7398,7.4273,Luxury Escape,Urban Nightscape,1,3,2,2,Rae 2024 (solo by rule),,,French,0,16012,6121,1042,1764,10429,2024
+Monteverde,CR,"Santa Elena, Monteverde",10.3175,-84.8253,Nature Retreat,Adventure Tourism,1,2,1,2,rules,62.5,2025,Spanish,0,7000,3809,8723,11145,18391,2026
+Montevideo,UY,Montevideo,-34.9033,-56.1882,Cultural Immersion,Gastronomy,3,2,2,1,rules,72.5,2025,Spanish,0,1270737,8723,11031,12104,15758,2026
+Montreal,CA,Montreal,45.5088,-73.5878,Gastronomy,Urban Nightscape,2,3,2,1,rules,90.2,2025,French|English,0,1762949,406,5203,7675,14798,2026
+Mumbai,IN,Mumbai,19.0728,72.8826,Urban Nightscape,Gastronomy,3,3,1,1,rules,22.7,2025,Hindi|English,0,12691836,12245,7215,4837,3919,2026
+Munich,DE,Munich,48.1374,11.5755,Cultural Immersion,Urban Nightscape,3,3,1,1,rules,81.2,2025,German,0,1505005,6178,938,1552,10074,2026
+Muscat,OM,Muscat,23.5841,58.4078,Cultural Immersion,Luxury Escape,3,2,2,1,rules,47.3,2025,Arabic,0,797000,11034,5842,3381,5493,2026
+Mykonos,GR,Mykonos,37.4453,25.3287,Urban Nightscape,Luxury Escape,3,3,1,1,rules,65.5,2025,Greek,0,10704,7764,2550,518,8916,2026
+Nairobi,KE,Nairobi,-1.2833,36.8167,Urban Nightscape,Nature Retreat,3,3,1,1,rules,34.8,2025,English|Swahili,0,4397073,11560,6832,4802,7475,2026
+Namib Desert,NA,Swakopmund,-22.6784,14.5266,Adventure Tourism,Nature Retreat,1,1,1,1,rules,41.3,2025,English|Afrikaans,0,53009,11334,8374,7261,10011,2026
+Napa Valley,US,Napa,38.2971,-122.2855,Luxury Escape,Gastronomy,1,2,2,3,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,80434,4304,8549,10692,13548,2024
+Naples,IT,Naples,40.8522,14.2681,Gastronomy,Cultural Immersion,2,2,1,1,Rae 2024 (solo by rule),72.9,2025,Italian,0,909048,6768,1631,1214,9885,2024
+Nashville,US,Nashville,36.1659,-86.7844,Urban Nightscape,Cultural Immersion,3,3,1,1,rules,100.0,2025,English|Spanish,0,689447,1520,6717,9191,15695,2026
+New Caledonia,NC,Nouméa,-22.2741,166.4488,Luxury Escape,Nature Retreat,1,2,3,3,rules,115.1,2021,French,0,93060,14294,16578,15551,7255,2026
+New Orleans,US,New Orleans,29.9547,-90.0751,Urban Nightscape,Gastronomy,3,2,1,1,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,362701,2190,7426,9909,16226,2024
+New York City,US,New York City,40.7143,-74.006,Cultural Immersion,Urban Nightscape,3,2,1,1,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,8804190,310,5550,8036,15332,2024
+Nice,FR,Nice,43.7031,7.2661,Luxury Escape,Gastronomy,1,2,3,2,rules,82.8,2025,French,0,342669,6111,1039,1777,10442,2026
+Nova Scotia,CA,Halifax,44.6427,-63.5769,Nature Retreat,Gastronomy,2,2,3,3,rules,90.2,2025,English|French,0,471559,650,4604,7092,14753,2026
+Oaxaca,MX,Oaxaca,17.0602,-96.7254,Gastronomy,Cultural Immersion,2,2,2,1,rules,58.8,2025,Spanish,0,255029,3723,8955,11443,16956,2026
+Okavango Delta,BW,Maun,-19.9833,23.4167,Nature Retreat,Luxury Escape,2,2,2,3,rules,39.3,2025,English,0,85350,11841,8279,6834,9076,2026
+Okinawa,JP,Naha,26.213,127.6785,Wellness,Nature Retreat,2,2,1,2,rules,69.0,2025,Japanese,0,317625,12152,10005,8811,3748,2026
+Osaka,JP,Osaka,34.6938,135.5011,Gastronomy,Urban Nightscape,2,3,1,1,rules,69.0,2025,Japanese,0,2753862,11032,9516,8742,4938,2026
+Oslo,NO,Oslo,59.9127,10.7461,Nature Retreat,Cultural Immersion,2,2,3,2,rules,96.2,2025,Norwegian,0,1082575,5615,1169,2413,10057,2026
+Pai,TH,Pai,19.3617,98.4397,Wellness,Nature Retreat,2,2,1,2,rules,32.3,2025,Thai,0,2284,13066,8929,6927,2091,2026
+Palawan,PH,Puerto Princesa,9.7392,118.7353,Nature Retreat,Wellness,1,3,2,2,Rae 2024 (solo by rule),35.7,2025,Tagalog|English,0,222673,14137,11077,9294,1877,2024
+Palm Springs,US,Palm Springs,33.8303,-116.5453,Luxury Escape,Wellness,2,2,1,3,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,47371,4045,8673,10941,14251,2024
+Panama City,PA,Panama City,8.9936,-79.5197,Urban Nightscape,Cultural Immersion,3,3,1,1,rules,49.7,2025,Spanish,0,408168,3803,8470,10836,18799,2026
+Paraty,BR,Paraty,-23.2178,-44.7131,Cultural Immersion,Nature Retreat,2,1,1,1,rules,46.2,2025,Portuguese,0,40000,7776,9359,10412,15857,2026
+Paris,FR,Paris,48.8534,2.3488,Gastronomy,Luxury Escape,1,3,2,2,Rae 2024 (solo by rule),82.8,2025,French,0,2138551,5527,353,2224,10741,2024
+Patagonia,AR,El Calafate,-50.3407,-72.2768,Nature Retreat,Adventure Tourism,2,1,1,1,Rae 2024 (solo by rule),45.3,2021,Spanish,0,22844,10309,13184,14104,14558,2024
+Penang,MY,George Town,5.4112,100.3354,Gastronomy,Cultural Immersion,2,1,1,1,rules,33.4,2025,Malay|English,0,158336,14631,10277,8076,606,2026
+Perth,AU,Perth,-31.9522,115.8614,Nature Retreat,Wellness,2,2,2,3,rules,94.8,2025,English,0,2384371,18708,14501,12062,3910,2026
+Petra,JO,Wadi Musa,30.321,35.4789,Cultural Immersion,Adventure Tourism,3,1,1,1,rules,44.8,2025,Arabic,0,14000,8989,3766,1360,7878,2026
+Phnom Penh,KH,Phnom Penh,11.5625,104.916,Cultural Immersion,Gastronomy,3,1,1,1,rules,36.7,2025,Khmer,0,1573544,14004,10039,8011,1139,2026
+Phuket,TH,Phuket,7.8906,98.3981,Luxury Escape,Adventure Tourism,1,2,2,1,Rae 2024 (solo by rule),32.3,2025,Thai,0,79308,14324,9928,7733,954,2024
+Pokhara,NP,Pokhara,28.2669,83.9685,Adventure Tourism,Nature Retreat,2,2,1,1,Rae 2024 (solo by rule),25.9,2025,Nepali,0,600051,11753,7219,5156,3671,2024
+Porto,FR,Porto,44.8412,-0.5805,Cultural Immersion,Gastronomy,1,3,1,1,Rae 2024 (solo by rule),82.8,2025,French,0,265328,5494,737,2402,11041,2024
+Prague,CZ,Prague,50.088,14.4208,Cultural Immersion,Urban Nightscape,2,3,1,1,rules,67.0,2025,Czech,0,1165581,6262,1055,1479,9861,2026
+Provence,FR,Avignon,43.9483,4.8089,Gastronomy,Nature Retreat,1,2,2,2,rules,82.8,2025,French,0,89769,5924,924,1975,10635,2026
+Puerto Vallarta,MX,Puerto Vallarta,20.617,-105.2302,Luxury Escape,Urban Nightscape,2,3,2,2,rules,58.8,2025,Spanish,0,224166,4002,9198,11658,16004,2026
+Punta Cana,DO,Punta Cana,18.5818,-68.4043,Luxury Escape,Wellness,2,3,2,2,rules,38.4,2025,Spanish,0,100023,2656,6883,9232,17646,2026
+Quebec City,CA,Québec,46.8123,-71.2145,Cultural Immersion,Gastronomy,2,2,3,1,rules,90.2,2025,French|English,0,531902,495,4970,7442,14638,2026
+Queenstown,NZ,Queenstown,-45.0302,168.6627,Adventure Tourism,Luxury Escape,2,1,2,2,Rae 2024 (solo by rule),89.8,2025,English|Maori,0,10442,15319,18939,16770,8164,2024
+Quito,EC,Quito,-0.2298,-78.525,Cultural Immersion,Nature Retreat,3,1,1,1,rules,44.2,2025,Spanish,0,2781641,4796,9205,11459,19708,2026
+Raja Ampat,ID,Sorong,-0.8796,131.261,Nature Retreat,Adventure Tourism,2,1,1,1,rules,30.7,2025,Indonesian,0,219958,14894,12815,11115,3042,2026
+Reykjavik,IS,Reykjavik,64.1355,-21.8954,Adventure Tourism,Urban Nightscape,1,3,1,1,Rae 2024 (solo by rule),129.7,2025,Icelandic,0,118918,3912,1878,4084,11514,2024
+Riga,LV,Riga,56.946,24.1059,Cultural Immersion,Urban Nightscape,3,3,1,1,rules,62.4,2025,Latvian,0,742572,6457,1698,1774,9269,2026
+Rio de Janeiro,BR,Rio de Janeiro,-22.9064,-43.1822,Urban Nightscape,Adventure Tourism,2,3,1,1,Rae 2024 (solo by rule),46.2,2025,Portuguese,0,6747815,7800,9260,10276,15739,2024
+Rishikesh,IN,Rishikesh,30.1078,78.2926,Wellness,Adventure Tourism,3,2,1,1,Rae 2024 (solo by rule),22.7,2025,Hindi|English,0,66390,11366,6690,4577,4192,2024
+Rome,IT,Rome,41.8919,12.5113,Cultural Immersion,Gastronomy,1,3,2,1,Rae 2024 (solo by rule),72.9,2025,Italian,0,2318895,6583,1449,1350,10029,2024
+Rotorua,NZ,Rotorua,-38.1387,176.2452,Adventure Tourism,Nature Retreat,3,2,1,2,Rae 2024 (solo by rule),89.8,2025,English|Maori,0,65901,14439,18510,17229,8562,2024
+Saint Lucia,LC,Castries,13.9957,-61.0061,Luxury Escape,Nature Retreat,2,2,3,3,rules,59.1,2025,English,0,20000,3298,6772,8967,17638,2026
+Saint-Tropez,FR,Saint-Tropez,43.2676,6.6405,Luxury Escape,Urban Nightscape,1,2,3,2,Rae 2024 (solo by rule),82.8,2025,French,0,5939,6090,1056,1827,10497,2024
+Salar de Uyuni,BO,Uyuni,-20.4597,-66.825,Nature Retreat,Adventure Tourism,2,1,1,3,rules,39.1,2025,Spanish|Quechua,1,10293,6999,10259,11942,17669,2026
+Salta,AR,Salta,-24.8065,-65.42,Cultural Immersion,Gastronomy,3,1,1,1,rules,45.3,2021,Spanish,0,520683,7491,10575,12126,17171,2026
+Salvador,BR,Salvador,-12.9756,-38.491,Cultural Immersion,Urban Nightscape,3,3,1,1,rules,46.2,2025,Portuguese,0,2711840,6992,8050,9144,15688,2026
+Salzburg,AT,Salzburg,47.7994,13.044,Nature Retreat,Cultural Immersion,2,1,1,2,Rae 2024 (solo by rule),84.8,2025,German,0,157245,6293,1052,1437,9966,2024
+Samoa,WS,Apia,-13.8333,-171.7667,Wellness,Nature Retreat,2,2,1,2,rules,67.6,2025,Samoan,0,40407,11916,15758,16375,9423,2026
+San Cristóbal de las Casas,MX,San Cristóbal de las Casas,16.7301,-92.6382,Cultural Immersion,Nature Retreat,3,2,2,1,rules,58.8,2025,Spanish,0,215874,3514,8709,11193,17299,2026
+San Diego,US,San Diego,32.7157,-117.1647,Wellness,Nature Retreat,2,2,1,3,rules,100.0,2025,English|Spanish,0,1404452,4154,8808,11078,14272,2026
+San Francisco,US,San Francisco,37.7749,-122.4194,Cultural Immersion,Gastronomy,3,2,3,1,rules,100.0,2025,English|Spanish,0,827526,4338,8604,10750,13568,2026
+San Juan,PR,San Juan,18.4663,-66.1057,Cultural Immersion,Wellness,3,2,2,1,rules,89.7,2021,Spanish|English,0,418140,2698,6735,9057,17558,2026
+San Sebastián,ES,San Sebastián,43.3128,-1.975,Gastronomy,Nature Retreat,2,2,2,2,rules,68.7,2025,Spanish,0,185357,5461,914,2523,11185,2026
+Santa Barbara,US,Santa Barbara,34.4208,-119.6982,Luxury Escape,Wellness,2,1,3,3,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,91842,4274,8782,11002,13972,2024
+Santa Fe,US,Santa Fe,35.687,-105.9378,Wellness,Cultural Immersion,3,2,1,1,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,87505,3084,7924,10291,14857,2024
+Santiago,CL,Santiago,-33.4569,-70.6483,Urban Nightscape,Gastronomy,3,3,1,1,rules,51.2,2025,Spanish,0,4837295,8431,11652,13097,16403,2026
+Santorini,GR,Firá,36.4211,25.4309,Luxury Escape,Wellness,1,2,3,2,Rae 2024 (solo by rule),65.5,2025,Greek,0,2376,7842,2639,611,8895,2024
+São Paulo,BR,São Paulo,-23.5475,-46.6361,Urban Nightscape,Gastronomy,3,2,1,1,Rae 2024 (solo by rule),46.2,2025,Portuguese,0,12400232,7745,9479,10580,16003,2024
+Sapa,VN,Sa Pa,22.3402,103.8441,Adventure Tourism,Nature Retreat,2,1,1,1,rules,28.9,2025,Vietnamese,0,10554,12801,9016,7179,2332,2026
+Sarajevo,BA,Sarajevo,43.8486,18.3564,Cultural Immersion,Gastronomy,3,1,1,1,rules,44.3,2025,Bosnian,0,696731,6871,1637,897,9552,2026
+Sardinia,IT,Cagliari,39.2305,9.1192,Nature Retreat,Luxury Escape,2,2,2,3,rules,72.9,2025,Italian,0,149257,6491,1550,1678,10331,2026
+Seattle,US,Seattle,47.6062,-122.3321,Gastronomy,Nature Retreat,2,2,3,3,rules,100.0,2025,English|Spanish,0,780995,4003,7689,9729,12966,2026
+Sedona,US,Sedona,34.8697,-111.761,Wellness,Adventure Tourism,1,3,1,1,Rae 2024 (solo by rule),100.0,2025,English|Spanish,0,10388,3601,8322,10638,14533,2024
+Seoul,KR,Seoul,37.566,126.9784,Urban Nightscape,Gastronomy,3,3,1,1,rules,61.9,2025,Korean,0,10349312,10942,8875,7953,4662,2026
+Serengeti,TZ,Arusha,-3.3667,36.6833,Nature Retreat,Adventure Tourism,2,1,1,1,rules,26.0,2025,Swahili|English,0,617631,11708,7035,5029,7499,2026
+Seville,ES,Sevilla,37.3828,-5.9732,Cultural Immersion,Gastronomy,1,1,1,1,Rae 2024 (solo by rule),68.7,2025,Spanish,0,686741,5441,1625,2998,11662,2024
+Seychelles,SC,Victoria,-4.62,55.455,Luxury Escape,Nature Retreat,1,2,3,3,rules,57.4,2025,English|French,0,22881,13285,8166,5779,5433,2026
+Shanghai,CN,Shanghai,31.2222,121.4581,Urban Nightscape,Cultural Immersion,3,2,1,1,Rae 2024 (solo by rule),48.1,2025,Chinese,0,24874500,11734,9216,7989,3794,2024
+Siargao,PH,"General Luna, Siargao",9.7836,126.1578,Adventure Tourism,Wellness,2,2,1,1,rules,35.7,2025,Tagalog|English,0,20000,13959,11507,9902,2623,2026
+Sicily,IT,Palermo,38.1166,13.3636,Gastronomy,Cultural Immersion,1,2,2,1,rules,72.9,2025,Italian,0,648260,6869,1836,1361,9969,2026
+Siem Reap,KH,Siem Reap,13.3618,103.8606,Cultural Immersion,Adventure Tourism,3,1,1,1,Rae 2024 (solo by rule),36.7,2025,Khmer,0,139458,13796,9810,7795,1334,2024
+Singapore,SG,Singapore,1.2897,103.8501,Gastronomy,Urban Nightscape,3,2,1,1,Rae 2024 (solo by rule),78.3,2025,English|Chinese,0,5638700,15133,10878,8672,18,2024
+Sofia,BG,Sofia,42.6975,23.3241,Cultural Immersion,Urban Nightscape,3,3,1,1,rules,46.7,2025,Bulgarian,0,1152556,7275,2035,476,9143,2026
+Split,HR,Split,43.5089,16.4392,Cultural Immersion,Urban Nightscape,3,3,1,1,rules,58.8,2025,Croatian,0,149830,6761,1542,1040,9706,2026
+Stockholm,SE,Stockholm,59.3294,18.0687,Cultural Immersion,Nature Retreat,3,2,3,2,rules,90.5,2025,Swedish,0,1515017,6021,1452,2140,9646,2026
+Sydney,AU,Sydney,-33.8678,151.2073,Urban Nightscape,Nature Retreat,3,3,1,2,rules,94.8,2025,English,0,5638830,16244,17015,14970,6293,2026
+Taghazout,MA,Agadir,30.4202,-9.5982,Adventure Tourism,Wellness,2,3,1,1,Rae 2024 (solo by rule),42.3,2025,Arabic|French,0,698310,5532,2459,3627,12170,2024
+Taipei,TW,Taipei,25.0531,121.5264,Gastronomy,Urban Nightscape,3,2,1,1,Rae 2024 (solo by rule),,,Chinese,0,7871900,12409,9801,8421,3237,2024
+Tallinn,EE,Tallinn,59.437,24.7535,Cultural Immersion,Gastronomy,3,2,2,1,rules,75.9,2025,Estonian,0,394024,6354,1804,2038,9271,2026
+Tamarindo,CR,Tamarindo,10.2991,-85.8411,Wellness,Adventure Tourism,2,3,1,1,Rae 2024 (solo by rule),62.5,2025,Spanish,0,6375,3846,8795,11224,18322,2024
+Tasmania,AU,Hobart,-42.8794,147.3294,Nature Retreat,Gastronomy,2,2,3,3,rules,94.8,2025,English,0,254930,16905,17425,15058,6549,2026
+Tbilisi,GE,Tbilisi,41.6914,44.8341,Gastronomy,Cultural Immersion,2,1,1,1,rules,39.7,2025,Georgian,0,1049498,8675,3564,1339,7396,2026
+Tenerife,ES,Santa Cruz de Tenerife,28.4682,-16.2546,Nature Retreat,Adventure Tourism,2,2,1,2,rules,68.7,2025,Spanish,0,211359,5103,2876,4292,12849,2026
+Tofino,CA,Tofino,49.1531,-125.9074,Adventure Tourism,Wellness,2,2,1,1,rules,90.2,2025,English|French,1,2516,4229,7692,9658,12651,2026
+Tokyo,JP,Tokyo,35.6895,139.6917,Urban Nightscape,Cultural Immersion,2,3,1,1,Rae 2024 (solo by rule),69.0,2025,Japanese,0,9733276,10792,9574,8941,5302,2024
+Toronto,CA,Toronto,43.7064,-79.3986,Urban Nightscape,Cultural Immersion,3,3,1,1,rules,90.2,2025,English|French,0,2794356,698,5691,8156,14992,2026
+Tromsø,NO,Tromsø,69.6489,18.9551,Adventure Tourism,Nature Retreat,1,2,1,2,rules,96.2,2025,Norwegian,0,41915,5649,2259,3206,9674,2026
+Tulum,MX,Tulum,20.2117,-87.4633,Wellness,Nature Retreat,1,3,2,2,Rae 2024 (solo by rule),58.8,2025,Spanish,0,18233,2906,8061,10541,17311,2024
+Tunis,TN,Tunis,36.819,10.1658,Cultural Immersion,Gastronomy,3,1,1,1,rules,32.7,2025,Arabic|French,0,693210,6712,1832,1676,10257,2026
+Tuscany,IT,Florence,43.7792,11.2463,Luxury Escape,Nature Retreat,1,2,3,3,Rae 2024 (solo by rule),72.9,2025,Italian,0,367150,6388,1222,1458,10123,2024
+Udaipur,IN,Udaipur,24.5858,73.7135,Luxury Escape,Cultural Immersion,1,2,3,1,rules,22.7,2025,Hindi|English,0,451100,11737,6818,4527,4153,2026
+Ulaanbaatar,MN,Ulaanbaatar,47.9077,106.8832,Adventure Tourism,Cultural Immersion,2,1,1,1,rules,33.3,2025,Mongolian,0,844818,9975,6990,5962,5183,2026
+Uluru,AU,Yulara,-25.2406,130.9889,Nature Retreat,Cultural Immersion,2,2,3,3,rules,94.8,2025,English,1,2244,17246,15006,12807,4147,2026
+Valencia,ES,Valencia,39.4739,-0.3797,Gastronomy,Cultural Immersion,2,3,1,1,Rae 2024 (solo by rule),68.7,2025,Spanish|Catalan,0,824340,5767,1334,2464,11137,2024
+Valparaíso,CL,Valparaíso,-33.036,-71.6296,Cultural Immersion,Urban Nightscape,2,3,1,1,rules,51.2,2025,Spanish,0,282448,8385,11670,13148,16464,2026
+Vancouver,CA,Vancouver,49.2497,-123.1193,Nature Retreat,Adventure Tourism,3,1,2,3,Rae 2024 (solo by rule),90.2,2025,English|French,0,662248,4028,7571,9580,12812,2024
+Vanuatu,VU,Port Vila,-17.7365,168.3137,Adventure Tourism,Nature Retreat,2,2,1,2,rules,101.6,2025,Bislama|French,0,35901,13828,16136,15370,7349,2026
+Varanasi,IN,Varanasi,25.3167,83.0104,Cultural Immersion,Wellness,3,2,1,1,rules,22.7,2025,Hindi|English,0,1164404,12031,7395,5253,3486,2026
+Venice,IT,Venice,45.4371,12.3326,Cultural Immersion,Luxury Escape,1,3,2,1,Rae 2024 (solo by rule),72.9,2025,Italian,0,51298,6372,1155,1403,10029,2024
+Victoria Falls,ZM,Livingstone,-17.8419,25.8543,Adventure Tourism,Nature Retreat,2,1,1,1,rules,33.4,2025,English,0,178361,11886,8121,6580,8800,2026
+Vienna,AT,Vienna,48.2085,16.3721,Cultural Immersion,Gastronomy,2,2,2,1,rules,84.8,2025,German,0,1691468,6487,1257,1243,9718,2026
+Wadi Rum,JO,Aqaba,29.5267,35.0078,Adventure Tourism,Nature Retreat,2,1,1,1,rules,44.8,2025,Arabic,0,95048,9018,3804,1423,7907,2026
+Washington DC,US,Washington,38.8951,-77.0364,Cultural Immersion,Urban Nightscape,3,3,2,1,rules,100.0,2025,English|Spanish,0,689545,638,5878,8364,15537,2026
+Wellington,NZ,Wellington,-41.2866,174.7756,Gastronomy,Cultural Immersion,2,2,3,1,rules,89.8,2025,English|Maori,0,381900,14705,18826,17194,8519,2026
+Whistler,CA,Whistler,50.1182,-122.954,Adventure Tourism,Nature Retreat,2,1,1,2,Rae 2024 (solo by rule),90.2,2025,English|French,0,8713,4002,7485,9485,12764,2024
+Whitsundays,AU,Airlie Beach,-20.2675,148.7147,Luxury Escape,Adventure Tourism,2,2,3,3,rules,94.8,2025,English,1,1312,15572,15634,13954,5431,2026
+Xi'an,CN,Xi'an,34.2583,108.9286,Cultural Immersion,Gastronomy,3,1,1,1,rules,48.1,2025,Chinese,0,9600000,11495,8269,6837,3693,2026
+Yellowstone,US,West Yellowstone,44.6621,-111.1041,Nature Retreat,Adventure Tourism,2,2,2,3,rules,100.0,2025,English|Spanish,1,1339,3211,7430,9656,13833,2026
+Yogyakarta,ID,Yogyakarta,-7.8014,110.3647,Cultural Immersion,Gastronomy,3,1,1,1,rules,30.7,2025,Indonesian,0,375699,16169,12120,9886,1240,2026
+Yosemite,US,Mariposa,37.4849,-119.9663,Nature Retreat,Adventure Tourism,2,2,2,3,rules,100.0,2025,English|Spanish,0,2173,4152,8512,10698,13768,2026
+Zanzibar,TZ,Zanzibar,-6.1639,39.1979,Luxury Escape,Cultural Immersion,1,2,3,1,rules,26.0,2025,Swahili|English,0,709809,12124,7435,5381,7241,2026
+Zermatt,CH,Zermatt,46.02,7.7486,Adventure Tourism,Luxury Escape,2,1,3,2,Rae 2024 (solo by rule),128.2,2025,German|French,0,6629,6027,853,1764,10380,2024
+Zion,US,"Springdale, Utah",37.1889,-112.9986,Adventure Tourism,Nature Retreat,2,2,1,3,rules,100.0,2025,English|Spanish,1,600,3597,8182,10463,14282,2026
