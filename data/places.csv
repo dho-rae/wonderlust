@@ -1,301 +1,301 @@
-destination,located_at,country_code,lat,lon,added
-Abu Dhabi,Abu Dhabi,AE,24.4512,54.397,2026
-Accra,Accra,GH,5.556,-0.1969,2026
-Addis Ababa,Addis Ababa,ET,9.025,38.7469,2026
-Alaska,Anchorage,US,61.2181,-149.9003,2026
-Albanian Riviera,Sarandë,AL,39.8753,20.0048,2026
-Algarve,Faro,PT,37.0187,-7.9272,2024
-Amalfi Coast,Amalfi,IT,40.6349,14.6024,2026
-Amazon (Brazil),Manaus,BR,-3.1019,-60.025,2026
-Amazon (Peru),Iquitos,PE,-3.7481,-73.2529,2026
-Amsterdam,Amsterdam,NL,52.374,4.8897,2024
-Antalya,Antalya,TR,36.9081,30.6956,2026
-Antigua Guatemala,Antigua Guatemala,GT,14.5564,-90.7332,2026
-Arequipa,Arequipa,PE,-16.399,-71.5375,2026
-Aspen,Aspen,US,39.1911,-106.8175,2024
-Atacama Desert,San Pedro de Atacama,CL,-22.9111,-68.2011,2026
-Athens,Athens,GR,37.9838,23.7278,2026
-Auckland,Auckland,NZ,-36.8485,174.7635,2026
-Austin,Austin,US,30.2672,-97.7431,2026
-Azores,Ponta Delgada,PT,37.7395,-25.6687,2026
-Bahamas,Nassau,BS,25.0582,-77.3431,2026
-Bali,Denpasar,ID,-8.65,115.2167,2024
-Banff,Banff,CA,51.1762,-115.5698,2024
-Bangkok,Bangkok,TH,13.754,100.5014,2024
-Barbados,Bridgetown,BB,13.1073,-59.6202,2026
-Barcelona,Barcelona,ES,41.3888,2.159,2024
-Bariloche,San Carlos de Bariloche,AR,-41.1456,-71.3082,2026
-Beijing,Beijing,CN,39.9075,116.3972,2026
-Beirut,Beirut,LB,33.8933,35.5016,2026
-Belize,San Pedro,BZ,17.916,-87.9659,2026
-Bergen,Bergen,NO,60.393,5.3242,2024
-Berlin,Berlin,DE,52.5244,13.4105,2024
-Bhutan,Paro,BT,27.4305,89.4133,2026
-Big Sur,Monterey,US,36.6002,-121.8947,2026
-Bocas del Toro,Bocas del Toro,PA,9.3403,-82.242,2026
-Bogotá,Bogotá,CO,4.6097,-74.0817,2026
-Bologna,Bologna,IT,44.4938,11.3387,2026
-Bora Bora,Papeete,PF,-17.5347,-149.5684,2024
-Boracay,"Balabag, Boracay",PH,11.9674,121.9248,2026
-Bordeaux,Bordeaux,FR,44.8412,-0.5805,2026
-Borneo,Kota Kinabalu,MY,5.9749,116.0724,2024
-Brașov,Brașov,RO,45.6486,25.6061,2026
-Bruges,Brugge,BE,51.2089,3.2242,2024
-Budapest,Budapest,HU,47.4984,19.0404,2024
-Budva,Budva,ME,42.2872,18.8392,2024
-Buenos Aires,Buenos Aires,AR,-34.6131,-58.3772,2024
-Busan,Busan,KR,35.1017,129.03,2026
-Byron Bay,Byron Bay,AU,-28.6499,153.6125,2024
-Cabo San Lucas,Cabo San Lucas,MX,22.8909,-109.9124,2026
-Cairo,Cairo,EG,30.0626,31.2497,2026
-Cancun,Cancun,MX,21.1743,-86.8466,2024
-Cape Town,Cape Town,ZA,-33.9258,18.4232,2024
-Cape Verde,Espargos,CV,16.7552,-22.9446,2026
-Cappadocia,Göreme,TR,38.6428,34.8289,2026
-Capri,Capri,IT,40.5507,14.2426,2024
-Cartagena,Cartagena,CO,10.3982,-75.4933,2026
-Cebu,Cebu City,PH,10.3167,123.8907,2026
-Chamonix,Chamonix-Mont-Blanc,FR,45.9237,6.8693,2026
-Charleston,Charleston,US,32.7763,-79.9327,2026
-Chefchaouen,Chefchaouen,MA,35.1688,-5.2636,2026
-Chengdu,Chengdu,CN,30.6667,104.0667,2026
-Chiang Mai,Chiang Mai,TH,18.7904,98.9847,2024
-Chicago,Chicago,US,41.85,-87.65,2026
-Cinque Terre,Monterosso al Mare,IT,44.1467,9.6549,2026
-Colombo,Colombo,LK,6.9355,79.8487,2026
-Cook Islands,Avarua,CK,-21.2075,-159.7755,2026
-Copenhagen,Copenhagen,DK,55.6759,12.5655,2026
-Cornwall,"St Ives, Cornwall",GB,50.2083,-5.4908,2026
-Corsica,Ajaccio,FR,41.9189,8.7381,2026
-Crete,Chania,GR,35.5112,24.0292,2026
-Curaçao,Willemstad,CW,12.1225,-68.8864,2026
-Cusco,Cusco,PE,-13.5319,-71.967,2024
-Da Nang,Da Nang,VN,16.0678,108.2208,2024
-Dahab,Dahab,EG,28.4821,34.495,2026
-Dakar,Dakar,SN,14.6937,-17.4441,2026
-Darjeeling,Darjeeling,IN,27.0333,88.2667,2026
-Djerba,Houmt Souk,TN,33.8758,10.8575,2026
-Doha,Doha,QA,25.2855,51.531,2026
-Dolomites,Cortina d'Ampezzo,IT,46.5369,12.139,2024
-Dubai,Dubai,AE,25.0772,55.3093,2024
-Dublin,Dublin,IE,53.3331,-6.2489,2024
-Dubrovnik,Dubrovnik,HR,42.6412,18.1091,2024
-Easter Island,Hanga Roa,CL,-27.1525,-109.4244,2026
-Edinburgh,Edinburgh,GB,55.9521,-3.1965,2024
-Ella,Ella,LK,6.8756,81.0463,2026
-Essaouira,Essaouira,MA,31.5125,-9.77,2026
-Faroe Islands,Tórshavn,FO,62.0097,-6.7716,2026
-Fes,Fes,MA,34.0331,-5.0003,2026
-Fiji,Nadi,FJ,-17.8031,177.4162,2026
-Florianópolis,Florianópolis,BR,-27.5967,-48.5492,2026
-Galápagos,Puerto Ayora,EC,-0.7402,-90.3138,2026
-Galle,Galle,LK,6.0461,80.2103,2026
-Galway,Galway,IE,53.2724,-9.051,2026
-Garden Route,Knysna,ZA,-34.0363,23.0471,2026
-Goa,Panaji,IN,15.4957,73.8262,2024
-Gran Canaria,Las Palmas de Gran Canaria,ES,28.1018,-15.4157,2024
-Granada,Granada,ES,37.1882,-3.6067,2024
-Grand Canyon,Flagstaff,US,35.1981,-111.6513,2026
-Great Barrier Reef,Cairns,AU,-16.9237,145.7661,2026
-Guanajuato,Guanajuato,MX,21.0186,-101.2591,2026
-Guilin,Guilin,CN,25.2802,110.2964,2026
-Ha Long Bay,Ha Long,VN,20.9505,107.0734,2026
-Hanoi,Hanoi,VN,21.0245,105.8412,2024
-Havana,Havana,CU,23.133,-82.383,2026
-Hiroshima,Hiroshima,JP,34.4,132.45,2026
-Ho Chi Minh,Ho Chi Minh City,VN,10.823,106.6296,2024
-Hoi An,Hoi An,VN,15.8794,108.335,2024
-Hokkaido,Sapporo,JP,43.0667,141.35,2026
-Hong Kong,Hong Kong,HK,22.2783,114.1747,2024
-Honolulu,Honolulu,US,21.3069,-157.8583,2024
-Hualien,Hualien City,TW,23.9769,121.6044,2026
-Hunza Valley,Karimabad,PK,36.3269,74.6614,2026
-Ibiza,Ibiza,ES,38.9088,1.433,2024
-Iguazú Falls,Puerto Iguazú,AR,-25.5991,-54.5735,2026
-Interlaken,Interlaken,CH,46.6839,7.8664,2026
-Isle of Skye,Portree,GB,57.4129,-6.1942,2026
-Istanbul,Istanbul,TR,41.0138,28.9497,2024
-Jaipur,Jaipur,IN,26.9196,75.7878,2026
-Jamaica,Montego Bay,JM,18.4712,-77.9188,2026
-Jasper,Jasper,CA,52.8795,-118.0804,2026
-Jeju,Jeju City,KR,33.5097,126.5219,2026
-Kampot,Kampot,KH,10.6104,104.1814,2026
-Kandy,Kandy,LK,7.2906,80.6336,2026
-Kathmandu,Kathmandu,NP,27.7017,85.3206,2026
-Kerala,Kochi,IN,9.9399,76.2602,2026
-Key West,Key West,US,24.5552,-81.7816,2026
-Kigali,Kigali,RW,-1.95,30.0588,2026
-Kilimanjaro,Moshi,TZ,-3.35,37.3333,2026
-Koh Samui,Ko Samui,TH,9.5357,99.9357,2024
-Komodo,Labuan Bajo,ID,-8.4964,119.8877,2026
-Kotor,Kotor,ME,42.4207,18.7682,2026
-Krabi,Krabi,TH,8.0726,98.9105,2026
-Kraków,Kraków,PL,50.0614,19.9366,2026
-Kruger,Mbombela,ZA,-25.4751,30.9693,2026
-Kuala Lumpur,Kuala Lumpur,MY,3.1412,101.6865,2026
-Kyoto,Kyoto,JP,35.0211,135.7538,2024
-La Paz,La Paz,BO,-16.5,-68.15,2026
-Ladakh,Leh,IN,34.165,77.584,2026
-Lagos,Lagos,NG,6.4541,3.3947,2026
-Lake Atitlán,Panajachel,GT,14.7418,-91.1568,2026
-Lake Bled,Bled,SI,46.3686,14.1165,2026
-Lake Como,Como,IT,45.8082,9.0832,2024
-Lake District,Keswick,GB,54.5995,-3.1326,2026
-Lake Ohrid,Ohrid,MK,41.117,20.8017,2026
-Lamu,Lamu,KE,-2.2717,40.902,2026
-Langkawi,Kuah,MY,6.3265,99.8432,2026
-Lapland,Rovaniemi,FI,66.499,25.6887,2026
-Las Vegas,Las Vegas,US,36.175,-115.1372,2024
-Lima,Lima,PE,-12.0432,-77.0282,2026
-Lisbon,Lisbon,PT,38.7251,-9.1498,2024
-Livigno,Livigno,IT,46.5363,10.1335,2024
-Ljubljana,Ljubljana,SI,46.0511,14.5051,2026
-Lofoten,Svolvær,NO,68.2342,14.5683,2026
-Lombok,Mataram,ID,-8.5833,116.1167,2026
-London,London,GB,51.5085,-0.1257,2024
-Los Angeles,Los Angeles,US,34.0522,-118.2437,2026
-Luang Prabang,Luang Prabang,LA,19.8933,102.1525,2026
-Luxor,Luxor,EG,25.6989,32.6421,2026
-Lyon,Lyon,FR,45.7491,4.8479,2026
-Maasai Mara,Narok,KE,-1.0808,35.8711,2026
-Macau,Macau,MO,22.2006,113.5461,2026
-Madagascar,Antananarivo,MG,-18.9137,47.5361,2026
-Madeira,Funchal,PT,32.6657,-16.9255,2026
-Madrid,Madrid,ES,40.4165,-3.7026,2026
-Malacca,Malacca,MY,2.196,102.2405,2026
-Maldives,Malé,MV,4.1752,73.5092,2026
-Mallorca,Palma,ES,39.5694,2.6502,2026
-Malta,Valletta,MT,35.8997,14.5148,2026
-Manila,Manila,PH,14.6042,120.9822,2024
-Marrakech,Marrakesh,MA,31.6342,-7.9999,2024
-Maui,Kahului,US,20.8893,-156.4729,2026
-Mauritius,Port Louis,MU,-20.1619,57.4989,2026
-Medellín,Medellín,CO,6.245,-75.5715,2024
-Melbourne,Melbourne,AU,-37.814,144.9633,2026
-Mendoza,Mendoza,AR,-32.8895,-68.8458,2026
-Mérida,Mérida,MX,20.967,-89.6232,2026
-Mexico City,Mexico City,MX,19.4285,-99.1277,2024
-Miami,Miami,US,25.7743,-80.1937,2024
-Monte Carlo,Monte-Carlo,MC,43.7398,7.4273,2024
-Monteverde,"Santa Elena, Monteverde",CR,10.3175,-84.8253,2026
-Montevideo,Montevideo,UY,-34.9033,-56.1882,2026
-Montreal,Montreal,CA,45.5088,-73.5878,2026
-Mumbai,Mumbai,IN,19.0728,72.8826,2026
-Munich,Munich,DE,48.1374,11.5755,2026
-Muscat,Muscat,OM,23.5841,58.4078,2026
-Mykonos,Mykonos,GR,37.4453,25.3287,2026
-Nairobi,Nairobi,KE,-1.2833,36.8167,2026
-Namib Desert,Swakopmund,NA,-22.6784,14.5266,2026
-Napa Valley,Napa,US,38.2971,-122.2855,2024
-Naples,Naples,IT,40.8522,14.2681,2024
-Nashville,Nashville,US,36.1659,-86.7844,2026
-New Caledonia,Nouméa,NC,-22.2741,166.4488,2026
-New Orleans,New Orleans,US,29.9547,-90.0751,2024
-New York City,New York City,US,40.7143,-74.006,2024
-Nice,Nice,FR,43.7031,7.2661,2026
-Nova Scotia,Halifax,CA,44.6427,-63.5769,2026
-Oaxaca,Oaxaca,MX,17.0602,-96.7254,2026
-Okavango Delta,Maun,BW,-19.9833,23.4167,2026
-Okinawa,Naha,JP,26.213,127.6785,2026
-Osaka,Osaka,JP,34.6938,135.5011,2026
-Oslo,Oslo,NO,59.9127,10.7461,2026
-Pai,Pai,TH,19.3617,98.4397,2026
-Palawan,Puerto Princesa,PH,9.7392,118.7353,2024
-Palm Springs,Palm Springs,US,33.8303,-116.5453,2024
-Panama City,Panama City,PA,8.9936,-79.5197,2026
-Paraty,Paraty,BR,-23.2178,-44.7131,2026
-Paris,Paris,FR,48.8534,2.3488,2024
-Patagonia,El Calafate,AR,-50.3407,-72.2768,2024
-Penang,George Town,MY,5.4112,100.3354,2026
-Perth,Perth,AU,-31.9522,115.8614,2026
-Petra,Wadi Musa,JO,30.321,35.4789,2026
-Phnom Penh,Phnom Penh,KH,11.5625,104.916,2026
-Phuket,Phuket,TH,7.8906,98.3981,2024
-Pokhara,Pokhara,NP,28.2669,83.9685,2024
-Porto,Porto,FR,44.8412,-0.5805,2024
-Prague,Prague,CZ,50.088,14.4208,2026
-Provence,Avignon,FR,43.9483,4.8089,2026
-Puerto Vallarta,Puerto Vallarta,MX,20.617,-105.2302,2026
-Punta Cana,Punta Cana,DO,18.5818,-68.4043,2026
-Quebec City,Québec,CA,46.8123,-71.2145,2026
-Queenstown,Queenstown,NZ,-45.0302,168.6627,2024
-Quito,Quito,EC,-0.2298,-78.525,2026
-Raja Ampat,Sorong,ID,-0.8796,131.261,2026
-Reykjavik,Reykjavik,IS,64.1355,-21.8954,2024
-Riga,Riga,LV,56.946,24.1059,2026
-Rio de Janeiro,Rio de Janeiro,BR,-22.9064,-43.1822,2024
-Rishikesh,Rishikesh,IN,30.1078,78.2926,2024
-Rome,Rome,IT,41.8919,12.5113,2024
-Rotorua,Rotorua,NZ,-38.1387,176.2452,2024
-Saint Lucia,Castries,LC,13.9957,-61.0061,2026
-Saint-Tropez,Saint-Tropez,FR,43.2676,6.6405,2024
-Salar de Uyuni,Uyuni,BO,-20.4597,-66.825,2026
-Salta,Salta,AR,-24.8065,-65.42,2026
-Salvador,Salvador,BR,-12.9756,-38.491,2026
-Salzburg,Salzburg,AT,47.7994,13.044,2024
-Samoa,Apia,WS,-13.8333,-171.7667,2026
-San Cristóbal de las Casas,San Cristóbal de las Casas,MX,16.7301,-92.6382,2026
-San Diego,San Diego,US,32.7157,-117.1647,2026
-San Francisco,San Francisco,US,37.7749,-122.4194,2026
-San Juan,San Juan,PR,18.4663,-66.1057,2026
-San Sebastián,San Sebastián,ES,43.3128,-1.975,2026
-Santa Barbara,Santa Barbara,US,34.4208,-119.6982,2024
-Santa Fe,Santa Fe,US,35.687,-105.9378,2024
-Santiago,Santiago,CL,-33.4569,-70.6483,2026
-Santorini,Firá,GR,36.4211,25.4309,2024
-São Paulo,São Paulo,BR,-23.5475,-46.6361,2024
-Sapa,Sa Pa,VN,22.3402,103.8441,2026
-Sarajevo,Sarajevo,BA,43.8486,18.3564,2026
-Sardinia,Cagliari,IT,39.2305,9.1192,2026
-Seattle,Seattle,US,47.6062,-122.3321,2026
-Sedona,Sedona,US,34.8697,-111.761,2024
-Seoul,Seoul,KR,37.566,126.9784,2026
-Serengeti,Arusha,TZ,-3.3667,36.6833,2026
-Seville,Sevilla,ES,37.3828,-5.9732,2024
-Seychelles,Victoria,SC,-4.62,55.455,2026
-Shanghai,Shanghai,CN,31.2222,121.4581,2024
-Siargao,"General Luna, Siargao",PH,9.7836,126.1578,2026
-Sicily,Palermo,IT,38.1166,13.3636,2026
-Siem Reap,Siem Reap,KH,13.3618,103.8606,2024
-Singapore,Singapore,SG,1.2897,103.8501,2024
-Sofia,Sofia,BG,42.6975,23.3241,2026
-Split,Split,HR,43.5089,16.4392,2026
-Stockholm,Stockholm,SE,59.3294,18.0687,2026
-Sydney,Sydney,AU,-33.8678,151.2073,2026
-Taghazout,Agadir,MA,30.4202,-9.5982,2024
-Taipei,Taipei,TW,25.0531,121.5264,2024
-Tallinn,Tallinn,EE,59.437,24.7535,2026
-Tamarindo,Tamarindo,CR,10.2991,-85.8411,2024
-Tasmania,Hobart,AU,-42.8794,147.3294,2026
-Tbilisi,Tbilisi,GE,41.6914,44.8341,2026
-Tenerife,Santa Cruz de Tenerife,ES,28.4682,-16.2546,2026
-Tofino,Tofino,CA,49.1531,-125.9074,2026
-Tokyo,Tokyo,JP,35.6895,139.6917,2024
-Toronto,Toronto,CA,43.7064,-79.3986,2026
-Tromsø,Tromsø,NO,69.6489,18.9551,2026
-Tulum,Tulum,MX,20.2117,-87.4633,2024
-Tunis,Tunis,TN,36.819,10.1658,2026
-Tuscany,Florence,IT,43.7792,11.2463,2024
-Udaipur,Udaipur,IN,24.5858,73.7135,2026
-Ulaanbaatar,Ulaanbaatar,MN,47.9077,106.8832,2026
-Uluru,Yulara,AU,-25.2406,130.9889,2026
-Valencia,Valencia,ES,39.4739,-0.3797,2024
-Valparaíso,Valparaíso,CL,-33.036,-71.6296,2026
-Vancouver,Vancouver,CA,49.2497,-123.1193,2024
-Vanuatu,Port Vila,VU,-17.7365,168.3137,2026
-Varanasi,Varanasi,IN,25.3167,83.0104,2026
-Venice,Venice,IT,45.4371,12.3326,2024
-Victoria Falls,Livingstone,ZM,-17.8419,25.8543,2026
-Vienna,Vienna,AT,48.2085,16.3721,2026
-Wadi Rum,Aqaba,JO,29.5267,35.0078,2026
-Washington DC,Washington,US,38.8951,-77.0364,2026
-Wellington,Wellington,NZ,-41.2866,174.7756,2026
-Whistler,Whistler,CA,50.1182,-122.954,2024
-Whitsundays,Airlie Beach,AU,-20.2675,148.7147,2026
-Xi'an,Xi'an,CN,34.2583,108.9286,2026
-Yellowstone,West Yellowstone,US,44.6621,-111.1041,2026
-Yogyakarta,Yogyakarta,ID,-7.8014,110.3647,2026
-Yosemite,Mariposa,US,37.4849,-119.9663,2026
-Zanzibar,Zanzibar,TZ,-6.1639,39.1979,2026
-Zermatt,Zermatt,CH,46.02,7.7486,2024
-Zion,"Springdale, Utah",US,37.1889,-112.9986,2026
+destination,located_at,country_code,lat,lon,town_population,added
+Abu Dhabi,Abu Dhabi,AE,24.4512,54.397,1807000,2026
+Accra,Accra,GH,5.556,-0.1969,1963264,2026
+Addis Ababa,Addis Ababa,ET,9.025,38.7469,3860000,2026
+Alaska,Anchorage,US,61.2181,-149.9003,289600,2026
+Albanian Riviera,Sarandë,AL,39.8753,20.0048,22613,2026
+Algarve,Faro,PT,37.0187,-7.9272,70347,2024
+Amalfi Coast,Amalfi,IT,40.6349,14.6024,4933,2026
+Amazon (Brazil),Manaus,BR,-3.1019,-60.025,2219580,2026
+Amazon (Peru),Iquitos,PE,-3.7481,-73.2529,377609,2026
+Amsterdam,Amsterdam,NL,52.374,4.8897,741636,2024
+Antalya,Antalya,TR,36.9081,30.6956,1335002,2026
+Antigua Guatemala,Antigua Guatemala,GT,14.5564,-90.7332,46054,2026
+Arequipa,Arequipa,PE,-16.399,-71.5375,1195700,2026
+Aspen,Aspen,US,39.1911,-106.8175,6882,2024
+Atacama Desert,San Pedro de Atacama,CL,-22.9111,-68.2011,10960,2026
+Athens,Athens,GR,37.9838,23.7278,664046,2026
+Auckland,Auckland,NZ,-36.8485,174.7635,1547200,2026
+Austin,Austin,US,30.2672,-97.7431,974447,2026
+Azores,Ponta Delgada,PT,37.7395,-25.6687,20056,2026
+Bahamas,Nassau,BS,25.0582,-77.3431,227940,2026
+Bali,Denpasar,ID,-8.65,115.2167,670210,2024
+Banff,Banff,CA,51.1762,-115.5698,8305,2024
+Bangkok,Bangkok,TH,13.754,100.5014,5104476,2024
+Barbados,Bridgetown,BB,13.1073,-59.6202,98511,2026
+Barcelona,Barcelona,ES,41.3888,2.159,1686208,2024
+Bariloche,San Carlos de Bariloche,AR,-41.1456,-71.3082,95394,2026
+Beijing,Beijing,CN,39.9075,116.3972,18960744,2026
+Beirut,Beirut,LB,33.8933,35.5016,1916100,2026
+Belize,San Pedro,BZ,17.916,-87.9659,17429,2026
+Bergen,Bergen,NO,60.393,5.3242,294029,2024
+Berlin,Berlin,DE,52.5244,13.4105,3426354,2024
+Bhutan,Paro,BT,27.4305,89.4133,11448,2026
+Big Sur,Monterey,US,36.6002,-121.8947,28338,2026
+Bocas del Toro,Bocas del Toro,PA,9.3403,-82.242,5380,2026
+Bogotá,Bogotá,CO,4.6097,-74.0817,7674366,2026
+Bologna,Bologna,IT,44.4938,11.3387,394843,2026
+Bora Bora,Papeete,PF,-17.5347,-149.5684,26357,2024
+Boracay,"Balabag, Boracay",PH,11.9674,121.9248,30000,2026
+Bordeaux,Bordeaux,FR,44.8412,-0.5805,265328,2026
+Borneo,Kota Kinabalu,MY,5.9749,116.0724,500421,2024
+Brașov,Brașov,RO,45.6486,25.6061,253200,2026
+Bruges,Brugge,BE,51.2089,3.2242,118509,2024
+Budapest,Budapest,HU,47.4984,19.0404,1741041,2024
+Budva,Budva,ME,42.2872,18.8392,18000,2024
+Buenos Aires,Buenos Aires,AR,-34.6131,-58.3772,2891082,2024
+Busan,Busan,KR,35.1017,129.03,3285147,2026
+Byron Bay,Byron Bay,AU,-28.6499,153.6125,6330,2024
+Cabo San Lucas,Cabo San Lucas,MX,22.8909,-109.9124,202694,2026
+Cairo,Cairo,EG,30.0626,31.2497,9606916,2026
+Cancun,Cancun,MX,21.1743,-86.8466,888797,2024
+Cape Town,Cape Town,ZA,-33.9258,18.4232,4772846,2024
+Cape Verde,Espargos,CV,16.7552,-22.9446,24500,2026
+Cappadocia,Göreme,TR,38.6428,34.8289,6350,2026
+Capri,Capri,IT,40.5507,14.2426,6770,2024
+Cartagena,Cartagena,CO,10.3982,-75.4933,914552,2026
+Cebu,Cebu City,PH,10.3167,123.8907,965332,2026
+Chamonix,Chamonix-Mont-Blanc,FR,45.9237,6.8693,10614,2026
+Charleston,Charleston,US,32.7763,-79.9327,132609,2026
+Chefchaouen,Chefchaouen,MA,35.1688,-5.2636,46721,2026
+Chengdu,Chengdu,CN,30.6667,104.0667,13568357,2026
+Chiang Mai,Chiang Mai,TH,18.7904,98.9847,127240,2024
+Chicago,Chicago,US,41.85,-87.65,2664452,2026
+Cinque Terre,Monterosso al Mare,IT,44.1467,9.6549,1372,2026
+Colombo,Colombo,LK,6.9355,79.8487,648034,2026
+Cook Islands,Avarua,CK,-21.2075,-159.7755,13373,2026
+Copenhagen,Copenhagen,DK,55.6759,12.5655,1153615,2026
+Cornwall,"St Ives, Cornwall",GB,50.2083,-5.4908,11000,2026
+Corsica,Ajaccio,FR,41.9189,8.7381,54364,2026
+Crete,Chania,GR,35.5112,24.0292,53910,2026
+Curaçao,Willemstad,CW,12.1225,-68.8864,125000,2026
+Cusco,Cusco,PE,-13.5319,-71.967,428450,2024
+Da Nang,Da Nang,VN,16.0678,108.2208,1276000,2024
+Dahab,Dahab,EG,28.4821,34.495,8000,2026
+Dakar,Dakar,SN,14.6937,-17.4441,2646503,2026
+Darjeeling,Darjeeling,IN,27.0333,88.2667,123797,2026
+Djerba,Houmt Souk,TN,33.8758,10.8575,89228,2026
+Doha,Doha,QA,25.2855,51.531,344939,2026
+Dolomites,Cortina d'Ampezzo,IT,46.5369,12.139,5423,2024
+Dubai,Dubai,AE,25.0772,55.3093,3790000,2024
+Dublin,Dublin,IE,53.3331,-6.2489,1024027,2024
+Dubrovnik,Dubrovnik,HR,42.6412,18.1091,26922,2024
+Easter Island,Hanga Roa,CL,-27.1525,-109.4244,7322,2026
+Edinburgh,Edinburgh,GB,55.9521,-3.1965,514990,2024
+Ella,Ella,LK,6.8756,81.0463,5000,2026
+Essaouira,Essaouira,MA,31.5125,-9.77,85137,2026
+Faroe Islands,Tórshavn,FO,62.0097,-6.7716,13200,2026
+Fes,Fes,MA,34.0331,-5.0003,1191905,2026
+Fiji,Nadi,FJ,-17.8031,177.4162,42284,2026
+Florianópolis,Florianópolis,BR,-27.5967,-48.5492,508826,2026
+Galápagos,Puerto Ayora,EC,-0.7402,-90.3138,12696,2026
+Galle,Galle,LK,6.0461,80.2103,93118,2026
+Galway,Galway,IE,53.2724,-9.051,85910,2026
+Garden Route,Knysna,ZA,-34.0363,23.0471,68659,2026
+Goa,Panaji,IN,15.4957,73.8262,70991,2024
+Gran Canaria,Las Palmas de Gran Canaria,ES,28.1018,-15.4157,383516,2024
+Granada,Granada,ES,37.1882,-3.6067,233532,2024
+Grand Canyon,Flagstaff,US,35.1981,-111.6513,70320,2026
+Great Barrier Reef,Cairns,AU,-16.9237,145.7661,153075,2026
+Guanajuato,Guanajuato,MX,21.0186,-101.2591,72237,2026
+Guilin,Guilin,CN,25.2802,110.2964,1572300,2026
+Ha Long Bay,Ha Long,VN,20.9505,107.0734,270054,2026
+Hanoi,Hanoi,VN,21.0245,105.8412,8053663,2024
+Havana,Havana,CU,23.133,-82.383,2163824,2026
+Hiroshima,Hiroshima,JP,34.4,132.45,1200754,2026
+Ho Chi Minh,Ho Chi Minh City,VN,10.823,106.6296,14002598,2024
+Hoi An,Hoi An,VN,15.8794,108.335,32757,2024
+Hokkaido,Sapporo,JP,43.0667,141.35,1973832,2026
+Hong Kong,Hong Kong,HK,22.2783,114.1747,7396076,2024
+Honolulu,Honolulu,US,21.3069,-157.8583,350964,2024
+Hualien,Hualien City,TW,23.9769,121.6044,99458,2026
+Hunza Valley,Karimabad,PK,36.3269,74.6614,16000,2026
+Ibiza,Ibiza,ES,38.9088,1.433,49727,2024
+Iguazú Falls,Puerto Iguazú,AR,-25.5991,-54.5735,32038,2026
+Interlaken,Interlaken,CH,46.6839,7.8664,5067,2026
+Isle of Skye,Portree,GB,57.4129,-6.1942,2310,2026
+Istanbul,Istanbul,TR,41.0138,28.9497,15701602,2024
+Jaipur,Jaipur,IN,26.9196,75.7878,3046163,2026
+Jamaica,Montego Bay,JM,18.4712,-77.9188,82867,2026
+Jasper,Jasper,CA,52.8795,-118.0804,3948,2026
+Jeju,Jeju City,KR,33.5097,126.5219,488844,2026
+Kampot,Kampot,KH,10.6104,104.1814,22691,2026
+Kandy,Kandy,LK,7.2906,80.6336,111701,2026
+Kathmandu,Kathmandu,NP,27.7017,85.3206,1442271,2026
+Kerala,Kochi,IN,9.9399,76.2602,633553,2026
+Key West,Key West,US,24.5552,-81.7816,25755,2026
+Kigali,Kigali,RW,-1.95,30.0588,1132686,2026
+Kilimanjaro,Moshi,TZ,-3.35,37.3333,221733,2026
+Koh Samui,Ko Samui,TH,9.5357,99.9357,50000,2024
+Komodo,Labuan Bajo,ID,-8.4964,119.8877,188724,2026
+Kotor,Kotor,ME,42.4207,18.7682,5345,2026
+Krabi,Krabi,TH,8.0726,98.9105,31219,2026
+Kraków,Kraków,PL,50.0614,19.9366,816614,2026
+Kruger,Mbombela,ZA,-25.4751,30.9693,110159,2026
+Kuala Lumpur,Kuala Lumpur,MY,3.1412,101.6865,1453975,2026
+Kyoto,Kyoto,JP,35.0211,135.7538,1463723,2024
+La Paz,La Paz,BO,-16.5,-68.15,2004652,2026
+Ladakh,Leh,IN,34.165,77.584,37475,2026
+Lagos,Lagos,NG,6.4541,3.3947,15388000,2026
+Lake Atitlán,Panajachel,GT,14.7418,-91.1568,11142,2026
+Lake Bled,Bled,SI,46.3686,14.1165,5181,2026
+Lake Como,Como,IT,45.8082,9.0832,84808,2024
+Lake District,Keswick,GB,54.5995,-3.1326,4658,2026
+Lake Ohrid,Ohrid,MK,41.117,20.8017,42033,2026
+Lamu,Lamu,KE,-2.2717,40.902,25385,2026
+Langkawi,Kuah,MY,6.3265,99.8432,30212,2026
+Lapland,Rovaniemi,FI,66.499,25.6887,65670,2026
+Las Vegas,Las Vegas,US,36.175,-115.1372,641903,2024
+Lima,Lima,PE,-12.0432,-77.0282,7737002,2026
+Lisbon,Lisbon,PT,38.7251,-9.1498,517802,2024
+Livigno,Livigno,IT,46.5363,10.1335,4437,2024
+Ljubljana,Ljubljana,SI,46.0511,14.5051,272220,2026
+Lofoten,Svolvær,NO,68.2342,14.5683,4720,2026
+Lombok,Mataram,ID,-8.5833,116.1167,441147,2026
+London,London,GB,51.5085,-0.1257,8961989,2024
+Los Angeles,Los Angeles,US,34.0522,-118.2437,3820914,2026
+Luang Prabang,Luang Prabang,LA,19.8933,102.1525,55027,2026
+Luxor,Luxor,EG,25.6989,32.6421,422407,2026
+Lyon,Lyon,FR,45.7491,4.8479,520774,2026
+Maasai Mara,Narok,KE,-1.0808,35.8711,65430,2026
+Macau,Macau,MO,22.2006,113.5461,649335,2026
+Madagascar,Antananarivo,MG,-18.9137,47.5361,1349501,2026
+Madeira,Funchal,PT,32.6657,-16.9255,105795,2026
+Madrid,Madrid,ES,40.4165,-3.7026,3255944,2026
+Malacca,Malacca,MY,2.196,102.2405,579000,2026
+Maldives,Malé,MV,4.1752,73.5092,103693,2026
+Mallorca,Palma,ES,39.5694,2.6502,438234,2026
+Malta,Valletta,MT,35.8997,14.5148,6794,2026
+Manila,Manila,PH,14.6042,120.9822,1600000,2024
+Marrakech,Marrakesh,MA,31.6342,-7.9999,995871,2024
+Maui,Kahului,US,20.8893,-156.4729,26337,2026
+Mauritius,Port Louis,MU,-20.1619,57.4989,155226,2026
+Medellín,Medellín,CO,6.245,-75.5715,1999979,2024
+Melbourne,Melbourne,AU,-37.814,144.9633,5435590,2026
+Mendoza,Mendoza,AR,-32.8895,-68.8458,114893,2026
+Mérida,Mérida,MX,20.967,-89.6232,1201000,2026
+Mexico City,Mexico City,MX,19.4285,-99.1277,12294193,2024
+Miami,Miami,US,25.7743,-80.1937,487014,2024
+Monte Carlo,Monte-Carlo,MC,43.7398,7.4273,16012,2024
+Monteverde,"Santa Elena, Monteverde",CR,10.3175,-84.8253,7000,2026
+Montevideo,Montevideo,UY,-34.9033,-56.1882,1270737,2026
+Montreal,Montreal,CA,45.5088,-73.5878,1762949,2026
+Mumbai,Mumbai,IN,19.0728,72.8826,12691836,2026
+Munich,Munich,DE,48.1374,11.5755,1505005,2026
+Muscat,Muscat,OM,23.5841,58.4078,797000,2026
+Mykonos,Mykonos,GR,37.4453,25.3287,10704,2026
+Nairobi,Nairobi,KE,-1.2833,36.8167,4397073,2026
+Namib Desert,Swakopmund,NA,-22.6784,14.5266,53009,2026
+Napa Valley,Napa,US,38.2971,-122.2855,80434,2024
+Naples,Naples,IT,40.8522,14.2681,909048,2024
+Nashville,Nashville,US,36.1659,-86.7844,689447,2026
+New Caledonia,Nouméa,NC,-22.2741,166.4488,93060,2026
+New Orleans,New Orleans,US,29.9547,-90.0751,362701,2024
+New York City,New York City,US,40.7143,-74.006,8804190,2024
+Nice,Nice,FR,43.7031,7.2661,342669,2026
+Nova Scotia,Halifax,CA,44.6427,-63.5769,471559,2026
+Oaxaca,Oaxaca,MX,17.0602,-96.7254,255029,2026
+Okavango Delta,Maun,BW,-19.9833,23.4167,85350,2026
+Okinawa,Naha,JP,26.213,127.6785,317625,2026
+Osaka,Osaka,JP,34.6938,135.5011,2753862,2026
+Oslo,Oslo,NO,59.9127,10.7461,1082575,2026
+Pai,Pai,TH,19.3617,98.4397,2284,2026
+Palawan,Puerto Princesa,PH,9.7392,118.7353,222673,2024
+Palm Springs,Palm Springs,US,33.8303,-116.5453,47371,2024
+Panama City,Panama City,PA,8.9936,-79.5197,408168,2026
+Paraty,Paraty,BR,-23.2178,-44.7131,40000,2026
+Paris,Paris,FR,48.8534,2.3488,2138551,2024
+Patagonia,El Calafate,AR,-50.3407,-72.2768,22844,2024
+Penang,George Town,MY,5.4112,100.3354,158336,2026
+Perth,Perth,AU,-31.9522,115.8614,2384371,2026
+Petra,Wadi Musa,JO,30.321,35.4789,14000,2026
+Phnom Penh,Phnom Penh,KH,11.5625,104.916,1573544,2026
+Phuket,Phuket,TH,7.8906,98.3981,79308,2024
+Pokhara,Pokhara,NP,28.2669,83.9685,600051,2024
+Porto,Porto,FR,44.8412,-0.5805,265328,2024
+Prague,Prague,CZ,50.088,14.4208,1165581,2026
+Provence,Avignon,FR,43.9483,4.8089,89769,2026
+Puerto Vallarta,Puerto Vallarta,MX,20.617,-105.2302,224166,2026
+Punta Cana,Punta Cana,DO,18.5818,-68.4043,100023,2026
+Quebec City,Québec,CA,46.8123,-71.2145,531902,2026
+Queenstown,Queenstown,NZ,-45.0302,168.6627,10442,2024
+Quito,Quito,EC,-0.2298,-78.525,2781641,2026
+Raja Ampat,Sorong,ID,-0.8796,131.261,219958,2026
+Reykjavik,Reykjavik,IS,64.1355,-21.8954,118918,2024
+Riga,Riga,LV,56.946,24.1059,742572,2026
+Rio de Janeiro,Rio de Janeiro,BR,-22.9064,-43.1822,6747815,2024
+Rishikesh,Rishikesh,IN,30.1078,78.2926,66390,2024
+Rome,Rome,IT,41.8919,12.5113,2318895,2024
+Rotorua,Rotorua,NZ,-38.1387,176.2452,65901,2024
+Saint Lucia,Castries,LC,13.9957,-61.0061,20000,2026
+Saint-Tropez,Saint-Tropez,FR,43.2676,6.6405,5939,2024
+Salar de Uyuni,Uyuni,BO,-20.4597,-66.825,10293,2026
+Salta,Salta,AR,-24.8065,-65.42,520683,2026
+Salvador,Salvador,BR,-12.9756,-38.491,2711840,2026
+Salzburg,Salzburg,AT,47.7994,13.044,157245,2024
+Samoa,Apia,WS,-13.8333,-171.7667,40407,2026
+San Cristóbal de las Casas,San Cristóbal de las Casas,MX,16.7301,-92.6382,215874,2026
+San Diego,San Diego,US,32.7157,-117.1647,1404452,2026
+San Francisco,San Francisco,US,37.7749,-122.4194,827526,2026
+San Juan,San Juan,PR,18.4663,-66.1057,418140,2026
+San Sebastián,San Sebastián,ES,43.3128,-1.975,185357,2026
+Santa Barbara,Santa Barbara,US,34.4208,-119.6982,91842,2024
+Santa Fe,Santa Fe,US,35.687,-105.9378,87505,2024
+Santiago,Santiago,CL,-33.4569,-70.6483,4837295,2026
+Santorini,Firá,GR,36.4211,25.4309,2376,2024
+São Paulo,São Paulo,BR,-23.5475,-46.6361,12400232,2024
+Sapa,Sa Pa,VN,22.3402,103.8441,10554,2026
+Sarajevo,Sarajevo,BA,43.8486,18.3564,696731,2026
+Sardinia,Cagliari,IT,39.2305,9.1192,149257,2026
+Seattle,Seattle,US,47.6062,-122.3321,780995,2026
+Sedona,Sedona,US,34.8697,-111.761,10388,2024
+Seoul,Seoul,KR,37.566,126.9784,10349312,2026
+Serengeti,Arusha,TZ,-3.3667,36.6833,617631,2026
+Seville,Sevilla,ES,37.3828,-5.9732,686741,2024
+Seychelles,Victoria,SC,-4.62,55.455,22881,2026
+Shanghai,Shanghai,CN,31.2222,121.4581,24874500,2024
+Siargao,"General Luna, Siargao",PH,9.7836,126.1578,20000,2026
+Sicily,Palermo,IT,38.1166,13.3636,648260,2026
+Siem Reap,Siem Reap,KH,13.3618,103.8606,139458,2024
+Singapore,Singapore,SG,1.2897,103.8501,5638700,2024
+Sofia,Sofia,BG,42.6975,23.3241,1152556,2026
+Split,Split,HR,43.5089,16.4392,149830,2026
+Stockholm,Stockholm,SE,59.3294,18.0687,1515017,2026
+Sydney,Sydney,AU,-33.8678,151.2073,5638830,2026
+Taghazout,Agadir,MA,30.4202,-9.5982,698310,2024
+Taipei,Taipei,TW,25.0531,121.5264,7871900,2024
+Tallinn,Tallinn,EE,59.437,24.7535,394024,2026
+Tamarindo,Tamarindo,CR,10.2991,-85.8411,6375,2024
+Tasmania,Hobart,AU,-42.8794,147.3294,254930,2026
+Tbilisi,Tbilisi,GE,41.6914,44.8341,1049498,2026
+Tenerife,Santa Cruz de Tenerife,ES,28.4682,-16.2546,211359,2026
+Tofino,Tofino,CA,49.1531,-125.9074,2516,2026
+Tokyo,Tokyo,JP,35.6895,139.6917,9733276,2024
+Toronto,Toronto,CA,43.7064,-79.3986,2794356,2026
+Tromsø,Tromsø,NO,69.6489,18.9551,41915,2026
+Tulum,Tulum,MX,20.2117,-87.4633,18233,2024
+Tunis,Tunis,TN,36.819,10.1658,693210,2026
+Tuscany,Florence,IT,43.7792,11.2463,367150,2024
+Udaipur,Udaipur,IN,24.5858,73.7135,451100,2026
+Ulaanbaatar,Ulaanbaatar,MN,47.9077,106.8832,844818,2026
+Uluru,Yulara,AU,-25.2406,130.9889,2244,2026
+Valencia,Valencia,ES,39.4739,-0.3797,824340,2024
+Valparaíso,Valparaíso,CL,-33.036,-71.6296,282448,2026
+Vancouver,Vancouver,CA,49.2497,-123.1193,662248,2024
+Vanuatu,Port Vila,VU,-17.7365,168.3137,35901,2026
+Varanasi,Varanasi,IN,25.3167,83.0104,1164404,2026
+Venice,Venice,IT,45.4371,12.3326,51298,2024
+Victoria Falls,Livingstone,ZM,-17.8419,25.8543,178361,2026
+Vienna,Vienna,AT,48.2085,16.3721,1691468,2026
+Wadi Rum,Aqaba,JO,29.5267,35.0078,95048,2026
+Washington DC,Washington,US,38.8951,-77.0364,689545,2026
+Wellington,Wellington,NZ,-41.2866,174.7756,381900,2026
+Whistler,Whistler,CA,50.1182,-122.954,8713,2024
+Whitsundays,Airlie Beach,AU,-20.2675,148.7147,1312,2026
+Xi'an,Xi'an,CN,34.2583,108.9286,9600000,2026
+Yellowstone,West Yellowstone,US,44.6621,-111.1041,1339,2026
+Yogyakarta,Yogyakarta,ID,-7.8014,110.3647,375699,2026
+Yosemite,Mariposa,US,37.4849,-119.9663,2173,2026
+Zanzibar,Zanzibar,TZ,-6.1639,39.1979,709809,2026
+Zermatt,Zermatt,CH,46.02,7.7486,6629,2024
+Zion,"Springdale, Utah",US,37.1889,-112.9986,600,2026

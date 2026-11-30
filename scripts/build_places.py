@@ -16,13 +16,14 @@ import build_data as bd
 ROOT = Path(__file__).resolve().parents[1]
 
 # Places where the name lookup finds the wrong town, or none: pinned by hand.
+# Populations are approximate figures for the town itself.
 PINNED = {
-    "Zion": ("Springdale, Utah", "US", 37.1889, -112.9986),
-    "Cornwall": ("St Ives, Cornwall", "GB", 50.2083, -5.4908),
-    "Siargao": ("General Luna, Siargao", "PH", 9.7836, 126.1578),
-    "Boracay": ("Balabag, Boracay", "PH", 11.9674, 121.9248),
-    "Monteverde": ("Santa Elena, Monteverde", "CR", 10.3175, -84.8253),
-    "Paraty": ("Paraty", "BR", -23.2178, -44.7131),
+    "Zion": ("Springdale, Utah", "US", 37.1889, -112.9986, 600),
+    "Cornwall": ("St Ives, Cornwall", "GB", 50.2083, -5.4908, 11000),
+    "Siargao": ("General Luna, Siargao", "PH", 9.7836, 126.1578, 20000),
+    "Boracay": ("Balabag, Boracay", "PH", 11.9674, 121.9248, 30000),
+    "Monteverde": ("Santa Elena, Monteverde", "CR", 10.3175, -84.8253, 7000),
+    "Paraty": ("Paraty", "BR", -23.2178, -44.7131, 40000),
 }
 
 
@@ -31,7 +32,7 @@ def lookup(index, place, country):
     if not found:
         raise LookupError(f"No match for {place}, {country}")
     best = max(found, key=lambda c: c["population"])
-    return best["latitude"], best["longitude"]
+    return best["latitude"], best["longitude"], best["population"]
 
 
 def main():
@@ -52,18 +53,19 @@ def main():
         rows.append({"destination": name, "located_at": search,
                      "country_code": best["countrycode"],
                      "lat": round(best["latitude"], 4), "lon": round(best["longitude"], 4),
-                     "added": "2024"})
+                     "town_population": best["population"], "added": "2024"})
 
     with open(ROOT / "data" / "raw" / "new_destinations.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             name = r["destination"]
             if name in PINNED:
-                place, country, lat, lon = PINNED[name]
+                place, country, lat, lon, pop = PINNED[name]
             else:
                 place, country = r["place"], r["country"]
-                lat, lon = lookup(index, place, country)
+                lat, lon, pop = lookup(index, place, country)
             rows.append({"destination": name, "located_at": place, "country_code": country,
-                         "lat": round(lat, 4), "lon": round(lon, 4), "added": "2026"})
+                         "lat": round(lat, 4), "lon": round(lon, 4),
+                         "town_population": pop, "added": "2026"})
 
     names = [r["destination"] for r in rows]
     dupes = {n for n in names if names.count(n) > 1}
