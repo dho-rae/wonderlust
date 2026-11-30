@@ -4,53 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wonderlust: where should you go?</title>
-  <meta name="description" content="Tell Wonderlust what matters most and it shortlists destinations from 89 places, with the months to go.">
+  <meta name="description" content="Finish the story and Wonderlust shortlists destinations from 89 places, with the months to go.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FFD166'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23B5302F'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <section class="ask" aria-labelledby="title">
+    <section class="story" aria-labelledby="title">
       <h1 id="title">Where should you go?</h1>
-      <p class="lede">Finish the sentences. Wonderlust narrows 89 destinations down to the ones that fit your two biggest priorities.</p>
+      <p class="lede">Finish the story. Wonderlust reads 89 destinations and writes the ending.</p>
 
       <form id="planner" class="sentences" autocomplete="off">
         <p>
           I'm travelling in
-          <select id="month" aria-label="Travel month">
+          <select id="month" class="fill sun" aria-label="Travel month">
             <option value="">any month</option>
           </select>.
         </p>
         <p>
           Above all I care about
-          <select id="first" aria-label="First priority">
+          <select id="first" class="fill pink" aria-label="First priority">
             <option value="">choose one</option>
             <option value="type">the kind of trip</option>
             <option value="budget">keeping costs down</option>
             <option value="season">the weather</option>
-          </select>,
-          <span id="second-wrap" hidden>
+          </select><span id="second-wrap" hidden>,
             and after that
-            <select id="second" aria-label="Second priority"></select>.
-          </span>
+            <select id="second" class="fill pink" aria-label="Second priority"></select></span>.
         </p>
 
         <p id="q-type" hidden>
           I'd love
-          <select id="type1" aria-label="First vacation type"></select>
+          <select id="type1" class="fill mint" aria-label="First vacation type"></select>
           first, with some
-          <select id="type2" aria-label="Second vacation type"></select>
+          <select id="type2" class="fill mint" aria-label="Second vacation type"></select>
           on the side.
         </p>
 
         <p id="q-budget" hidden>
           I'm flying from
-          <input id="country" list="countries" placeholder="your country" aria-label="Country you're flying from" aria-describedby="hub-note" size="14">
+          <input id="country" class="fill sky" list="countries" placeholder="your country" aria-label="Country you're flying from" aria-describedby="hub-note">
           on a
-          <select id="budget" aria-label="Budget">
+          <select id="budget" class="fill sky" aria-label="Budget">
             <option value="tight">tight</option>
             <option value="moderate">moderate</option>
           </select>
@@ -61,15 +59,15 @@
 
         <p id="q-season" hidden>
           I want it
-          <select id="season" aria-label="Season">
+          <select id="season" class="fill coral" aria-label="Season">
             <option value="hot">hot</option>
             <option value="cold">cold</option>
           </select>.
         </p>
 
         <p id="q-companions" hidden>
-          I'm going
-          <select id="companions" aria-label="Who you're travelling with">
+          And I'm going
+          <select id="companions" class="fill lilac" aria-label="Who you're travelling with">
             <option value="">on my own</option>
             <option value="romance">with my partner</option>
             <option value="family">with family</option>
@@ -77,12 +75,13 @@
           </select>.
         </p>
       </form>
+
+      <p id="ending" class="ending" aria-live="polite">The ending depends on what you care about first.</p>
     </section>
 
-    <section class="answer" aria-live="polite" aria-labelledby="result-heading">
-      <h2 id="result-heading">Your shortlist</h2>
-      <p id="status" class="status">Start with what matters most to you.</p>
-      <ol id="results" class="results"></ol>
+    <section id="shortlist" class="shortlist" aria-label="Your shortlist" hidden>
+      <ol id="results" class="postcards"></ol>
+      <p id="more" class="more" hidden></p>
       <p id="chosen" class="chosen" hidden></p>
     </section>
   </main>
@@ -90,7 +89,7 @@
   <footer>
     <p>
       Built by Rae Dhoda from a Boston University CS521 project.
-      Destination data hand-compiled; flight distances from <a href="https://www.geonames.org/">GeoNames</a> coordinates.
+      Destination labels hand-compiled; flight distances from <a href="https://www.geonames.org/">GeoNames</a> coordinates.
       <a href="https://github.com/dho-rae/wonderlust">Code and method on GitHub</a>.
     </p>
   </footer>

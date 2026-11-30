@@ -2,18 +2,27 @@ import { MONTHS, VACATION_TYPES, HUBS, BUDGET_MAX_KM, recommend } from "./planne
 
 const $ = id => document.getElementById(id);
 const CRITERIA_LABEL = { type: "the kind of trip", budget: "keeping costs down", season: "the weather" };
-const FIT_LABEL = { 1: "a great fit", 2: "a good fit", 3: "less suited" };
-const COMPANION_WORD = { romance: "couples", family: "families", friends: "friend groups" };
+const FIT_LABEL = { 1: "Great", 2: "Good", 3: "Less suited" };
+const COMPANION_WORD = { romance: "couples", family: "families", friends: "friends" };
 const SHOW = 12;
 
 const norm = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/-/g, " ").trim().replace(/\s+/g, " ");
-const ALIASES = { uk: "United Kingdom", "great britain": "United Kingdom", england: "United Kingdom",
-  scotland: "United Kingdom", wales: "United Kingdom", usa: "United States", us: "United States",
-  america: "United States", uae: "United Arab Emirates", holland: "Netherlands",
-  "the netherlands": "Netherlands", czechia: "Czech Republic", turkiye: "Turkey",
-  eswatini: "Swaziland", "cabo verde": "Cape Verde", vatican: "Holy See", palestine: "Palestine State" };
+const ALIASES = { uk: "United Kingdom", "great britain": "United Kingdom", britain: "United Kingdom",
+  england: "United Kingdom", scotland: "United Kingdom", wales: "United Kingdom",
+  "northern ireland": "United Kingdom", usa: "United States", us: "United States",
+  america: "United States", "united states of america": "United States",
+  uae: "United Arab Emirates", holland: "Netherlands", "the netherlands": "Netherlands",
+  czechia: "Czech Republic", turkiye: "Turkey", eswatini: "Swaziland", "cabo verde": "Cape Verde",
+  vatican: "Holy See", "vatican city": "Holy See", palestine: "Palestine State", korea: "South Korea" };
 
-let destinations = [], countries = {}, chosen = null;
+let destinations = [], countries = {}, chosen = null, wasComplete = false;
+
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
 
 function option(value, text) {
   const o = document.createElement("option");
@@ -34,130 +43,146 @@ function findCountry(text) {
   return ALIASES[key] in countries ? ALIASES[key] : null;
 }
 
+// Size each fill-in to the words it shows, so the sentences read naturally.
+const ruler = document.createElement("canvas").getContext("2d");
+function autosize() {
+  for (const f of document.querySelectorAll(".fill")) {
+    const cs = getComputedStyle(f);
+    ruler.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const text = f.tagName === "SELECT" ? (f.selectedOptions[0]?.textContent || "") : (f.value || f.placeholder);
+    const extra = f.tagName === "SELECT" ? 1.3 : 0.6;
+    f.style.width = `calc(${Math.ceil(ruler.measureText(text).width)}px + ${extra}em)`;
+  }
+}
+
 function syncQuestions() {
   const first = $("first").value;
   $("second-wrap").hidden = !first;
   if (first) {
-    const keep = $("second").value;
-    fill($("second"), [["", "choose one"], ...Object.entries(CRITERIA_LABEL).filter(([k]) => k !== first)], keep);
+    fill($("second"), [["", "choose one"], ...Object.entries(CRITERIA_LABEL).filter(([k]) => k !== first)], $("second").value);
   }
-  const second = $("second").value;
-  const active = new Set([first, second].filter(Boolean));
+  const active = new Set([first, $("second").value].filter(Boolean));
   for (const c of ["type", "budget", "season"]) $(`q-${c}`).hidden = !active.has(c);
   $("q-companions").hidden = active.size < 2;
 
-  // second vacation type can't repeat the first
   const t1 = $("type1").value;
   fill($("type2"), VACATION_TYPES.filter(t => t !== t1).map(t => [t, t.toLowerCase()]), $("type2").value);
 
   const country = findCountry($("country").value);
   const typed = $("country").value.trim();
+  const budget = $("budget").value;
   $("hub-note").textContent = country
-    ? `Your nearest hub is ${HUBS[countries[country]]}. A ${$("budget").value} budget covers flights up to ${BUDGET_MAX_KM[$("budget").value].toLocaleString("en-GB")} km.`
-    : typed ? "I can't find that country yet. Keep typing or pick one from the list." : "";
+    ? `You'd fly from ${HUBS[countries[country]]}. A ${budget} budget covers flights up to ${BUDGET_MAX_KM[budget].toLocaleString("en-GB")} km.`
+    : typed ? "I can't find that country yet. Keep typing, or pick one from the list." : "";
 }
 
 function readPrefs() {
   const first = $("first").value, second = $("second").value;
-  if (!first) return { missing: "Start with what matters most to you." };
-  if (!second) return { missing: "Now pick what matters second." };
+  if (!first) return { missing: "The ending depends on what you care about first." };
+  if (!second) return { missing: "Now, what matters to you second?" };
   const p = { priorities: [first, second], month: $("month").value || null,
     types: [$("type1").value, $("type2").value], season: $("season").value,
     budget: $("budget").value, hub: null, companions: $("companions").value || null };
   if (p.priorities.includes("budget")) {
     const country = findCountry($("country").value);
-    if (!country) return { missing: "Tell me which country you're flying from." };
+    if (!country) return { missing: "Tell me where you're flying from, and I'll finish the story." };
     p.hub = countries[country];
   }
   return { prefs: p };
 }
 
-function ribbon(months) {
-  const ol = document.createElement("ol");
-  ol.className = "ribbon";
-  ol.setAttribute("aria-label", months.length ? `Best months: ${months.join(", ")}` : "Any month");
+function ribbonKind(prefs) {
+  if (prefs.month) return ["fixed", "your month"];
+  if (prefs.priorities.includes("season")) return [prefs.season, `best ${prefs.season} months`];
+  return ["cheap", "low-cost months"];
+}
+
+function postcard(r, prefs) {
+  const li = el("li", "postcard");
+  if (r.name === chosen) li.setAttribute("aria-current", "true");
+
+  const head = el("header");
+  head.append(el("h3", null, r.name));
+  const stamp = el("button", "stamp", r.name === chosen ? "Chosen" : "Choose");
+  stamp.type = "button";
+  stamp.addEventListener("click", () => { chosen = r.name; render(); });
+  head.append(stamp);
+
+  const chips = el("ul", "chips");
+  for (const t of r.destination.types) chips.append(el("li", "mint", t));
+  if (r.kmFromHub != null) chips.append(el("li", "sky", `${r.kmFromHub.toLocaleString("en-GB")} km from ${prefs.hub}`));
+  if (r.companionFit != null) chips.append(el("li", "lilac", `${FIT_LABEL[r.companionFit]} for ${COMPANION_WORD[prefs.companions]}`));
+
+  const notes = [];
+  if (r.exactTypeOrder === false) notes.push("Your two trip types, the other way round.");
+  if (r.note) notes.push(`${r.note}.`);
+  const facts = el("p", "facts", notes.join(" "));
+
+  const [kind, label] = ribbonKind(prefs);
+  const ribbon = el("ol", `ribbon ${kind}`);
+  ribbon.setAttribute("aria-label", `${label[0].toUpperCase()}${label.slice(1)}: ${r.suggestedMonths.join(", ")}`);
   for (const m of MONTHS) {
-    const li = document.createElement("li");
-    li.textContent = m[0];
-    li.title = m;
-    if (months.includes(m)) li.className = "on";
-    li.setAttribute("aria-hidden", "true");
-    ol.append(li);
+    const cell = el("li", r.suggestedMonths.includes(m) ? "on" : null, m[0]);
+    cell.title = m;
+    cell.setAttribute("aria-hidden", "true");
+    ribbon.append(cell);
   }
-  return ol;
-}
 
-function facts(r, prefs) {
-  const bits = [];
-  if (r.kmFromHub != null) bits.push(`${r.kmFromHub.toLocaleString("en-GB")} km from ${prefs.hub}`);
-  if (r.companionFit != null) bits.push(`${FIT_LABEL[r.companionFit]} for ${COMPANION_WORD[prefs.companions]}`);
-  if (r.exactTypeOrder === false) bits.push("your two trip types, in the other order");
-  if (r.note) bits.push(r.note.toLowerCase());
-  return bits.map(b => b[0].toUpperCase() + b.slice(1)).join(". ") + (bits.length ? "." : "");
-}
-
-// Size each inline control to the text it currently shows, so the sentences read naturally.
-const ruler = document.createElement("canvas").getContext("2d");
-function autosize() {
-  for (const el of document.querySelectorAll(".sentences select, .sentences input")) {
-    const cs = getComputedStyle(el);
-    ruler.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const text = el.tagName === "SELECT" ? (el.selectedOptions[0]?.textContent || "") : (el.value || el.placeholder);
-    const extra = el.tagName === "SELECT" ? 1.25 : 0.6;
-    el.style.width = `calc(${Math.ceil(ruler.measureText(text).width)}px + ${extra}em)`;
-  }
+  li.append(head, chips, facts, ribbon);
+  return li;
 }
 
 function render() {
   syncQuestions();
   autosize();
   const { prefs, missing } = readPrefs();
-  const list = $("results");
-  list.replaceChildren();
+  const ending = $("ending");
+  $("results").replaceChildren();
+  $("more").hidden = true;
   $("chosen").hidden = true;
-  if (missing) { $("status").textContent = missing; return; }
 
-  let results;
-  try { results = recommend(destinations, prefs); }
-  catch (e) { $("status").textContent = e.message; return; }
-
-  if (!results.length) {
-    $("status").innerHTML = prefs.priorities.includes("type")
-      ? "Nothing fits both. No destination pairs those two trip types here, or none fits the other priority. Try swapping one trip type."
-      : "Nothing fits both. Try a different month, or a moderate budget.";
+  if (missing) {
+    ending.textContent = missing;
+    $("shortlist").hidden = true;
+    wasComplete = false;
     return;
   }
 
-  const when = prefs.month ? ` in ${prefs.month}` : "";
-  const extra = results.length > SHOW ? ` Showing the top ${SHOW}; fix a month to narrow it down.` : "";
-  $("status").innerHTML = `<strong>${results.length} ${results.length === 1 ? "place fits" : "places fit"}</strong>${when}.` +
-    (prefs.month ? "" : " The red months are the best time to go.") + extra;
+  let results;
+  try { results = recommend(destinations, prefs); }
+  catch (e) { ending.textContent = e.message; $("shortlist").hidden = true; return; }
 
-  for (const r of results.slice(0, SHOW)) {
-    const li = document.createElement("li");
-    li.className = "result";
-    if (r.name === chosen) li.setAttribute("aria-current", "true");
+  if (!results.length) {
+    ending.textContent = prefs.priorities.includes("type")
+      ? "No destination in the collection fits that story. Try swapping one kind of trip, or loosening the other priority."
+      : "No destination in the collection fits that story. Try another month, or a moderate budget.";
+    $("shortlist").hidden = true;
+    return;
+  }
 
-    const head = document.createElement("div");
-    const h3 = document.createElement("h3"); h3.textContent = r.name;
-    const types = document.createElement("p"); types.className = "types";
-    types.textContent = `${r.destination.types[0]} and ${r.destination.types[1].toLowerCase()}`;
-    head.append(h3, types);
+  const [, label] = ribbonKind(prefs);
+  const count = results.length === 1 ? "one place" : `${results.length} places`;
+  ending.replaceChildren(
+    "So here's where I'd send you: ", el("b", null, count),
+    prefs.month ? ` that work in ${prefs.month}.` : `, with the ${label} marked on each postcard.`);
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = r.name === chosen ? "Chosen" : "Choose";
-    btn.addEventListener("click", () => {
-      chosen = r.name; render();
-      $("chosen").textContent = `So you've settled on ${r.name}. Wonderful choice!`;
-      $("chosen").hidden = false;
-    });
+  for (const r of results.slice(0, SHOW)) $("results").append(postcard(r, prefs));
+  if (results.length > SHOW) {
+    $("more").textContent = `That's the best ${SHOW} of ${results.length}. Pick a month at the top of the story to narrow it down.`;
+    $("more").hidden = false;
+  }
+  if (chosen && results.some(r => r.name === chosen)) {
+    $("chosen").textContent = `So you've settled on ${chosen}. Wonderful choice!`;
+    $("chosen").hidden = false;
+  }
+  $("shortlist").hidden = false;
 
-    const f = document.createElement("p"); f.className = "facts"; f.textContent = facts(r, prefs);
-    li.append(head, btn);
-    if (f.textContent) li.append(f);
-    li.append(ribbon(r.suggestedMonths));
-    list.append(li);
+  // The first time the story is complete, bring the ending into view.
+  if (!wasComplete) {
+    wasComplete = true;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const box = ending.getBoundingClientRect();
+    if (box.bottom > innerHeight - 80) ending.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
   }
 }
 
@@ -179,5 +204,5 @@ async function start() {
 }
 
 start().catch(() => {
-  $("status").textContent = "The destination data didn't load. Refresh the page to try again.";
+  $("ending").textContent = "The destination data didn't load. Refresh the page to try again.";
 });

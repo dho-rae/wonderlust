@@ -1,64 +1,78 @@
+/*
+  VOICE   a bedtime story for grown-up travellers: warm, a little playful
+  IDEA    a storybook you finish yourself; the ending arrives as postcards
+  PICTURE the filled-in sentences, each topic in its own colour
+  COLOUR  deep sea teal page, six bright fill-in inks, a sunset band for the postcards
+  TYPE    Young Serif for the story, Figtree for everything practical
+*/
 :root {
-  --sky: #EDF1F4;        /* page */
-  --paper: #FFFFFF;      /* answer panel */
-  --ink: #1E2A32;        /* text */
-  --muted: #5B6770;      /* secondary text */
-  --grey: #9AA0A6;       /* house grey: everything not under discussion */
-  --rule: #D5DCE1;
-  --accent: #B5302F;     /* house accent: the thing under discussion */
-  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --sea: #0E3B43;        /* story page */
+  --sea-2: #155159;
+  --foam: #B9D3D6;       /* secondary text on the sea */
+  --sunset: #C8452C;     /* postcard band */
+  --card: #FFFFFF;
+  --ink: #1E2A32;
+  --muted: #5B6770;
+
+  /* one ink per topic, shared by the fill-in and the matching postcard detail */
+  --sun: #FFD166;        /* month */
+  --pink: #FF9EC7;       /* priorities */
+  --mint: #7BE0AD;       /* kind of trip */
+  --sky: #8EC9FF;        /* budget and flights */
+  --coral: #FF8C69;      /* weather */
+  --lilac: #C9B2FF;      /* companions */
+
+  /* month ribbon */
+  --hot: #E8590C;
+  --cold: #1C7ED6;
+  --cheap: #2B8A3E;
+  --off: #E6EBEE;
+
+  --story: "Young Serif", Georgia, serif;
+  --ui: "Figtree", -apple-system, "Segoe UI", sans-serif;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; min-width: 0; }
 
 body {
   margin: 0;
-  background: var(--sky);
-  color: var(--ink);
-  font: 400 1rem/1.55 var(--body);
+  background: var(--sea);
+  color: #fff;
+  font: 400 1rem/1.55 var(--ui);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  min-height: 100vh;
-}
+/* ---- the story ----------------------------------------------------- */
 
-/* ---- questions ---------------------------------------------------- */
-
-.ask {
-  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4.5rem);
-  max-width: 44rem;
+.story {
+  padding: clamp(2.5rem, 7vw, 5.5rem) max(6vw, 1.25rem) clamp(2rem, 5vw, 3.5rem);
+  max-width: 54rem;
+  margin: 0 auto;
 }
 
 h1 {
-  font: 800 clamp(2.6rem, 6vw, 4.4rem)/1.0 var(--display);
-  letter-spacing: -0.03em;
+  font: 400 clamp(2.4rem, 6.5vw, 4.2rem)/1.02 var(--story);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.9rem;
+  color: var(--sun);
+  text-wrap: balance;
+}
+
+.lede { color: var(--foam); margin: 0 0 2.6rem; font-size: 1.05rem; }
+
+.sentences p,
+.ending {
+  font: 400 clamp(1.35rem, 3vw, 1.85rem)/1.65 var(--story);
   margin: 0 0 1rem;
 }
 
-.lede {
-  color: var(--muted);
-  max-width: 34rem;
-  margin: 0 0 2.5rem;
-}
-
-.sentences p {
-  font: 400 clamp(1.3rem, 2.4vw, 1.7rem)/1.6 var(--display);
-  letter-spacing: -0.01em;
-  margin: 0 0 1.1rem;
-  max-width: 36rem;
-}
-
-.sentences select,
-.sentences input {
-  font: 600 1em/1.2 var(--display);
-  color: var(--accent);
+.fill {
+  font: inherit;
+  color: var(--c);
   background: transparent;
   border: 0;
-  border-bottom: 2px solid currentColor;
+  border-bottom: 3px solid var(--c);
   border-radius: 0;
   padding: 0 0.1em;
   margin: 0 0.05em;
@@ -66,130 +80,139 @@ h1 {
   appearance: none;
   cursor: pointer;
 }
+.fill.sun { --c: var(--sun); }
+.fill.pink { --c: var(--pink); }
+.fill.mint { --c: var(--mint); }
+.fill.sky { --c: var(--sky); }
+.fill.coral { --c: var(--coral); }
+.fill.lilac { --c: var(--lilac); }
 
-.sentences select {
-  padding-right: 0.9em;
-  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
-                    linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: calc(100% - 0.45em) 55%, calc(100% - 0.2em) 55%;
+select.fill {
+  padding-right: 0.95em;
+  background-image: linear-gradient(45deg, transparent 50%, var(--c) 50%),
+                    linear-gradient(135deg, var(--c) 50%, transparent 50%);
+  background-position: calc(100% - 0.45em) 58%, calc(100% - 0.2em) 58%;
   background-size: 0.25em 0.25em;
   background-repeat: no-repeat;
 }
-
-.sentences input { cursor: text; min-width: 6ch; max-width: 100%; }
-.sentences input::-webkit-calendar-picker-indicator { display: none !important; }
-.sentences input::placeholder { color: var(--grey); opacity: 1; }
-
-.sentences select:focus-visible,
-.sentences input:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
+select.fill option { color: var(--ink); background: #fff; }
+input.fill { cursor: text; max-width: 100%; }
+input.fill::placeholder { color: var(--c); opacity: 0.6; }
+input.fill::-webkit-calendar-picker-indicator { display: none !important; }
+.fill:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
 .aside {
   display: block;
-  font: 400 1rem/1.4 var(--body);
-  color: var(--muted);
-  margin-top: 0.35rem;
+  font: 400 1rem/1.45 var(--ui);
+  color: var(--foam);
+  margin-top: 0.3rem;
 }
 
-/* ---- answer -------------------------------------------------------- */
+.ending { color: var(--foam); margin-top: 2rem; }
+.ending b { font-weight: 400; color: #fff; }
 
-.answer {
-  background: var(--paper);
-  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 4vw, 3.5rem);
-  border-left: 1px solid var(--rule);
+/* ---- the postcards --------------------------------------------------- */
+
+.shortlist {
+  background: var(--sunset);
+  padding: clamp(2rem, 5vw, 3.5rem) max(6vw, 1.25rem) clamp(2.5rem, 6vw, 4rem);
 }
 
-h2 {
-  font: 600 1.15rem/1.3 var(--display);
-  margin: 0 0 0.25rem;
-}
-
-.status { color: var(--muted); margin: 0 0 1.75rem; max-width: 32rem; }
-.status strong { color: var(--ink); }
-
-.results { list-style: none; margin: 0; padding: 0; }
-
-.result {
+.postcards {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 76rem;
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.2rem 1rem;
-  padding: 1.1rem 0 1.2rem;
-  border-top: 1px solid var(--rule);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1.1rem;
 }
 
-.result h3 {
-  font: 600 1.45rem/1.15 var(--display);
-  letter-spacing: -0.015em;
-  margin: 0;
-}
-
-.result .types { color: var(--muted); margin: 0; font-size: 0.95rem; }
-
-.result .facts {
-  grid-column: 1 / -1;
-  margin: 0.2rem 0 0;
-  font-size: 0.92rem;
-  color: var(--muted);
-}
-
-.result button {
-  align-self: start;
-  font: 600 0.9rem/1 var(--body);
+.postcard {
+  background: var(--card);
   color: var(--ink);
-  background: none;
-  border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  padding: 1.15rem 1.2rem 1rem;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.55rem;
+  box-shadow: 0 1px 0 rgba(30, 42, 50, 0.25), 0 12px 24px -14px rgba(30, 42, 50, 0.6);
+}
+.postcard[aria-current="true"] { outline: 4px solid var(--sun); }
+
+.postcard header { display: flex; justify-content: space-between; align-items: start; gap: 0.75rem; }
+.postcard h3 { font: 400 1.6rem/1.1 var(--story); margin: 0; }
+
+.stamp {
+  flex: none;
+  font: 600 0.85rem/1 var(--ui);
+  color: var(--ink);
+  background: #fff;
+  border: 2px dashed var(--ink);
+  border-radius: 4px;
+  padding: 0.55rem 0.7rem;
+  min-height: 44px;
   cursor: pointer;
 }
-.result button:hover { background: var(--ink); color: var(--paper); }
-.result button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.result[aria-current="true"] h3 { color: var(--accent); }
-.result[aria-current="true"] button { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stamp:hover { background: var(--sun); border-style: solid; }
+.stamp:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.postcard[aria-current="true"] .stamp { background: var(--sun); border-style: solid; }
 
-/* The month ribbon: suggested months in the accent, the rest in grey. */
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.chips li {
+  font: 600 0.8rem/1 var(--ui);
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 45%, #fff);
+  color: var(--ink);
+}
+.chips .mint { --c: var(--mint); }
+.chips .sky { --c: var(--sky); }
+.chips .lilac { --c: var(--lilac); }
+
+.facts { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
 .ribbon {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 3px;
-  margin: 0.7rem 0 0;
+  margin: 0.25rem 0 0;
   padding: 0;
   list-style: none;
-  max-width: 26rem;
 }
 .ribbon li {
   text-align: center;
-  font-size: 0.72rem;
-  line-height: 1;
-  color: var(--grey);
-  padding-top: 0.45rem;
-  border-top: 6px solid #E3E7EA;
+  font: 600 0.7rem/1 var(--ui);
+  color: #8A949B;
+  padding-top: 0.4rem;
+  border-top: 7px solid var(--off);
 }
-.ribbon li.on { color: var(--accent); font-weight: 700; border-top-color: var(--accent); }
+.ribbon li.on { color: var(--ink); border-top-color: var(--m); }
+.ribbon.hot { --m: var(--hot); }
+.ribbon.cold { --m: var(--cold); }
+.ribbon.cheap { --m: var(--cheap); }
+.ribbon.fixed { --m: var(--ink); }
 
-.chosen {
-  margin-top: 2rem;
-  font: 600 1.3rem/1.35 var(--display);
+.more, .chosen {
+  max-width: 76rem;
+  margin: 1.5rem auto 0;
+  color: #fff;
 }
+.more { font: 600 1rem/1.4 var(--ui); }
+.chosen { font: 400 clamp(1.4rem, 3vw, 1.9rem)/1.35 var(--story); }
 
 footer {
-  padding: 1.5rem clamp(1.25rem, 5vw, 4.5rem) 2.5rem;
-  color: var(--muted);
+  padding: 1.5rem max(6vw, 1.25rem) 2.5rem;
+  color: var(--foam);
   font-size: 0.85rem;
-  border-top: 1px solid var(--rule);
 }
-footer p { max-width: 60rem; margin: 0; }
-footer a { color: var(--ink); }
-
-@media (max-width: 860px) {
-  main { grid-template-columns: 1fr; min-height: 0; }
-  .answer { border-left: 0; border-top: 1px solid var(--rule); }
-}
+footer p { max-width: 54rem; margin: 0 auto; }
+footer a { color: #fff; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .result { animation: arrive 260ms ease-out both; }
-  @keyframes arrive { from { opacity: 0; transform: translateY(4px); } }
+  .postcard { animation: land 320ms cubic-bezier(.2, .8, .3, 1) both; }
+  .postcard:nth-child(2) { animation-delay: 40ms; }
+  .postcard:nth-child(3) { animation-delay: 80ms; }
+  .postcard:nth-child(n+4) { animation-delay: 120ms; }
+  @keyframes land { from { opacity: 0; transform: translateY(10px) rotate(-1deg); } }
 }
