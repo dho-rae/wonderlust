@@ -1,0 +1,128 @@
+"""Download the open data Wonderlust v2 is built on.
+
+Reads data/places.csv and writes:
+
+    data/sources/climate_monthly.csv   monthly average high, low and rainfall
+                                       for every destination (NASA POWER)
+    data/sources/price_level.csv       price level ratio by country and year
+                                       (World Bank, PA.NUS.PPPC.RF)
+    data/sources/fetch_log.json        when it ran and what period the data covers
+
+Standard library only; run from the repo folder:
+
+    python3 scripts/fetch_sources.py
+
+It's safe to stop and rerun: places already downloaded are skipped.
+Sources and licences are listed in the README.
+"""
+
+import csv
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PLACES = ROOT / "data" / "places.csv"
+OUT = ROOT / "data" / "sources"
+
+POWER_URL = ("https://power.larc.nasa.gov/api/temporal/climatology/point"
+             "?parameters=T2M_MAX,T2M_MIN,PRECTOTCORR&community=RE"
+             "&latitude={lat}&longitude={lon}&format=JSON")
+WORLD_BANK_URL = ("https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPPC.RF"
+                  "?format=json&per_page=20000&date=2015:2024")
+MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+          "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+DAYS_IN_MONTH = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+
+def get_json(url, tries=4):
+    for attempt in range(1, tries + 1):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "wonderlust-portfolio/2.0"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.load(resp)
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as err:
+            if attempt == tries:
+                raise
+            wait = 5 * attempt
+            print(f"    retrying in {wait}s ({err})")
+            time.sleep(wait)
+
+
+def fetch_climate(places):
+    path = OUT / "climate_monthly.csv"
+    done = set()
+    if path.exists():
+        with open(path, newline="", encoding="utf-8") as f:
+            done = {row["destination"] for row in csv.DictReader(f)}
+    todo = [p for p in places if p["destination"] not in done]
+    print(f"Climate: {len(done)} already saved, {len(todo)} to download.")
+
+    new_file = not path.exists()
+    period = None
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        if new_file:
+            writer.writerow(["destination", "month", "high_c", "low_c", "rain_mm"])
+        for i, p in enumerate(todo, 1):
+            data = get_json(POWER_URL.format(lat=p["lat"], lon=p["lon"]))
+            values = data["properties"]["parameter"]
+            header = data.get("header", {})
+            period = f"{header.get('start', '?')}-{header.get('end', '?')}"
+            for m, days in zip(MONTHS, DAYS_IN_MONTH):
+                rain_per_day = values["PRECTOTCORR"][m]
+                writer.writerow([p["destination"], m.title(),
+                                 round(values["T2M_MAX"][m], 1),
+                                 round(values["T2M_MIN"][m], 1),
+                                 round(rain_per_day * days)])
+            f.flush()
+            print(f"  [{i}/{len(todo)}] {p['destination']}")
+            time.sleep(0.5)  # be polite to a free public service
+    return period
+
+
+def fetch_price_levels():
+    print("Price levels: downloading from the World Bank...")
+    meta, rows = get_json(WORLD_BANK_URL)
+    path = OUT / "price_level.csv"
+    kept = 0
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["iso2", "iso3", "country", "year", "price_level_ratio"])
+        for r in rows:
+            if r.get("value") is None:
+                continue
+            writer.writerow([r["country"]["id"], r["countryiso3code"], r["country"]["value"],
+                             r["date"], r["value"]])
+            kept += 1
+    print(f"  saved {kept} country-year values (World Bank last updated {meta.get('lastupdated', '?')}).")
+    return meta.get("lastupdated")
+
+
+def main():
+    if not PLACES.exists():
+        sys.exit("Can't find data/places.csv. Run this from the wonderlust folder.")
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(PLACES, newline="", encoding="utf-8") as f:
+        places = list(csv.DictReader(f))
+
+    period = fetch_climate(places)
+    wb_updated = fetch_price_levels()
+
+    log_path = OUT / "fetch_log.json"
+    log = json.loads(log_path.read_text()) if log_path.exists() else {}
+    log.update({"fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "places": len(places),
+                "world_bank_last_updated": wb_updated})
+    if period:
+        log["nasa_power_climatology_period"] = period
+    log_path.write_text(json.dumps(log, indent=2))
+    print("All done. Tell Claude it's finished.")
+
+
+if __name__ == "__main__":
+    main()

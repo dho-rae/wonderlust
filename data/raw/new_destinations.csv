@@ -1,0 +1,212 @@
+destination,place,country
+Prague,Prague,CZ
+Vienna,Vienna,AT
+Kraków,Kraków,PL
+Copenhagen,Copenhagen,DK
+Stockholm,Stockholm,SE
+Oslo,Oslo,NO
+Tallinn,Tallinn,EE
+Riga,Riga,LV
+Lake Bled,Bled,SI
+Ljubljana,Ljubljana,SI
+Split,Split,HR
+Kotor,Kotor,ME
+Athens,Athens,GR
+Crete,Chania,GR
+Mykonos,Mykonos,GR
+Malta,Valletta,MT
+Sicily,Palermo,IT
+Sardinia,Cagliari,IT
+Amalfi Coast,Amalfi,IT
+Bologna,Bologna,IT
+Cinque Terre,Monterosso al Mare,IT
+Madrid,Madrid,ES
+San Sebastián,San Sebastián,ES
+Mallorca,Palma,ES
+Tenerife,Santa Cruz de Tenerife,ES
+Madeira,Funchal,PT
+Azores,Ponta Delgada,PT
+Nice,Nice,FR
+Lyon,Lyon,FR
+Bordeaux,Bordeaux,FR
+Chamonix,Chamonix-Mont-Blanc,FR
+Provence,Avignon,FR
+Corsica,Ajaccio,FR
+Munich,Munich,DE
+Interlaken,Interlaken,CH
+Isle of Skye,Portree,GB
+Lake District,Keswick,GB
+Cornwall,St Ives,GB
+Galway,Galway,IE
+Tromsø,Tromsø,NO
+Lofoten,Svolvær,NO
+Lapland,Rovaniemi,FI
+Faroe Islands,Tórshavn,FO
+Sarajevo,Sarajevo,BA
+Brașov,Brașov,RO
+Sofia,Sofia,BG
+Tbilisi,Tbilisi,GE
+Lake Ohrid,Ohrid,MK
+Albanian Riviera,Sarandë,AL
+Cappadocia,Göreme,TR
+Antalya,Antalya,TR
+Petra,Wadi Musa,JO
+Wadi Rum,Aqaba,JO
+Muscat,Muscat,OM
+Abu Dhabi,Abu Dhabi,AE
+Doha,Doha,QA
+Beirut,Beirut,LB
+Cairo,Cairo,EG
+Luxor,Luxor,EG
+Dahab,Dahab,EG
+Fes,Fes,MA
+Chefchaouen,Chefchaouen,MA
+Essaouira,Essaouira,MA
+Tunis,Tunis,TN
+Djerba,Houmt Souk,TN
+Zanzibar,Zanzibar,TZ
+Serengeti,Arusha,TZ
+Kilimanjaro,Moshi,TZ
+Nairobi,Nairobi,KE
+Maasai Mara,Narok,KE
+Lamu,Lamu,KE
+Kigali,Kigali,RW
+Victoria Falls,Livingstone,ZM
+Okavango Delta,Maun,BW
+Namib Desert,Swakopmund,NA
+Kruger,Mbombela,ZA
+Garden Route,Knysna,ZA
+Madagascar,Antananarivo,MG
+Mauritius,Port Louis,MU
+Seychelles,Victoria,SC
+Dakar,Dakar,SN
+Accra,Accra,GH
+Lagos,Lagos,NG
+Addis Ababa,Addis Ababa,ET
+Cape Verde,Espargos,CV
+Jaipur,Jaipur,IN
+Udaipur,Udaipur,IN
+Kerala,Kochi,IN
+Mumbai,Mumbai,IN
+Varanasi,Varanasi,IN
+Darjeeling,Darjeeling,IN
+Ladakh,Leh,IN
+Colombo,Colombo,LK
+Ella,Ella,LK
+Galle,Galle,LK
+Kandy,Kandy,LK
+Maldives,Malé,MV
+Kathmandu,Kathmandu,NP
+Bhutan,Paro,BT
+Hunza Valley,Karimabad,PK
+Seoul,Seoul,KR
+Busan,Busan,KR
+Jeju,Jeju City,KR
+Osaka,Osaka,JP
+Hokkaido,Sapporo,JP
+Okinawa,Naha,JP
+Hiroshima,Hiroshima,JP
+Beijing,Beijing,CN
+Chengdu,Chengdu,CN
+Guilin,Guilin,CN
+Xi'an,Xi'an,CN
+Macau,Macau,MO
+Hualien,Hualien City,TW
+Ulaanbaatar,Ulaanbaatar,MN
+Kuala Lumpur,Kuala Lumpur,MY
+Penang,George Town,MY
+Langkawi,Kuah,MY
+Malacca,Malacca,MY
+Yogyakarta,Yogyakarta,ID
+Lombok,Mataram,ID
+Komodo,Labuan Bajo,ID
+Raja Ampat,Sorong,ID
+Luang Prabang,Luang Prabang,LA
+Ha Long Bay,Ha Long,VN
+Sapa,Sa Pa,VN
+Phnom Penh,Phnom Penh,KH
+Kampot,Kampot,KH
+Krabi,Krabi,TH
+Pai,Pai,TH
+Siargao,General Luna,PH
+Cebu,Cebu City,PH
+Boracay,Malay,PH
+Sydney,Sydney,AU
+Melbourne,Melbourne,AU
+Great Barrier Reef,Cairns,AU
+Uluru,Yulara,AU
+Tasmania,Hobart,AU
+Perth,Perth,AU
+Whitsundays,Airlie Beach,AU
+Auckland,Auckland,NZ
+Wellington,Wellington,NZ
+Fiji,Nadi,FJ
+Samoa,Apia,WS
+Cook Islands,Avarua,CK
+New Caledonia,Nouméa,NC
+Vanuatu,Port Vila,VU
+San Francisco,San Francisco,US
+Los Angeles,Los Angeles,US
+San Diego,San Diego,US
+Seattle,Seattle,US
+Chicago,Chicago,US
+Austin,Austin,US
+Nashville,Nashville,US
+Washington DC,Washington,US
+Charleston,Charleston,US
+Yosemite,Mariposa,US
+Grand Canyon,Flagstaff,US
+Yellowstone,West Yellowstone,US
+Zion,Springdale,US
+Big Sur,Monterey,US
+Maui,Kahului,US
+Alaska,Anchorage,US
+Key West,Key West,US
+Montreal,Montreal,CA
+Quebec City,Québec,CA
+Toronto,Toronto,CA
+Jasper,Jasper,CA
+Tofino,Tofino,CA
+Nova Scotia,Halifax,CA
+Oaxaca,Oaxaca,MX
+Puerto Vallarta,Puerto Vallarta,MX
+Mérida,Mérida,MX
+Guanajuato,Guanajuato,MX
+Cabo San Lucas,Cabo San Lucas,MX
+San Cristóbal de las Casas,San Cristóbal de las Casas,MX
+Antigua Guatemala,Antigua Guatemala,GT
+Lake Atitlán,Panajachel,GT
+Belize,San Pedro,BZ
+Panama City,Panama City,PA
+Bocas del Toro,Bocas del Toro,PA
+Monteverde,Santa Elena,CR
+Havana,Havana,CU
+San Juan,San Juan,PR
+Jamaica,Montego Bay,JM
+Barbados,Bridgetown,BB
+Saint Lucia,Castries,LC
+Curaçao,Willemstad,CW
+Punta Cana,Punta Cana,DO
+Bahamas,Nassau,BS
+Cartagena,Cartagena,CO
+Bogotá,Bogotá,CO
+Lima,Lima,PE
+Arequipa,Arequipa,PE
+Amazon (Peru),Iquitos,PE
+Quito,Quito,EC
+Galápagos,Puerto Ayora,EC
+La Paz,La Paz,BO
+Salar de Uyuni,Uyuni,BO
+Santiago,Santiago,CL
+Valparaíso,Valparaíso,CL
+Atacama Desert,San Pedro de Atacama,CL
+Easter Island,Hanga Roa,CL
+Mendoza,Mendoza,AR
+Bariloche,San Carlos de Bariloche,AR
+Iguazú Falls,Puerto Iguazú,AR
+Salta,Salta,AR
+Montevideo,Montevideo,UY
+Florianópolis,Florianópolis,BR
+Salvador,Salvador,BR
+Paraty,Paraty,BR
+Amazon (Brazil),Manaus,BR
