@@ -4,7 +4,7 @@
 
 Wonderlust picks three places for your next trip from 300 around the world. You fill in a short story about the trip ("I'm travelling in May, it's going to be a week away, flying from Leeds...") and say what matters most to you and what matters second: how you'd like to spend your days, keeping costs down, the weather, or a language you'd like to practise. As you go, it tells you what it's doing with each answer and how many places are still a good fit, then deals out three airmail postcards.
 
-It began as my final project for CS521 (Information Structures with Python) at Boston University in spring 2024: a terminal program over 89 destinations I'd labelled by hand. In 2026 I rebuilt it: fixed the bugs, swapped my hand-made weather and price labels for real climate and price data, grew the list to 300 places, and gave it a web front end.
+Wonderlust started life as my final project for CS521 (Information Structures with Python) at Boston University in spring 2024. The brief was Python only, so it was a terminal program: you answered questions at the command line and it searched 89 destinations I'd labelled by hand. In 2026 I came back to it to turn it into something people could actually play with. I swapped my hand-made labels for real climate and price data, grew the list to 300 places, and built a web version on top. The Python planner is still the heart of it. The web page runs a JavaScript copy, tested against the Python on 864 sets of answers so the two always agree.
 
 ## How it works
 
@@ -45,22 +45,19 @@ On the web page, a small number under each answer counts the places that are sti
 
 Climate and prices are downloaded with `scripts/fetch_sources.py` (standard library only); the other `scripts/build_*.py` files rebuild everything in `data/` from there.
 
-## What changed from the 2024 version
+## What's new since 2024
 
-The original code is kept in [`archive/`](archive/dream_vacation_planner_2024.py) for comparison.
+The original course submission is kept in [`archive/`](archive/dream_vacation_planner_2024.py).
 
-| In 2024 | Now |
+| 2024 | 2026 |
 |---|---|
-| The low-budget path never finished: `"1" not in range(1, 3)` compares a string with integers, so it asked for the budget forever | Every answer is checked against the menu, and asked again if it doesn't fit |
-| An unexpected answer to the second question crashed the program | As above |
-| The second question could offer the first priority again | It's removed from the menu |
-| Data typos ("Rio ee Janeiro", "Queensland") silently dropped cities | One cleaned dataset, with tests that every place has complete data |
-| Hot, cold and low-cost months were my own labels | Real monthly temperature, rainfall and price data |
-| Four hub airports, with proximity ranked by hand (some wrongly) | Your country's main airport or the nearest of 32 hubs, by distance |
-| Trip types only matched in exact order | Either order counts, with your order scoring higher |
-| Each priority filtered the list, so two priorities often left nothing | Places are scored and ranked; only flight time is a hard limit |
-| 89 places, budget and season only | 300 places, plus trip length, a language to practise and going solo |
-| About 120 lines of duplicated logic, and the program ran on import | Pure scoring functions kept apart from the question-and-answer code |
+| A terminal program | The same Python planner, plus a web page anyone can try |
+| 89 places, with weather and price seasons labelled by hand | 300 places, with real monthly temperature, rainfall and price data |
+| Four hub airports | Your country's main airport, or the nearest of 32 world hubs |
+| Each priority narrowed the list down | Places are scored and ranked, so there's always a shortlist |
+| Budget, season and trip type | Plus trip length, a language to practise and going solo |
+| Trip types matched in your order | Either order counts, with your order scoring higher |
+| Checked by hand | 343 automated tests, run on every push |
 
 ## Run it
 
