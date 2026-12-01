@@ -309,7 +309,9 @@ function updateNotes() {
 
 // ---- where you're flying from: a city, and its country if that's unclear --
 let cities = null;
-const loadCities = () => (cities ??= fetch("data/cities.json").then(r => r.json()));
+// A 0 in place of the key list means the city is typed as its own name, lower-cased.
+const loadCities = () => (cities ??= fetch("data/cities.json").then(r => r.json())
+  .then(list => { for (const c of list) if (c[4] === 0) c[4] = [c[0].toLowerCase()]; return list; }));
 const nameOfCode = code => Object.keys(origins).find(n => origins[n].code === code);
 
 function needCountry() {
