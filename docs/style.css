@@ -1,31 +1,32 @@
 /*
-  VOICE   a bedtime story for grown-up travellers: warm, a little playful
-  IDEA    a storybook you finish yourself; the ending arrives as postcards
-  PICTURE the filled-in sentences, each topic in its own colour
-  COLOUR  deep sea teal page, six bright fill-in inks, a sunset band for the postcards
-  TYPE    Young Serif for the story, Figtree for everything practical
+  VOICE   a story for grown-up travellers: warm, a little playful
+  IDEA    a story you finish yourself, typed out line by line; the ending
+          arrives as three real postcards dealt onto the desk
+  PICTURE the filled-in sentences, then airmail postcards with stamps
+  COLOUR  deep sea teal page, six bright fill-in inks, airmail red and blue
+  TYPE    one story face (swap --story), Figtree for everything practical
 */
 :root {
-  --sea: #0E3B43;        /* story page */
-  --sea-2: #155159;
-  --foam: #B9D3D6;       /* secondary text on the sea */
-  --sunset: #C8452C;     /* postcard band */
-  --card: #FFFFFF;
+  --sea: #0E3B43;
+  --foam: #B9D3D6;
+  --card: #FFFDF7;
   --ink: #1E2A32;
   --muted: #5B6770;
 
-  /* one ink per topic, shared by the fill-in and the matching postcard detail */
-  --sun: #FFD166;        /* month */
-  --pink: #FF9EC7;       /* priorities */
-  --mint: #7BE0AD;       /* kind of trip */
-  --sky: #8EC9FF;        /* budget and flights */
-  --coral: #FF8C69;      /* weather */
-  --lilac: #C9B2FF;      /* companions */
+  /* one ink per topic, shared by the fill-in and its panel */
+  --sun: #FFD166;   /* months */
+  --pink: #FF9EC7;  /* priorities */
+  --mint: #7BE0AD;  /* how I spend my days */
+  --sky: #8EC9FF;   /* trip and flights */
+  --coral: #FF8C69; /* weather */
+  --lilac: #C9B2FF; /* companions, language */
 
-  /* month ribbon */
+  --airmail-red: #C8102E;
+  --airmail-blue: #1F4E9C;
+
   --hot: #E8590C;
   --cold: #1C7ED6;
-  --cheap: #2B8A3E;
+  --pleasant: #2B8A3E;
   --off: #E6EBEE;
 
   --story: "Young Serif", Georgia, serif;
@@ -46,27 +47,52 @@ body {
 /* ---- the story ----------------------------------------------------- */
 
 .story {
-  padding: clamp(2.5rem, 7vw, 5.5rem) max(6vw, 1.25rem) clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(2.5rem, 7vw, 5.5rem) max(6vw, 1.25rem) clamp(3rem, 8vw, 6rem);
   max-width: 54rem;
   margin: 0 auto;
+  min-height: 80vh;
 }
 
 h1 {
-  font: 400 clamp(2.4rem, 6.5vw, 4.2rem)/1.02 var(--story);
+  font: 400 clamp(2.4rem, 6.5vw, 4.2rem)/1.04 var(--story);
   letter-spacing: -0.02em;
-  margin: 0 0 0.9rem;
+  margin: 0 0 clamp(2rem, 5vw, 3.25rem);
   color: #fff;
   text-wrap: balance;
 }
 
-.lede { color: var(--foam); margin: 0 0 2.6rem; font-size: 1.05rem; }
-
-.sentences p,
-.ending {
-  font: 400 clamp(1.35rem, 3vw, 1.85rem)/1.65 var(--story);
+.sentences p, .ending {
+  font: 400 clamp(1.3rem, 3vw, 1.8rem)/1.7 var(--story);
   margin: 0 0 1rem;
 }
+.caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 1em;
+  margin-left: 0.04em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
 
+.sentences .aside {
+  font: 400 1rem/1.45 var(--ui);
+  color: var(--foam);
+  margin: -0.6rem 0 1.2rem;
+}
+.sentences .aside:empty { display: none; }
+
+.ending { color: var(--foam); margin-top: 2rem; }
+.reopen {
+  font: 600 1rem/1 var(--ui);
+  margin-left: 0.5rem;
+  vertical-align: 0.15em;
+}
+
+/* ---- the fill-ins: one style for every question ------------------- */
+
+.field { position: relative; display: inline-block; }
 .fill {
   font: inherit;
   color: var(--c);
@@ -74,84 +100,191 @@ h1 {
   border: 0;
   border-bottom: 3px solid var(--c);
   border-radius: 0;
-  padding: 0 0.1em;
+  padding: 0 1.05em 0 0.1em;
   margin: 0 0.05em;
-  -webkit-appearance: none;
-  appearance: none;
   cursor: pointer;
-}
-.fill.sun { --c: var(--sun); }
-.fill.pink { --c: var(--pink); }
-.fill.mint { --c: var(--mint); }
-.fill.sky { --c: var(--sky); }
-.fill.coral { --c: var(--coral); }
-.fill.lilac { --c: var(--lilac); }
-
-select.fill {
-  padding-right: 0.95em;
+  text-align: left;
   background-image: linear-gradient(45deg, transparent 50%, var(--c) 50%),
                     linear-gradient(135deg, var(--c) 50%, transparent 50%);
   background-position: calc(100% - 0.45em) 58%, calc(100% - 0.2em) 58%;
   background-size: 0.25em 0.25em;
   background-repeat: no-repeat;
 }
-select.fill option { color: var(--ink); background: #fff; }
-input.fill { cursor: text; max-width: 100%; }
-input.fill::placeholder { color: var(--c); opacity: 0.6; }
-input.fill::-webkit-calendar-picker-indicator { display: none !important; }
+.fill.empty { color: color-mix(in srgb, var(--c) 65%, transparent); border-bottom-style: dashed; }
 .fill:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.sun { --c: var(--sun); }
+.pink { --c: var(--pink); }
+.mint { --c: var(--mint); }
+.sky { --c: var(--sky); }
+.coral { --c: var(--coral); }
+.lilac { --c: var(--lilac); }
 
-.aside {
-  display: block;
-  font: 400 1rem/1.45 var(--ui);
-  color: var(--foam);
-  margin-top: 0.3rem;
+.panel {
+  position: absolute; z-index: 20; top: calc(100% + 0.5rem); left: 0;
+  width: max-content; max-width: min(24rem, 88vw);
+  background: #fff; color: var(--ink);
+  border-radius: 8px; border-top: 5px solid var(--c);
+  padding: 0.8rem;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55);
+  font: 400 1rem/1.3 var(--ui);
 }
-
-.ending { color: var(--foam); margin-top: 2rem; }
-.ending b { font-weight: 400; color: #fff; }
-
-/* ---- the postcards --------------------------------------------------- */
-
-.shortlist {
-  background: var(--sunset);
-  padding: clamp(2rem, 5vw, 3.5rem) max(6vw, 1.25rem) clamp(2.5rem, 6vw, 4rem);
+.panel.right { left: auto; right: 0; }
+.options { display: grid; gap: 0.35rem; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); }
+.options button {
+  font: 600 0.95rem/1.15 var(--ui);
+  min-height: 44px; padding: 0.45rem 0.8rem;
+  border-radius: 6px; cursor: pointer; text-align: left;
+  border: 1.5px solid #CBD3D8; background: #fff; color: var(--ink);
 }
-
-.postcards {
-  list-style: none;
-  margin: 0 auto;
-  padding: 0;
-  max-width: 82rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
-  gap: 1.1rem;
+.options button:hover { border-color: var(--ink); }
+.options button[aria-pressed="true"], .options button[aria-selected="true"] {
+  background: color-mix(in srgb, var(--c) 55%, #fff); border-color: color-mix(in srgb, var(--c) 70%, var(--ink));
 }
+.options button:focus-visible, .panel-actions button:focus-visible, .panel input:focus-visible {
+  outline: 3px solid var(--ink); outline-offset: 2px;
+}
+.months { --cols: 4; width: min(22rem, 84vw); }
+.months button { text-align: center; }
+.panel input {
+  width: 100%; font: 400 1rem/1.2 var(--ui); padding: 0.6rem 0.7rem; margin-bottom: 0.5rem;
+  border: 1.5px solid #CBD3D8; border-radius: 6px; color: var(--ink);
+}
+.scrolling { max-height: 16rem; overflow-y: auto; }
+.panel-actions { display: flex; justify-content: space-between; margin-top: 0.6rem; }
+.panel-actions button {
+  font: 600 0.9rem/1 var(--ui); background: none; border: 0; color: var(--ink);
+  padding: 0.6rem 0.2rem; cursor: pointer; text-decoration: underline;
+}
+.hint { margin: 0.3rem 0.2rem 0; font-size: 0.85rem; color: var(--muted); }
+
+/* ---- buttons --------------------------------------------------------- */
+
+.btn {
+  font: 600 0.95rem/1 var(--ui);
+  min-height: 44px; padding: 0.7rem 1.1rem;
+  border-radius: 999px; cursor: pointer;
+  background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+.btn:hover { background: rgba(255, 255, 255, 0.12); }
+.btn-solid { background: var(--sun); color: var(--ink); border-color: var(--sun); }
+.btn-solid:hover { background: #ffdd8a; }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.btn[disabled] { opacity: 0.4; cursor: default; }
+
+/* ---- the desk: postcards laid over the story ------------------------ */
+
+.desk {
+  position: fixed; inset: 0; z-index: 50;
+  background: color-mix(in srgb, var(--sea) 78%, transparent);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+  display: grid; place-items: center;
+  padding: 1.5rem 1rem 2rem;
+}
+.desk[hidden] { display: none; }
+.desk-inner { width: min(44rem, 100%); display: grid; gap: 1.4rem; justify-items: center; }
+.stack { margin-bottom: 1.2rem; }
+.desk-title { font: 400 clamp(1.4rem, 3vw, 1.9rem)/1.2 var(--story); margin: 0; }
+.stack {
+  list-style: none; margin: 0; padding: 0;
+  position: relative; width: 100%;
+  aspect-ratio: 3 / 2;
+}
+.desk-controls, .desk-actions { display: flex; gap: 0.75rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+.counter { margin: 0; min-width: 5.5rem; text-align: center; font: 600 0.95rem/1 var(--ui); color: var(--foam); }
+.chosen { margin: 0; font: 400 clamp(1.2rem, 2.6vw, 1.6rem)/1.35 var(--story); text-align: center; min-height: 1.4em; }
+
+/* ---- the postcard --------------------------------------------------- */
 
 .postcard {
-  background: var(--card);
+  position: absolute; inset: 0;
+  /* airmail trim */
+  padding: 11px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(-45deg,
+    var(--airmail-red) 0 16px, #fff 16px 24px, var(--airmail-blue) 24px 40px, #fff 40px 48px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15), 0 26px 46px -18px rgba(0, 0, 0, 0.65);
+  transition: transform 520ms cubic-bezier(.2, .8, .25, 1), opacity 360ms ease;
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
   color: var(--ink);
-  border-radius: 6px;
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
-  box-shadow: 0 1px 0 rgba(30, 42, 50, 0.25), 0 12px 24px -14px rgba(30, 42, 50, 0.6);
 }
-.postcard[aria-current="true"] { outline: 4px solid var(--sun); }
+.postcard.dealt { animation: deal 640ms cubic-bezier(.2, .8, .25, 1) both; animation-delay: var(--delay, 0ms); }
+@keyframes deal {
+  from { opacity: 0; transform: translate(-30vw, 60vh) rotate(-24deg); }
+}
+.postcard:not(.top) { pointer-events: none; }
+.postcard[data-chosen="true"] .face { box-shadow: inset 0 0 0 4px var(--sun); }
 
-/* The band takes the colour of the place's main trip type. */
-.pc-top {
-  background: var(--t, #E6EBEE);
-  padding: 0.9rem 1.1rem 0.8rem;
+.face {
+  height: 100%;
+  background: var(--card);
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0 0.75rem;
-  align-items: start;
+  grid-template-columns: 1.08fr 1px 1fr;
+  gap: 0 1.1rem;
+  padding: clamp(0.8rem, 2.4vw, 1.3rem);
+  overflow: hidden;
 }
-.pc-top h3 { font: 400 1.6rem/1.1 var(--story); margin: 0; }
-.pc-top .country { margin: 0.15rem 0 0; font: 600 0.85rem/1.2 var(--ui); color: rgba(30, 42, 50, 0.75); }
-.price { font: 800 1rem/1 var(--ui); letter-spacing: 0.06em; color: var(--ink); text-align: right; padding-top: 0.3rem; }
-.price .rest { color: rgba(30, 42, 50, 0.25); }
+.rule { background: #C9C2B2; margin: 0.4rem 0; }
+
+.message { display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 0.35rem; }
+.message .rank { font: 600 0.8rem/1 var(--ui); color: var(--muted); margin: 0; }
+.message h3 { font: 400 clamp(1.7rem, 5vw, 2.8rem)/1.02 var(--story); margin: 0; }
+.message .country { margin: 0; font: 600 0.9rem/1.2 var(--ui); color: var(--muted); }
+.days { list-style: none; counter-reset: day; padding: 0; margin: 0.6rem 0 0; font: 400 clamp(1rem, 2.6vw, 1.25rem)/1.5 var(--story); }
+.days li { counter-increment: day; }
+.days li::before { content: counter(day) ") "; font: 600 0.85rem/1 var(--ui); color: var(--muted); }
+.ribbon { grid-row: 5; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ribbon li { text-align: center; font: 600 0.62rem/1 var(--ui); color: #8A949B; padding-top: 0.3rem; border-top: 6px solid var(--off); }
+.ribbon li.on { color: var(--ink); border-top-color: var(--m); }
+.ribbon.hot { --m: var(--hot); }
+.ribbon.cold { --m: var(--cold); }
+.ribbon.mild, .ribbon.pleasant { --m: var(--pleasant); }
+.ribbon-key { grid-row: 6; margin: 0.25rem 0 0; font-size: 0.78rem; color: var(--muted); }
+
+.address { position: relative; display: grid; grid-template-rows: auto 1fr; }
+.stamp-row { display: flex; justify-content: flex-end; position: relative; min-height: 8rem; }
+
+/* perforated stamp in the colour of the main trip type: the holes show
+   the card through them, only round the edge (the art covers the middle) */
+.stamp {
+  width: clamp(5.4rem, 14vw, 7rem); aspect-ratio: 4 / 5;
+  padding: 6px;
+  background: radial-gradient(circle, transparent 2.6px, #fff 3.1px) -5px -5px / 10px 10px;
+  rotate: 3deg;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.25));
+}
+.stamp-art {
+  height: 100%;
+  background: var(--t, #E6EBEE);
+  display: grid; align-content: space-between; justify-items: center;
+  padding: 0.35rem 0.2rem;
+  text-align: center;
+  outline: 1px solid rgba(30, 42, 50, 0.35); outline-offset: -3px;
+}
+.stamp-code { font: 400 clamp(1.8rem, 4.6vw, 2.4rem)/1 var(--story); }
+.stamp-name { font: 600 0.7rem/1.1 var(--ui); }
+.stamp-price { font: 800 0.85rem/1 var(--ui); letter-spacing: 0.08em; }
+.stamp-price .rest { opacity: 0.3; }
+
+.postmark {
+  position: absolute; right: clamp(4.2rem, 11vw, 5.6rem); top: 1.4rem;
+  width: 4.6rem; height: 4.6rem; border-radius: 50%;
+  border: 2px solid rgba(31, 78, 156, 0.75);
+  color: rgba(31, 78, 156, 0.9);
+  display: grid; place-content: center; text-align: center;
+  font: 600 0.72rem/1.15 var(--ui);
+  rotate: -12deg;
+  background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(31, 78, 156, 0.08) 5px 6px);
+}
+.postmark b { display: block; font: 800 1.15rem/1 var(--ui); }
+
+.lines { list-style: none; margin: 0.4rem 0 0; padding: 0; align-self: end; }
+.lines li {
+  border-bottom: 1px solid #C9C2B2;
+  padding: 0.5rem 0 0.2rem;
+  font: 400 clamp(0.9rem, 2.2vw, 1.05rem)/1.25 var(--story);
+}
+
 .t-luxury { --t: #F5D98A; }
 .t-wellness { --t: #BFE5D8; }
 .t-urban { --t: #D2C6F3; }
@@ -160,60 +293,15 @@ input.fill::-webkit-calendar-picker-indicator { display: none !important; }
 .t-adventure { --t: #F2A99E; }
 .t-nature { --t: #BEDDB0; }
 
-.pc-days { margin: 0; padding: 0.8rem 1.1rem 0; list-style: none; counter-reset: day; font: 400 1.05rem/1.45 var(--story); }
-.pc-days li { counter-increment: day; }
-.pc-days li::before { content: counter(day) ") "; color: var(--muted); font: 600 0.9rem/1 var(--ui); }
-.facts { margin: 0; padding: 0.45rem 1.1rem 0; font-size: 0.9rem; color: var(--muted); }
-.pc-foot { padding: 0.7rem 1.1rem 1rem; display: grid; gap: 0.45rem; }
-.pc-foot .row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
-.match { font: 600 0.8rem/1 var(--ui); color: var(--muted); margin: 0; }
-.match b { color: var(--ink); }
-
-.stamp {
-  font: 600 0.85rem/1 var(--ui);
-  color: var(--ink);
-  background: #fff;
-  border: 2px dashed var(--ink);
-  border-radius: 4px;
-  padding: 0.5rem 0.75rem;
-  min-height: 40px;
-  cursor: pointer;
+@media (max-width: 560px) {
+  .stack { aspect-ratio: 3 / 4.6; }
+  .face { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; gap: 0.6rem; }
+  .rule { height: 1px; margin: 0; }
+  .stamp-row { min-height: 7rem; }
+  .message { grid-template-rows: auto auto auto auto auto; }
+  .ribbon { grid-row: auto; margin-top: 0.4rem; }
+  .ribbon-key { grid-row: auto; }
 }
-.stamp:hover { background: var(--sun); border-style: solid; }
-.stamp:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.postcard[aria-current="true"] .stamp { background: var(--sun); border-style: solid; }
-.note { margin: 0; font-size: 0.85rem; color: var(--muted); }
-
-.ribbon {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 3px;
-  margin: 0.25rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.ribbon li {
-  text-align: center;
-  font: 600 0.7rem/1 var(--ui);
-  color: #8A949B;
-  padding-top: 0.4rem;
-  border-top: 7px solid var(--off);
-}
-.ribbon li.on { color: var(--ink); border-top-color: var(--m); }
-.ribbon.hot { --m: var(--hot); }
-.ribbon.cold { --m: var(--cold); }
-.ribbon.cheap { --m: var(--cheap); }
-.ribbon.mild { --m: var(--cheap); }
-.ribbon.pleasant { --m: var(--cheap); }
-.ribbon.fixed { --m: var(--ink); }
-
-.more, .chosen {
-  max-width: 76rem;
-  margin: 1.5rem auto 0;
-  color: #fff;
-}
-.more { font: 600 1rem/1.4 var(--ui); }
-.chosen { font: 400 clamp(1.4rem, 3vw, 1.9rem)/1.35 var(--story); }
 
 footer {
   padding: 1.5rem max(6vw, 1.25rem) 2.5rem;
@@ -223,33 +311,7 @@ footer {
 footer p { max-width: 54rem; margin: 0 auto; }
 footer a { color: #fff; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .postcard { animation: land 320ms cubic-bezier(.2, .8, .3, 1) both; }
-  .postcard:nth-child(2) { animation-delay: 40ms; }
-  .postcard:nth-child(3) { animation-delay: 80ms; }
-  .postcard:nth-child(n+4) { animation-delay: 120ms; }
-  @keyframes land { from { opacity: 0; transform: translateY(10px) rotate(-1deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .caret { animation: none; }
+  .postcard, .postcard.dealt { animation: none; transition: none; }
 }
-
-/* ---- month picker -------------------------------------------------- */
-.picker { position: relative; display: inline-block; }
-button.fill { cursor: pointer; text-align: left; padding-right: 0.95em;
-  background-image: linear-gradient(45deg, transparent 50%, var(--c) 50%), linear-gradient(135deg, var(--c) 50%, transparent 50%);
-  background-position: calc(100% - 0.45em) 58%, calc(100% - 0.2em) 58%;
-  background-size: 0.25em 0.25em; background-repeat: no-repeat; }
-.month-panel {
-  position: absolute; z-index: 5; top: calc(100% + 0.5rem); left: 0;
-  width: min(22rem, 86vw);
-  background: #fff; color: var(--ink); border-radius: 8px; padding: 0.9rem;
-  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55);
-  font: 400 1rem/1.3 var(--ui);
-}
-.month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
-.month-grid button {
-  font: 600 0.95rem/1 var(--ui); min-height: 44px; border-radius: 6px; cursor: pointer;
-  border: 1.5px solid #CBD3D8; background: #fff; color: var(--ink);
-}
-.month-grid button[aria-pressed="true"] { background: var(--sun); border-color: #C9A43A; }
-.month-grid button:focus-visible, .month-actions button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.month-actions { display: flex; justify-content: space-between; margin-top: 0.7rem; }
-.month-actions button { font: 600 0.9rem/1 var(--ui); background: none; border: 0; color: var(--ink); padding: 0.6rem 0.2rem; cursor: pointer; text-decoration: underline; }

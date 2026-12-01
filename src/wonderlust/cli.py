@@ -18,7 +18,7 @@ FIT_WORD = {1: "great", 2: "good", 3: "less suited"}
 WHO_FOR = {"solo": "on your own", "romance": "for couples", "family": "for families",
            "friends": "for friends"}
 SORRY = "Sorry, I didn't quite catch that."
-SHOW_TOP = 5
+SHOW_TOP = 3
 
 
 class Conversation:

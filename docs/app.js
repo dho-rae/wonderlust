@@ -1,254 +1,496 @@
 import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, recommend } from "./planner.js";
 
 const $ = id => document.getElementById(id);
-const PRIORITY_LABEL = { type: "how I spend my days", budget: "keeping costs down",
-  season: "the weather", language: "practising a language" };
-// The story's words for each vacation type; the data keeps the original names.
-const DAYS = { "Luxury Escape": "being pampered", "Wellness": "slowing down",
-  "Urban Nightscape": "out after dark", "Gastronomy": "eating my way around",
-  "Cultural Immersion": "soaking up the culture", "Adventure Tourism": "chasing adrenaline",
-  "Nature Retreat": "out in the wild" };
-const FIT_LABEL = { 1: "Great", 2: "Good", 3: "Less suited" };
-const WHO = { solo: "on your own", romance: "for couples", family: "for families", friends: "with friends" };
-const SHOW = 5;
-
-const norm = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/-/g, " ").trim().replace(/\s+/g, " ");
-const ALIASES = { uk: "United Kingdom", "great britain": "United Kingdom", britain: "United Kingdom",
-  england: "United Kingdom", scotland: "United Kingdom", wales: "United Kingdom",
-  "northern ireland": "United Kingdom", usa: "United States", us: "United States",
-  america: "United States", "united states of america": "United States",
-  uae: "United Arab Emirates", holland: "Netherlands", "the netherlands": "Netherlands",
-  czechia: "Czech Republic", turkiye: "Turkey", eswatini: "Swaziland", "cabo verde": "Cape Verde",
-  vatican: "Holy See", "vatican city": "Holy See", palestine: "Palestine State", korea: "South Korea" };
-
-const TYPE_CLASS = { "Luxury Escape": "t-luxury", "Wellness": "t-wellness", "Urban Nightscape": "t-urban",
-  "Gastronomy": "t-gastronomy", "Cultural Immersion": "t-culture", "Adventure Tourism": "t-adventure",
-  "Nature Retreat": "t-nature" };
-const PRICE_WORDS = { "$": "Low day-to-day costs", "$$": "Moderate day-to-day costs", "$$$": "High day-to-day costs" };
-
-let destinations = [], countries = {}, chosen = null, wasComplete = false;
-let months = [];   // chosen months, in calendar order
-
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (text != null) e.textContent = text;
   return e;
 };
-const option = (value, text) => { const o = document.createElement("option"); o.value = value; o.textContent = text; return o; };
-function fill(select, entries, keep) {
-  select.replaceChildren(...entries.map(([v, t]) => option(v, t)));
-  if (keep && entries.some(([v]) => v === keep)) select.value = keep;
-}
-function findCountry(text) {
-  const key = norm(text);
-  if (!key) return null;
-  const hit = Object.keys(countries).find(c => norm(c) === key);
-  if (hit) return hit;
-  return ALIASES[key] in countries ? ALIASES[key] : null;
-}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TYPE_MS = 26;
+const SHOW = 3;
 
-// ---- month picker: one or more months -----------------------------------
+// The story's words for each vacation type; the data keeps the original names.
+const DAYS = { "Luxury Escape": "being pampered", "Wellness": "slowing down",
+  "Urban Nightscape": "out after dark", "Gastronomy": "eating my way around",
+  "Cultural Immersion": "soaking up the culture", "Adventure Tourism": "chasing adrenaline",
+  "Nature Retreat": "out in the wild" };
+const TYPE_CLASS = { "Luxury Escape": "t-luxury", "Wellness": "t-wellness", "Urban Nightscape": "t-urban",
+  "Gastronomy": "t-gastronomy", "Cultural Immersion": "t-culture", "Adventure Tourism": "t-adventure",
+  "Nature Retreat": "t-nature" };
+const PRIORITY = { type: "how I spend my days", budget: "keeping costs down",
+  season: "the weather", language: "practising a language" };
+const FIT = { 1: "Great", 2: "Good", 3: "Less suited" };
+const WHO = { solo: "on your own", romance: "for couples", family: "for families", friends: "with friends" };
+const PRICE_WORDS = { "$": "Low day-to-day costs", "$$": "Moderate day-to-day costs", "$$$": "High day-to-day costs" };
+
+const norm = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/-/g, " ").trim().replace(/\s+/g, " ");
+const ALIASES = { uk: "United Kingdom", "great britain": "United Kingdom", britain: "United Kingdom",
+  england: "United Kingdom", scotland: "United Kingdom", wales: "United Kingdom",
+  usa: "United States", us: "United States", america: "United States", uae: "United Arab Emirates",
+  holland: "Netherlands", czechia: "Czech Republic", turkiye: "Turkey", korea: "South Korea" };
+
+let destinations = [], origins = {}, languages = [];
+
+// ---- what the person has answered (nothing is chosen to begin with) ------
+const answers = { months: null, length: null, country: null, first: null, second: null,
+  type1: null, type2: null, budget: null, season: null, language: null, companions: null };
+
 function monthWords(list) {
+  if (list == null) return null;
   if (!list.length) return "any month";
   const idx = list.map(m => MONTHS.indexOf(m));
-  const run = idx.every((v, i) => i === 0 || v === idx[i - 1] + 1);
-  if (run && list.length >= 3) return `${list[0]} to ${list[list.length - 1]}`;
+  if (list.length >= 3 && idx.every((v, i) => i === 0 || v === idx[i - 1] + 1)) return `${list[0]} to ${list.at(-1)}`;
   if (list.length === 1) return list[0];
-  return `${list.slice(0, -1).join(", ")} or ${list[list.length - 1]}`;
+  return `${list.slice(0, -1).join(", ")} or ${list.at(-1)}`;
 }
-function setPanel(open) {
-  $("month-panel").hidden = !open;
-  $("month-button").setAttribute("aria-expanded", String(open));
-  if (open) $("month-grid").querySelector("button")?.focus();
+
+// ---- the questions: every blank uses the same picker ----------------------
+const FIELDS = {
+  months: { ink: "sun", placeholder: "which months?", kind: "months", label: "Travel months", show: monthWords },
+  length: { ink: "sky", placeholder: "how long?", label: "Trip length",
+    options: () => [["weekend", "a weekend away"], ["week", "a week away"], ["long", "two weeks or more"]] },
+  country: { ink: "sky", placeholder: "your country", kind: "search", label: "Country you're flying from",
+    options: () => Object.keys(origins).map(c => [c, c]), aliases: true },
+  first: { ink: "pink", placeholder: "choose one", label: "What matters most",
+    options: () => Object.entries(PRIORITY) },
+  second: { ink: "pink", placeholder: "choose one", label: "What matters second",
+    options: () => Object.entries(PRIORITY).filter(([k]) => k !== answers.first) },
+  type1: { ink: "mint", placeholder: "choose", label: "First way to spend your days",
+    options: () => VACATION_TYPES.map(t => [t, DAYS[t]]) },
+  type2: { ink: "mint", placeholder: "choose", label: "Second way to spend your days",
+    options: () => VACATION_TYPES.filter(t => t !== answers.type1).map(t => [t, DAYS[t]]) },
+  budget: { ink: "sky", placeholder: "choose", label: "Budget",
+    options: () => [["tight", "tight"], ["moderate", "moderate"], ["flexible", "totally flexible"]] },
+  season: { ink: "coral", placeholder: "choose", label: "Weather",
+    options: () => [["hot", "hot"], ["mild", "mild"], ["cold", "cold"]] },
+  language: { ink: "lilac", placeholder: "choose a language", kind: "search", label: "Language to practise",
+    options: () => languages.map(l => [l, l]) },
+  companions: { ink: "lilac", placeholder: "with whom?", label: "Who's coming",
+    options: () => [["solo", "on my own"], ["romance", "with my partner"], ["family", "with family"], ["friends", "with friends"]] },
+};
+
+function shown(key) {
+  const f = FIELDS[key], v = answers[key];
+  if (f.show) return f.show(v);
+  if (v == null) return null;
+  return (f.options().find(([k]) => k === v) || [v, v])[1];
 }
-function buildMonthPicker() {
-  for (const m of MONTHS) {
-    const b = el("button", null, m.slice(0, 3));
-    b.type = "button";
-    b.setAttribute("aria-pressed", "false");
-    b.setAttribute("aria-label", m);
-    b.addEventListener("click", () => {
-      months = months.includes(m) ? months.filter(x => x !== m) : [...months, m].sort((a, c) => MONTHS.indexOf(a) - MONTHS.indexOf(c));
-      b.setAttribute("aria-pressed", String(months.includes(m)));
-      chosen = null; render();
+
+// ---- the story, line by line --------------------------------------------
+const BRANCH = {
+  type: { id: "type", parts: ["I want to spend my days ", { f: "type1" }, ", with some ", { f: "type2" }, " too."] },
+  budget: { id: "budget", parts: ["My budget is ", { f: "budget" }, "."] },
+  season: { id: "season", parts: ["I'd like it ", { f: "season" }, "."] },
+  language: { id: "language", parts: ["I'd love to practise my ", { f: "language" }, "."] },
+};
+function storyLines() {
+  const lines = [
+    { id: "months", parts: ["I'm travelling in ", { f: "months" }, "."] },
+    { id: "trip", parts: ["It's ", { f: "length" }, ", flying from ", { f: "country" }, "."], aside: true },
+    { id: "prio", parts: ["Above all I care about ", { f: "first" }, ", and after that ", { f: "second" }, "."] },
+  ];
+  if (answers.first) lines.push(BRANCH[answers.first]);
+  if (answers.second) lines.push(BRANCH[answers.second]);
+  lines.push({ id: "who", parts: ["And I'm going ", { f: "companions" }, "."] });
+  return lines;
+}
+
+const progress = new Map();   // line id -> { part, char, el }
+let typingTimer = null;
+
+function lineEl(line) {
+  let p = progress.get(line.id);
+  if (!p) {
+    p = { part: 0, char: 0, el: el("p"), note: line.aside ? el("p", "aside") : null };
+    p.el.dataset.line = line.id;
+    progress.set(line.id, p);
+  }
+  return p;
+}
+
+function syncLines() {
+  const lines = storyLines();
+  const ids = new Set(lines.map(l => l.id));
+  for (const [id, p] of progress) if (!ids.has(id)) { p.el.remove(); p.note?.remove(); progress.delete(id); }
+  const box = $("sentences");
+  let ready = true;
+  for (const line of lines) {
+    const p = lineEl(line);
+    if (!ready) { p.el.remove(); p.note?.remove(); continue; }   // waits for the lines before it
+    box.append(p.el);                                            // keeps the order
+    if (p.note) box.append(p.note);
+    if (p.part < line.parts.length) ready = false;
+  }
+  return lines;
+}
+
+function tick() {
+  typingTimer = null;
+  const lines = syncLines();
+  document.querySelectorAll(".caret").forEach(c => c.remove());
+  for (const line of lines) {
+    const p = progress.get(line.id);
+    if (p.part >= line.parts.length) continue;
+    const part = line.parts[p.part];
+    if (typeof part === "string") {
+      let span = p.el.querySelector(`[data-part="${p.part}"]`);
+      if (!span) { span = el("span"); span.dataset.part = p.part; p.el.append(span); }
+      const step = CALM ? part.length : 1;
+      span.textContent = part.slice(0, p.char + step);
+      p.char += step;
+      if (p.char >= part.length) { p.part++; p.char = 0; }
+      p.el.append(el("span", "caret"));
+      typingTimer = setTimeout(tick, CALM ? 0 : TYPE_MS);
+      if (p.part >= line.parts.length) afterLine(line);
+      return;
+    }
+    // a blank: show it, and wait until it's filled
+    if (!p.el.querySelector(`[data-field="${part.f}"]`)) {
+      const prevFocus = document.activeElement?.closest?.(".field");
+      p.el.append(makeField(part.f));
+      if (prevFocus) p.el.querySelector(`[data-field="${part.f}"] .fill`).focus();
+    }
+    if (answers[part.f] == null) { endOfStory(false); return; }
+    p.part++;
+    typingTimer = setTimeout(tick, CALM ? 0 : TYPE_MS);
+    if (p.part >= line.parts.length) afterLine(line);
+    return;
+  }
+  endOfStory(true);
+}
+
+function kick() { if (!typingTimer) typingTimer = setTimeout(tick, 0); }
+
+function afterLine(line) {
+  if (line.aside) updateAside();
+}
+
+function updateAside() {
+  const p = progress.get("trip");
+  if (!p) return;
+  const aside = p.note;
+  const o = origins[answers.country];
+  if (!o || !answers.length) { aside.textContent = ""; return; }
+  const from = o.main.iata === o.hub.iata ? `You'd fly from ${o.main.name}.`
+    : `You'd fly from ${o.main.name} for trips nearby, and ${o.hub.name} for long-haul.`;
+  const reach = REACH_KM[answers.length];
+  aside.textContent = `${from} ${reach ? `${cap(shown("length"))} reaches places up to ${reach.toLocaleString("en-GB")} km away.` : "Anywhere is in reach."}`;
+}
+
+// ---- the picker ------------------------------------------------------------
+let openField = null;
+
+function makeField(key) {
+  const f = FIELDS[key];
+  const wrap = el("span", "field");
+  wrap.dataset.field = key;
+  const btn = el("button", `fill ${f.ink}`);
+  btn.type = "button";
+  btn.setAttribute("aria-haspopup", "true");
+  btn.setAttribute("aria-expanded", "false");
+  btn.addEventListener("click", () => (openField === key ? closePanel() : openPanel(key)));
+  wrap.append(btn);
+  paintField(key, wrap);
+  return wrap;
+}
+
+function paintField(key, wrap = document.querySelector(`[data-field="${key}"]`)) {
+  if (!wrap) return;
+  const f = FIELDS[key], btn = wrap.querySelector(".fill");
+  const text = shown(key);
+  btn.textContent = text ?? f.placeholder;
+  btn.classList.toggle("empty", text == null);
+  btn.setAttribute("aria-label", `${f.label}: ${text ?? "not chosen yet"}`);
+}
+
+function choose(key, value) {
+  answers[key] = value;
+  if (key === "first" && answers.second === value) answers.second = null;
+  if (key === "type1" && answers.type2 === value) answers.type2 = null;
+  for (const k of Object.keys(FIELDS)) paintField(k);
+  updateAside();
+  resultsChanged();
+  kick();
+}
+
+function openPanel(key) {
+  closePanel();
+  const f = FIELDS[key];
+  const wrap = document.querySelector(`[data-field="${key}"]`);
+  const btn = wrap.querySelector(".fill");
+  const panel = el("div", `panel ${f.ink}`);
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-label", f.label);
+  const list = el("div", "options");
+
+  if (f.kind === "months") {
+    list.classList.add("months");
+    for (const m of MONTHS) {
+      const b = el("button", null, m.slice(0, 3));
+      b.type = "button";
+      b.setAttribute("aria-label", m);
+      b.setAttribute("aria-pressed", String((answers.months || []).includes(m)));
+      b.addEventListener("click", () => {
+        const now = answers.months || [];
+        const next = now.includes(m) ? now.filter(x => x !== m) : [...now, m];
+        b.setAttribute("aria-pressed", String(next.includes(m)));
+        choose("months", next.length ? next.sort((a, c) => MONTHS.indexOf(a) - MONTHS.indexOf(c)) : null);
+      });
+      list.append(b);
+    }
+    const actions = el("div", "panel-actions");
+    const any = el("button", null, "Any month");
+    any.type = "button";
+    any.addEventListener("click", () => { choose("months", []); closePanel(true); });
+    const done = el("button", null, "Done");
+    done.type = "button";
+    done.addEventListener("click", () => closePanel(true));
+    actions.append(any, done);
+    panel.append(list, actions);
+  } else {
+    const all = f.options();
+    const fillList = filter => {
+      list.replaceChildren();
+      const q = filter ? norm(filter) : "";
+      const alias = f.aliases && ALIASES[q];
+      const rank = ([, label]) => (label === alias || norm(label) === q ? 0 : norm(label).startsWith(q) ? 1 : 2);
+      const hits = all.filter(([, label]) => !q || norm(label).includes(q) || label === alias)
+        .sort((a, b) => rank(a) - rank(b));
+      for (const [value, label] of hits.slice(0, 60)) {
+        const b = el("button", null, label);
+        b.type = "button";
+        b.setAttribute("aria-selected", String(answers[key] === value));
+        b.addEventListener("click", () => { choose(key, value); closePanel(true); });
+        list.append(b);
+      }
+      if (!hits.length) list.append(el("p", "hint", "Nothing matches that yet."));
+    };
+    if (f.kind === "search") {
+      const input = el("input");
+      input.type = "search";
+      input.placeholder = key === "country" ? "Type your country" : "Type a language";
+      input.setAttribute("aria-label", f.label);
+      input.addEventListener("input", () => fillList(input.value));
+      input.addEventListener("keydown", e => { if (e.key === "Enter") list.querySelector("button")?.click(); });
+      list.classList.add("scrolling");
+      panel.append(input, list);
+      fillList("");
+      setTimeout(() => input.focus(), 0);
+    } else {
+      panel.append(list);
+      fillList("");
+    }
+  }
+  wrap.append(panel);
+  const box = panel.getBoundingClientRect();
+  if (box.right > innerWidth - 8) panel.classList.add("right");
+  if (box.bottom > innerHeight - 8) panel.scrollIntoView({ block: "nearest", behavior: CALM ? "auto" : "smooth" });
+  btn.setAttribute("aria-expanded", "true");
+  openField = key;
+  if (f.kind !== "search") setTimeout(() => panel.querySelector("button")?.focus(), 0);
+}
+
+function closePanel(refocus = false) {
+  if (!openField) return;
+  const wrap = document.querySelector(`[data-field="${openField}"]`);
+  wrap?.querySelector(".panel")?.remove();
+  const btn = wrap?.querySelector(".fill");
+  btn?.setAttribute("aria-expanded", "false");
+  openField = null;
+  if (refocus) btn?.focus();
+}
+
+document.addEventListener("click", e => { if (openField && !e.target.closest(".field")) closePanel(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (openField) closePanel(true);
+  else if (!$("desk").hidden) closeDesk();
+});
+
+// ---- the ending and the postcards -----------------------------------------
+let results = [], order = [0, 1, 2], dealtOnce = false, chosen = null, endingTyped = false;
+
+function prefs() {
+  return { tripLength: answers.length, origin: origins[answers.country], priorities: [answers.first, answers.second],
+    months: answers.months || [], types: [answers.type1, answers.type2], budget: answers.budget,
+    season: answers.season, language: answers.language, companions: answers.companions };
+}
+
+function resultsChanged() {
+  if (!storyComplete()) return;
+  results = recommend(destinations, prefs()).slice(0, SHOW);
+  chosen = results.some(r => r.name === chosen) ? chosen : null;
+  order = results.map((_, i) => i);
+  if (!$("desk").hidden) dealCards(false);
+}
+
+function storyComplete() {
+  return storyLines().every(line => line.parts.every(part => typeof part === "string" || answers[part.f] != null));
+}
+
+function endOfStory(done) {
+  const ending = $("ending");
+  if (!done) { ending.replaceChildren(); endingTyped = false; return; }
+  if (!results.length) resultsChanged();
+  if (!results.length) { ending.textContent = "Nowhere in the collection is in reach for a trip that short. Try a week away."; return; }
+  if (!endingTyped) {
+    endingTyped = true;
+    typeInto(ending, "So here's where I'd send you.", () => {
+      addReopen();
+      if (!dealtOnce) openDesk();
     });
-    $("month-grid").append(b);
   }
-  $("month-button").addEventListener("click", () => setPanel($("month-panel").hidden));
-  $("month-done").addEventListener("click", () => { setPanel(false); $("month-button").focus(); });
-  $("month-any").addEventListener("click", () => {
-    months = [];
-    for (const b of $("month-grid").children) b.setAttribute("aria-pressed", "false");
-    chosen = null; render();
+}
+
+function typeInto(node, text, then) {
+  let i = 0;
+  node.replaceChildren();
+  const span = el("span");
+  node.append(span, el("span", "caret"));
+  const step = () => {
+    i = CALM ? text.length : i + 1;
+    span.textContent = text.slice(0, i);
+    if (i < text.length) setTimeout(step, TYPE_MS);
+    else { node.querySelector(".caret")?.remove(); then(); }
+  };
+  step();
+}
+
+function addReopen() {
+  const ending = $("ending");
+  if (ending.querySelector(".reopen")) return;
+  const b = el("button", "btn reopen", "See my postcards");
+  b.type = "button";
+  b.addEventListener("click", openDesk);
+  ending.append(" ", b);
+}
+
+function openDesk() {
+  if (!results.length) return;
+  closePanel();
+  $("desk").hidden = false;
+  document.body.style.overflow = "hidden";
+  dealCards(!dealtOnce);
+  dealtOnce = true;
+  $("next").focus();
+}
+
+function closeDesk() {
+  $("desk").hidden = true;
+  document.body.style.overflow = "";
+  $("ending").querySelector(".reopen")?.focus();
+}
+
+const SPOTS = [["0px", "0px", "-1.2deg"], ["16px", "12px", "2.6deg"], ["-14px", "22px", "-4deg"]];
+
+function dealCards(animate) {
+  const stack = $("stack");
+  stack.replaceChildren();
+  const p = prefs();
+  results.forEach((r, i) => {
+    const card = postcard(r, i, p);
+    if (animate && !CALM) { card.classList.add("dealt"); card.style.setProperty("--delay", `${(results.length - 1 - i) * 200}ms`); }
+    stack.append(card);
   });
-  document.addEventListener("click", e => { if (!e.target.closest(".picker")) setPanel(false); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("month-panel").hidden) { setPanel(false); $("month-button").focus(); } });
+  layStack();
 }
 
-// Size each fill-in to the words it shows, so the sentences read naturally.
-const ruler = document.createElement("canvas").getContext("2d");
-function autosize() {
-  for (const f of document.querySelectorAll(".fill")) {
-    const cs = getComputedStyle(f);
-    ruler.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const text = f.tagName === "SELECT" ? (f.selectedOptions[0]?.textContent || "")
-      : f.tagName === "BUTTON" ? f.textContent : (f.value || f.placeholder);
-    f.style.width = `calc(${Math.ceil(ruler.measureText(text).width)}px + ${f.tagName === "INPUT" ? 0.6 : 1.3}em)`;
-  }
+function layStack() {
+  const cards = [...$("stack").children];
+  order.forEach((idx, depth) => {
+    const card = cards[idx];
+    const [x, y, r] = SPOTS[depth] || SPOTS.at(-1);
+    card.style.setProperty("--x", x);
+    card.style.setProperty("--y", y);
+    card.style.setProperty("--r", r);
+    card.style.zIndex = String(10 - depth);
+    card.classList.toggle("top", depth === 0);
+    card.setAttribute("aria-hidden", String(depth !== 0));
+    card.dataset.chosen = String(results[idx].name === chosen);
+  });
+  const top = order[0];
+  $("counter").textContent = `${top + 1} of ${results.length}`;
+  $("choose").textContent = results[top].name === chosen ? "Chosen" : `Choose ${results[top].name}`;
+  $("chosen").textContent = chosen ? `So you've settled on ${chosen}. Wonderful choice!` : "";
 }
 
-function syncQuestions() {
-  $("month-button").textContent = monthWords(months);
-  const first = $("first").value;
-  $("second-wrap").hidden = !first;
-  if (first) fill($("second"), [["", "choose one"], ...Object.entries(PRIORITY_LABEL).filter(([k]) => k !== first)], $("second").value);
-  const active = new Set([first, $("second").value].filter(Boolean));
-  for (const c of ["type", "budget", "season", "language"]) $(`q-${c}`).hidden = !active.has(c);
-  $("q-companions").hidden = active.size < 2;
-  const t1 = $("type1").value;
-  fill($("type2"), VACATION_TYPES.filter(t => t !== t1).map(t => [t, DAYS[t]]), $("type2").value);
-
-  const country = findCountry($("country").value);
-  const typed = $("country").value.trim();
-  const reach = REACH_KM[$("length").value];
-  let note = "";
-  if (country) {
-    const o = countries[country];
-    note = o.main.iata === o.hub.iata
-      ? `You'd fly from ${o.main.name}`
-      : `You'd fly from ${o.main.name} for trips nearby, and ${o.hub.name} for long-haul`;
-    note += reach ? `. ${$("length").selectedOptions[0].textContent[0].toUpperCase()}${$("length").selectedOptions[0].textContent.slice(1)} reaches places up to ${reach.toLocaleString("en-GB")} km away.` : ". Anywhere is in reach.";
-  } else if (typed) {
-    note = "I can't find that country yet. Keep typing, or pick one from the list.";
-  }
-  $("hub-note").textContent = note;
-}
-
-function readPrefs() {
-  const country = findCountry($("country").value);
-  if (!country) return { missing: "Tell me where you're flying from, and I'll start the story." };
-  const first = $("first").value, second = $("second").value;
-  if (!first) return { missing: "The ending depends on what you care about most." };
-  if (!second) return { missing: "Now, what matters to you second?" };
-  return { prefs: { tripLength: $("length").value, origin: countries[country], priorities: [first, second],
-    months: [...months], types: [$("type1").value, $("type2").value],
-    budget: $("budget").value, season: $("season").value, language: $("language").value,
-    companions: $("companions").value } };
-}
+$("next").addEventListener("click", () => { order.push(order.shift()); layStack(); });
+$("prev").addEventListener("click", () => { order.unshift(order.pop()); layStack(); });
+$("choose").addEventListener("click", () => { chosen = results[order[0]].name; layStack(); });
+$("back").addEventListener("click", closeDesk);
 
 function ribbonKind(p) {
   const mine = p.months.length > 0;
-  if (p.priorities.includes("season")) return [p.season, mine ? `${p.season} months among yours` : `${p.season} months`];
-  return ["pleasant", `${mine ? "most pleasant of your months" : "most pleasant months"} (15 to 27 °C and fairly dry)`];
+  if (p.priorities.includes("season")) return [p.season, mine ? `${cap(p.season)} months among yours` : `Best ${p.season} months`];
+  return ["pleasant", mine ? "The most pleasant of your months" : "Most pleasant months (15 to 27 °C, fairly dry)"];
 }
 
-function postcard(r, p) {
+function postcard(r, i, p) {
   const d = r.destination;
-  const li = el("li", `postcard ${TYPE_CLASS[d.types[0]]}`);
-  if (r.name === chosen) li.setAttribute("aria-current", "true");
+  const li = el("li", "postcard");
+  li.setAttribute("aria-label", `Postcard ${i + 1}: ${d.name}, ${d.country}`);
+  const face = el("div", "face");
 
-  const top = el("div", "pc-top");
-  const names = el("div");
-  names.append(el("h3", null, r.name), el("p", "country", d.country));
-  const price = el("p", "price");
-  if (d.priceBand) {
-    price.setAttribute("aria-label", PRICE_WORDS[d.priceBand]);
-    price.title = PRICE_WORDS[d.priceBand];
-    price.append(d.priceBand, el("span", "rest", "$".repeat(3 - d.priceBand.length)));
-  } else {
-    price.title = "No price data for this country";
-  }
-  top.append(names, price);
-
-  const days = el("ol", "pc-days");
-  for (const t of d.types) {
-    const words = DAYS[t];
-    days.append(el("li", null, `${words[0].toUpperCase()}${words.slice(1)}`));
-  }
-
-  const flight = `${r.route.km.toLocaleString("en-GB")} km from ${r.route.airport.iata}`;
-  const facts = [r.route.kind === "domestic" ? `Domestic flight, ${flight}.` : `${flight[0].toUpperCase()}${flight.slice(1)}.`];
-  const warmth = r.bestMonths.length ? r.bestMonths : (p.months.length ? p.months : MONTHS);
-  const avg = warmth.reduce((t, m) => t + d.temp[MONTHS.indexOf(m)], 0) / warmth.length;
-  const when = r.bestMonths.length && r.bestMonths.length < 12 ? ` in ${r.bestMonths.length > 3 ? "its best months" : r.bestMonths.map(m => m.slice(0, 3)).join(", ")}` : "";
-  facts.push(`Around ${Math.round(avg)} °C${when}.`);
-  if (p.priorities.includes("language") && d.languages.includes(p.language)) facts.push(`Speaks ${p.language}.`);
-  facts.push(`${FIT_LABEL[d.fit[p.companions]]} ${WHO[p.companions]}.`);
-
+  const message = el("div", "message");
+  message.append(el("p", "rank", `Postcard ${i + 1} of ${results.length}`), el("h3", null, d.name),
+    el("p", "country", d.country));
+  const days = el("ol", "days");
+  for (const t of d.types) days.append(el("li", null, cap(DAYS[t])));
+  message.append(days);
   const [kind, label] = ribbonKind(p);
   const ribbon = el("ol", `ribbon ${kind}`);
-  const best = r.bestMonths;
-  ribbon.setAttribute("aria-label", best.length ? `${label[0].toUpperCase()}${label.slice(1)}: ${best.join(", ")}` : `None of the ${label}`);
+  ribbon.setAttribute("aria-label", r.bestMonths.length ? `${label}: ${r.bestMonths.join(", ")}` : `${label}: none`);
   for (const m of MONTHS) {
-    const cell = el("li", best.includes(m) ? "on" : null, m[0]);
-    cell.title = m;
-    cell.setAttribute("aria-hidden", "true");
-    ribbon.append(cell);
+    const c = el("li", r.bestMonths.includes(m) ? "on" : null, m[0]);
+    c.setAttribute("aria-hidden", "true");
+    ribbon.append(c);
   }
+  message.append(ribbon, el("p", "ribbon-key", r.bestMonths.length ? label : `${label}: none, sadly`));
 
-  const foot = el("div", "pc-foot");
-  const row = el("div", "row");
-  const match = el("p", "match");
-  match.append("Match ", el("b", null, `${Math.round((r.total / MAX_TOTAL) * 100)}%`));
-  const stamp = el("button", "stamp", r.name === chosen ? "Chosen" : "Choose");
-  stamp.type = "button";
-  stamp.addEventListener("click", () => { chosen = r.name; render(); });
-  row.append(match, stamp);
-  foot.append(row, ribbon);
-  if (p.months.length && !best.length) foot.append(el("p", "note", "Not at its best in your months."));
-  else if (p.months.length > 1 && best.length === 1) foot.append(el("p", "note", `Go in ${best[0]}.`));
+  const address = el("div", "address");
+  const stampRow = el("div", "stamp-row");
+  const stamp = el("div", `stamp ${TYPE_CLASS[d.types[0]]}`);
+  const art = el("div", "stamp-art");
+  const price = el("span", "stamp-price");
+  if (d.priceBand) {
+    price.append(d.priceBand, el("span", "rest", "$".repeat(3 - d.priceBand.length)));
+    price.title = PRICE_WORDS[d.priceBand];
+    price.setAttribute("aria-label", PRICE_WORDS[d.priceBand]);
+  }
+  art.append(el("span", "stamp-name", d.country), el("span", "stamp-code", d.countryCode), price);
+  stamp.append(art);
+  const postmark = el("div", "postmark");
+  postmark.append(el("b", null, `${Math.round((r.total / MAX_TOTAL) * 100)}%`), "match");
+  stampRow.append(postmark, stamp);
 
-  li.append(top, days, el("p", "facts", facts.join(" ")), el("span"), foot);
+  const lines = el("ul", "lines");
+  const flight = `${r.route.km.toLocaleString("en-GB")} km from ${r.route.airport.iata}`;
+  const warm = r.bestMonths.length ? r.bestMonths : (p.months.length ? p.months : MONTHS);
+  const avg = Math.round(warm.reduce((t, m) => t + d.temp[MONTHS.indexOf(m)], 0) / warm.length);
+  const when = r.bestMonths.length && r.bestMonths.length <= 3 ? ` in ${r.bestMonths.map(m => m.slice(0, 3)).join(", ")}` : "";
+  const facts = [r.route.kind === "domestic" ? `Domestic flight, ${flight}` : cap(flight),
+    `Around ${avg} °C${when}`, `${FIT[d.fit[p.companions]]} ${WHO[p.companions]}`];
+  if (p.priorities.includes("language") && d.languages.includes(p.language)) facts.push(`Speaks ${p.language}`);
+  while (facts.length < 4) facts.push(" ");
+  for (const f of facts) lines.append(el("li", null, f));
+  address.append(stampRow, lines);
+
+  face.append(message, el("span", "rule"), address);
+  li.append(face);
   return li;
 }
 
-function render() {
-  syncQuestions();
-  autosize();
-  const { prefs, missing } = readPrefs();
-  const ending = $("ending");
-  $("results").replaceChildren();
-  $("more").hidden = true;
-  $("chosen").hidden = true;
-  if (missing) { ending.textContent = missing; $("shortlist").hidden = true; wasComplete = false; return; }
-
-  let results;
-  try { results = recommend(destinations, prefs); }
-  catch (e) { ending.textContent = e.message; $("shortlist").hidden = true; return; }
-  if (!results.length) { ending.textContent = "Nowhere in the collection is in reach for a trip that short. Try a week away."; $("shortlist").hidden = true; return; }
-
-  const [, label] = ribbonKind(prefs);
-  ending.replaceChildren("So here's where I'd send you. ", el("b", null, `${results.length} places`),
-    ` are in reach; these are the best ${Math.min(SHOW, results.length)}, with the ${label} marked on each postcard.`);
-  for (const r of results.slice(0, SHOW)) $("results").append(postcard(r, prefs));
-  if (chosen && results.slice(0, SHOW).some(r => r.name === chosen)) {
-    $("chosen").textContent = `So you've settled on ${chosen}. Wonderful choice!`;
-    $("chosen").hidden = false;
-  }
-  $("shortlist").hidden = false;
-
-  if (!wasComplete) {
-    wasComplete = true;
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (ending.getBoundingClientRect().bottom > innerHeight - 80) ending.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-  }
-}
-
+// ---- start -------------------------------------------------------------------
 async function start() {
   const [d, c] = await Promise.all([
     fetch("data/destinations.json").then(r => r.json()),
     fetch("data/countries.json").then(r => r.json()),
   ]);
-  destinations = d.destinations; countries = c;
-  buildMonthPicker();
-  fill($("type1"), VACATION_TYPES.map(t => [t, DAYS[t]]));
-  fill($("language"), d.languages.map(l => [l, l]), "Spanish");
-  $("countries").replaceChildren(...Object.keys(countries).map(n => option(n, "")));
-  $("planner").addEventListener("input", () => { chosen = null; render(); });
-  $("planner").addEventListener("submit", e => e.preventDefault());
-  render();
-  document.fonts?.ready.then(autosize);
+  destinations = d.destinations; languages = d.languages; origins = c;
+  kick();
 }
 
 start().catch(() => { $("ending").textContent = "The destination data didn't load. Refresh the page to try again."; });
