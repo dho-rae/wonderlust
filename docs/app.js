@@ -1,4 +1,4 @@
-import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, BUDGET_DISTANCE_KM, recommend, flightHours, hoursWords, route, inReach, nearHome, criterionScore } from "./planner.js";
+import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, BUDGET_DISTANCE_KM, PEAK_MONTHS, recommend, flightHours, hoursWords, route, inReach, nearHome, criterionScore } from "./planner.js";
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -239,6 +239,18 @@ function stuckAt() {
 const STUCK_HINT = { type: "how you'd spend your days", budget: "what you're after", season: "the weather",
   language: "the language", who: "who's coming" };
 
+// Flights go by distance, not real fares (there's no free worldwide fare data),
+// but the busiest holiday months count against them.
+function peakNote(o) {
+  if (!o) return "";
+  const peak = PEAK_MONTHS[o.main.lat >= 0 ? "north" : "south"];
+  const busy = (answers.months || []).filter(m => peak.includes(m));
+  if (!answers.months?.length) return "Flights go by distance rather than real fares; pick months to factor in peak-season prices.";
+  if (!busy.length) return "Flights go by distance rather than real fares, and your months aren't peak season.";
+  return `Flights go by distance rather than real fares, but ${monthWords(busy).replace(" or ", " and ")} ${busy.length > 1 ? "are" : "is"} ` +
+    `peak season for flights from ${withThe(home.country)}, so ${busy.length === answers.months.length ? "those flights count" : "flights count partly"} as 30% longer.`;
+}
+
 const ORDINAL = ["first", "second", "third"];
 function closestNote() {
   const n = goodFits("who");
@@ -283,10 +295,12 @@ const NOTES = {
     return `Places tagged with both score highest; places with just one of them score partly.`;
   },
   budget() {
-    const versus = origins[home.country]?.price ? ` compared with ${withThe(home.country)}` : "";
-    return answers.budget === "tight"
+    const o = origins[home.country];
+    const versus = o?.price ? ` compared with ${withThe(home.country)}` : "";
+    const base = answers.budget === "tight"
       ? `Short flights and low everyday prices${versus} (food, transport, places to stay) score highest.`
-      : `Flight time and everyday prices${versus} still count, but gently: a pricier place can still do well.`;
+      : `Flight distance and everyday prices${versus} still count, but gently: a pricier place can still do well.`;
+    return `${base} ${peakNote(o)}`;
   },
   season: () => `${WEATHER_NOTE[answers.season]}; very rainy months count half.`,
   language() {

@@ -52,6 +52,11 @@ TYPE_SCORE = {"exact": 1.0, "swapped": 0.8, "first_only": 0.5, "second_only": 0.
 
 # Budget: flight distance and day-to-day prices, half each.
 BUDGET_DISTANCE_KM = {"tight": 5_000, "moderate": 10_000}
+# Flights cost more in the busiest holiday months. There's no free worldwide
+# fare data, so this is a rule of thumb: summer holidays and Christmas, by the
+# hemisphere you fly from. In those months a flight counts as 30% longer.
+PEAK_MONTHS = {"north": ("July", "August", "December"), "south": ("December", "January")}
+PEAK_FLIGHT_MARKUP = 0.3
 PRICE_FREE, PRICE_DEAR = 20, 120   # price level index: score 1 at 20, 0 at 120
 UNKNOWN_PRICE_SCORE = 0.5          # countries the World Bank has no price for
 
@@ -237,10 +242,20 @@ def price_score(d: Destination) -> float:
     return min(1.0, max(0.0, (PRICE_DEAR - d.price_level) / (PRICE_DEAR - PRICE_FREE)))
 
 
-def budget_score(d: Destination, km: int, budget: str) -> float:
+def peak_share(months, origin) -> float:
+    """Share of your travel months that are peak months where you fly from (0 if no months chosen)."""
+    if not months or origin is None:
+        return 0.0
+    peak = PEAK_MONTHS["north" if origin.main.lat >= 0 else "south"]
+    return sum(m in peak for m in months) / len(months)
+
+
+def budget_score(d: Destination, km: int, budget: str, months=(), origin=None) -> float:
     if budget == "flexible":
         return 1.0
-    distance = max(0.0, 1 - km / BUDGET_DISTANCE_KM[budget])
+    # whole kilometres, so Python and the web page agree to the last decimal
+    flight_km = math.floor(km * (1 + PEAK_FLIGHT_MARKUP * peak_share(months, origin)))
+    distance = max(0.0, 1 - flight_km / BUDGET_DISTANCE_KM[budget])
     both = (distance + price_score(d)) / 2
     return both if budget == "tight" else 0.5 + both / 2
 
@@ -302,7 +317,7 @@ def criterion_score(d: Destination, criterion: str, prefs: Preferences, km: int)
     if criterion == "type":
         return type_score(d, *prefs.types)
     if criterion == "budget":
-        return budget_score(d, km, prefs.budget)
+        return budget_score(d, km, prefs.budget, prefs.months, prefs.origin)
     if criterion == "season":
         return season_score(d, prefs.season, prefs.months)
     return language_score(d, prefs.language)

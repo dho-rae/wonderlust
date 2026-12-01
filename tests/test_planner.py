@@ -259,3 +259,23 @@ def test_invalid_preferences_are_rejected(bad):
 def test_flight_time_in_words(km, words):
     from wonderlust.planner import flight_hours, hours_words
     assert hours_words(flight_hours(km)) == words
+
+
+# --- peak-season flights ---------------------------------------------------
+
+def test_peak_months_make_flights_count_for_more():
+    from wonderlust.planner import peak_share
+    dests = {d.name: d for d in load_destinations()}
+    origins = load_origins()
+    uk, kenya = origins["United Kingdom"], origins["Kenya"]
+    porto = dests["Porto"]
+    km = route(porto, uk).km
+    assert peak_share(("July", "August"), uk) == 1 and peak_share(("May",), uk) == 0
+    assert peak_share(("July", "May"), uk) == 0.5
+    assert peak_share((), uk) == 0                      # no months chosen: no adjustment
+    assert peak_share(("January",), kenya) == 1 and peak_share(("July",), kenya) == 0
+    off = budget_score(porto, km, "tight", ("May",), uk)
+    peak = budget_score(porto, km, "tight", ("August",), uk)
+    assert peak < off
+    assert off == budget_score(porto, km, "tight")      # unchanged outside peak months
+    assert budget_score(porto, km, "flexible", ("August",), uk) == 1

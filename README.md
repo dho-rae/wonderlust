@@ -21,7 +21,7 @@ The questions follow a flowchart I first drew for the course project ([2024 vers
 2. **How long, and from where.** A weekend means up to about 4½ hours in the air, a week up to about 12, and two weeks or more has no limit. You type your city; if the name exists in several countries (Durham, Newcastle, Cambridge), it asks which one. Places within 50 km of home are left out.
 3. **Two priorities, in order,** from four:
    - **How you spend your days:** two of seven trip types (being pampered, slowing down, out after dark, eating your way around, soaking up the culture, chasing adrenaline, out in the wild). Every place has two. Both in your order scores 100%, both the other way round 80%, and just one of them 50% or 35%.
-   - **Keeping costs down:** "a real bargain" or "good value". Scores the flight distance and how everyday prices (food, transport, places to stay) compare with the rest of the world.
+   - **Keeping costs down:** "a real bargain" or "good value". Scores the flight distance and how everyday prices (food, transport, places to stay) compare with the rest of the world. Flights in the busiest holiday months tend to cost more, so if you're travelling in July, August or December (December or January if you fly from the southern hemisphere), flights count as 30% longer.
    - **The weather:** hot (24 °C or more), mild (15 to 24 °C) or cold (under 10 °C), from each place's average temperature that month. Very wet months (over 200 mm of rain) count half.
    - **A language to practise:** full marks where it's the main language, 60% where it's widely spoken as a second one.
 4. **Who's coming:** on your own, with a partner, family or friends.
@@ -127,6 +127,7 @@ archive/          the 2024 course submission, unchanged
 ## Limitations
 
 - **Country-level prices.** Everyday costs are a national average, so Venice and the Dolomites look the same as rural Italy, and hotel prices in peak season aren't counted at all.
+- **Flight prices are estimated, not looked up.** Month-by-month fares for routes worldwide are only sold commercially, so cost goes by distance with a simple peak-season markup. It can't see a cheap deal or a route that's pricey for its length.
 - **Flight times are estimates.** They come from straight-line distance, not timetables, and assume a direct flight. A long-haul trip from a small country may well need a connection first, which isn't counted.
 - **Averages, not forecasts.** The weather is what a place is typically like that month, not what it'll be like on your dates.
 - **Judgement calls.** Trip types and companion fit are opinions, mine or rules built from mine, and the 211 new places weren't reviewed one by one.

@@ -14,6 +14,9 @@ const FIRST_WEIGHT = 2, SECOND_WEIGHT = 1, COMPANION_WEIGHT = 1;
 export const MAX_TOTAL = FIRST_WEIGHT + SECOND_WEIGHT + COMPANION_WEIGHT;
 const TYPE_SCORE = { exact: 1.0, swapped: 0.8, firstOnly: 0.5, secondOnly: 0.35 };
 export const BUDGET_DISTANCE_KM = { tight: 5000, moderate: 10000 };
+// Busy holiday months make flights dearer (a rule of thumb, as in planner.py).
+export const PEAK_MONTHS = { north: ["July", "August", "December"], south: ["December", "January"] };
+export const PEAK_FLIGHT_MARKUP = 0.3;
 const PRICE_FREE = 20, PRICE_DEAR = 120, UNKNOWN_PRICE_SCORE = 0.5;
 const HOT_FROM = 24, MILD_FROM = 15, MILD_TO = 24, COLD_BELOW = 10, HALF = [10, 15];
 const WET_MONTH_MM = 200, GOOD_MONTH = 0.75, PLEASANT = [15, 27, 150];
@@ -77,9 +80,16 @@ function priceScore(d) {
   return Math.min(1.0, Math.max(0.0, (PRICE_DEAR - d.price) / (PRICE_DEAR - PRICE_FREE)));
 }
 
-export function budgetScore(d, km, budget) {
+export function peakShare(months, origin) {
+  if (!months || !months.length || !origin) return 0.0;
+  const peak = PEAK_MONTHS[origin.main.lat >= 0 ? "north" : "south"];
+  return months.filter(m => peak.includes(m)).length / months.length;
+}
+
+export function budgetScore(d, km, budget, months = [], origin = null) {
   if (budget === "flexible") return 1.0;
-  const distance = Math.max(0.0, 1 - km / BUDGET_DISTANCE_KM[budget]);
+  const flightKm = Math.floor(km * (1 + PEAK_FLIGHT_MARKUP * peakShare(months, origin)));
+  const distance = Math.max(0.0, 1 - flightKm / BUDGET_DISTANCE_KM[budget]);
   const both = (distance + priceScore(d)) / 2;
   return budget === "tight" ? both : 0.5 + both / 2;
 }
@@ -116,7 +126,7 @@ export function bestMonths(d, p) {
 
 export function criterionScore(d, c, p, km) {
   if (c === "type") return typeScore(d, p.types[0], p.types[1]);
-  if (c === "budget") return budgetScore(d, km, p.budget);
+  if (c === "budget") return budgetScore(d, km, p.budget, p.months, p.origin);
   if (c === "season") return seasonScore(d, p.season, p.months);
   return languageScore(d, p.language);
 }

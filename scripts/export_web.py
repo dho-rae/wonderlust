@@ -58,7 +58,7 @@ def golden_cases(dests, origins):
     cases = []
     for (first, second), month, companions, trip, hub, types, budget, season, language in itertools.product(
             itertools.permutations(CRITERIA, 2),
-            [(), ("March",), ("July", "August")],
+            [(), ("January",), ("July", "August")],
             ["friends"],
             ["weekend", "long"],
             ["United Kingdom", "United States", "Kenya"],
