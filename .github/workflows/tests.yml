@@ -9,6 +9,6 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: pip install pytest
+      - run: pip install pytest openpyxl   # openpyxl reads the original Destinations.xlsx in one test
       - run: pytest -q
       - run: npm test
