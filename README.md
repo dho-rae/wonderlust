@@ -1,5 +1,7 @@
 # Wonderlust
 
+[![tests](https://github.com/dho-rae/wonderlust/actions/workflows/tests.yml/badge.svg)](https://github.com/dho-rae/wonderlust/actions/workflows/tests.yml)
+
 **Try it:** [dho-rae.github.io/wonderlust](https://dho-rae.github.io/wonderlust/)
 
 Wonderlust picks three places for your next trip from 300 around the world. You fill in a short story about the trip ("I'm travelling in May, it's going to be a week away, flying from Leeds...") and say what matters most to you and what matters second: how you'd like to spend your days, keeping costs down, the weather, or a language you'd like to practise. As you go, it tells you what it's doing with each answer and how many places are still a good fit, then deals out three airmail postcards.
