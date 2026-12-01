@@ -8,3 +8,6 @@ node_modules/
 *.bundle
 data/raw/ourairports.csv
 data/raw/ourairports_runways.csv
+
+# The 2024 course submission stays local only
+archive/

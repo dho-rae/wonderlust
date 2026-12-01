@@ -54,8 +54,6 @@ Climate and prices are downloaded with `scripts/fetch_sources.py` (standard libr
 
 ## What's new since 2024
 
-The original course submission is kept in [`archive/`](archive/dream_vacation_planner_2024.py).
-
 | 2024 | 2026 |
 |---|---|
 | A terminal program | The same Python planner, plus a web page anyone can try |
@@ -121,7 +119,6 @@ docs/             the web page, served by GitHub Pages, plus the flowcharts (202
 data/             the built datasets; sources/ holds the climate and price downloads, raw/ the original spreadsheet
 scripts/          fetch_sources.py, build_*.py, export_web.py
 tests/            pytest suite, saved cases and the JavaScript test
-archive/          the 2024 course submission, unchanged
 ```
 
 ## Limitations
