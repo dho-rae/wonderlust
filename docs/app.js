@@ -1,4 +1,4 @@
-import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, recommend, flightHours, hoursWords } from "./planner.js";
+import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, BUDGET_DISTANCE_KM, recommend, flightHours, hoursWords, route, inReach } from "./planner.js";
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -90,7 +90,7 @@ const BRANCH = {
 function storyLines() {
   const lines = [
     { id: "months", parts: ["I'm travelling in ", { f: "months" }, "."] },
-    { id: "trip", parts: ["It's going to be ", { f: "length" }, ", flying from ", { f: "country" }, "."], aside: true },
+    { id: "trip", parts: ["It's going to be ", { f: "length" }, ", flying from ", { f: "country" }, "."] },
     { id: "prio", parts: ["Above all I care about ", { f: "first" }, ", and second to that ", { f: "second" }, "."] },
   ];
   if (answers.first) lines.push(BRANCH[answers.first]);
@@ -105,7 +105,7 @@ let typingTimer = null;
 function lineEl(line) {
   let p = progress.get(line.id);
   if (!p) {
-    p = { part: 0, char: 0, el: el("p"), note: line.aside ? el("p", "aside") : null };
+    p = { part: 0, char: 0, el: el("p"), note: el("p", "aside") };
     p.el.dataset.line = line.id;
     progress.set(line.id, p);
   }
@@ -145,7 +145,7 @@ function tick() {
       if (p.char >= part.length) { p.part++; p.char = 0; }
       p.el.append(el("span", "caret"));
       typingTimer = setTimeout(tick, CALM ? 0 : TYPE_MS);
-      if (p.part >= line.parts.length) afterLine(line);
+      if (p.part >= line.parts.length) afterLine();
       return;
     }
     // a blank: show it, and wait until it's filled
@@ -157,7 +157,7 @@ function tick() {
     if (answers[part.f] == null) { endOfStory(false); return; }
     p.part++;
     typingTimer = setTimeout(tick, CALM ? 0 : TYPE_MS);
-    if (p.part >= line.parts.length) afterLine(line);
+    if (p.part >= line.parts.length) afterLine();
     return;
   }
   endOfStory(true);
@@ -165,20 +165,70 @@ function tick() {
 
 function kick() { if (!typingTimer) typingTimer = setTimeout(tick, 0); }
 
-function afterLine(line) {
-  if (line.aside) updateAside();
+function afterLine() { updateNotes(); }
+
+// ---- the notes under each line: what Wonderlust does with the answer ------
+const pct = x => `${Math.round(x * 100)}%`;
+const countWhere = test => destinations.filter(test).length;
+const WEATHER_NOTE = {
+  hot: "Hot means a monthly average of 24 °C or more",
+  mild: "Mild means a monthly average of 15 to 24 °C (10 to 15 °C counts half)",
+  cold: "Cold means a monthly average under 10 °C (10 to 15 °C counts half)",
+};
+const WHO_NOTE = {
+  solo: "Going solo favours culture, adventure and lively places, and marks down remote or expensive ones.",
+  romance: "Fit for couples: Rae's own ratings for the original 89 places, rules based on her descriptions for the rest.",
+  family: "Fit for families: Rae's own ratings for the original 89 places, rules based on her descriptions for the rest.",
+  friends: "Fit for friends: Rae's own ratings for the original 89 places, rules based on her descriptions for the rest.",
+};
+
+const NOTES = {
+  months() {
+    const m = answers.months;
+    return m.length
+      ? `Each place is scored on the best of ${m.length === 1 ? "that month" : "these months"}, from NASA's long-term monthly averages.`
+      : "Each place will show its best months, from NASA's long-term monthly averages.";
+  },
+  trip() {
+    const o = origins[answers.country];
+    const from = o.main.iata === o.hub.iata ? `You'd fly from ${o.main.name}.`
+      : `You'd fly from ${o.main.name} for trips nearby, and ${o.hub.name} for long-haul.`;
+    const reach = REACH_KM[answers.length];
+    const n = countWhere(d => inReach(route(d, o), answers.length));
+    return `${from} ${reach ? `${cap(shown("length"))} reaches about ${hoursWords(flightHours(reach)).replace("about ", "")} by air: ${n} of the ${destinations.length} places.` : `Anywhere is in reach: all ${n} places.`}`;
+  },
+  prio: () => "Your first choice counts double: half of each place's match. Your second choice and who's coming make up a quarter each.",
+  type() {
+    const [a, b] = [answers.type1, answers.type2];
+    const both = countWhere(d => d.types.includes(a) && d.types.includes(b));
+    return `${both} places are tagged with both. They score highest in your order, 80% the other way round, and places with just one of them score 50% or 35%.`;
+  },
+  budget() {
+    if (answers.budget === "flexible") return "Cost won't count: every place scores full marks here.";
+    const km = BUDGET_DISTANCE_KM[answers.budget];
+    return `Flight distance and day-to-day prices count half each. Flights score nothing beyond ${hoursWords(flightHours(km))}; prices come from the World Bank, where the US is 100.`;
+  },
+  season: () => `${WEATHER_NOTE[answers.season]}. Months with over 200 mm of rain count half.`,
+  language() {
+    const main = countWhere(d => d.languages[0] === answers.language);
+    const second = countWhere(d => d.languages.indexOf(answers.language) > 0);
+    return `${answers.language} is the main language in ${main} place${main === 1 ? "" : "s"}${second ? `, and widely spoken in ${second} more (they score 60%)` : ""}.`;
+  },
+  who: () => WHO_NOTE[answers.companions],
+};
+
+function lineComplete(line) {
+  return line.parts.every(part => typeof part === "string" || answers[part.f] != null);
 }
 
-function updateAside() {
-  const p = progress.get("trip");
-  if (!p) return;
-  const aside = p.note;
-  const o = origins[answers.country];
-  if (!o || !answers.length) { aside.textContent = ""; return; }
-  const from = o.main.iata === o.hub.iata ? `You'd fly from ${o.main.name}.`
-    : `You'd fly from ${o.main.name} for trips nearby, and ${o.hub.name} for long-haul.`;
-  const reach = REACH_KM[answers.length];
-  aside.textContent = `${from} ${reach ? `${cap(shown("length"))} reaches places up to ${hoursWords(flightHours(reach))} away by air.` : "Anywhere is in reach."}`;
+function updateNotes() {
+  for (const line of storyLines()) {
+    const p = progress.get(line.id);
+    if (!p?.note) continue;
+    const typed = p.part >= line.parts.length;
+    const rule = NOTES[line.id];
+    p.note.textContent = typed && lineComplete(line) && rule && destinations.length ? rule() : "";
+  }
 }
 
 // ---- the picker ------------------------------------------------------------
@@ -209,11 +259,10 @@ function paintField(key, wrap = document.querySelector(`[data-field="${key}"]`))
 
 function choose(key, value) {
   answers[key] = value;
-  $("again").hidden = false;
   if (key === "first" && answers.second === value) answers.second = null;
   if (key === "type1" && answers.type2 === value) answers.type2 = null;
   for (const k of Object.keys(FIELDS)) paintField(k);
-  updateAside();
+  updateNotes();
   resultsChanged();
   kick();
 }
@@ -418,7 +467,6 @@ function layStack() {
 $("next").addEventListener("click", () => { order.push(order.shift()); layStack(); });
 $("prev").addEventListener("click", () => { order.unshift(order.pop()); layStack(); });
 $("back").addEventListener("click", closeDesk);
-$("again").addEventListener("click", startAgain);
 $("again-desk").addEventListener("click", startAgain);
 
 function startAgain() {
@@ -429,8 +477,8 @@ function startAgain() {
   progress.clear();
   results = []; order = [0, 1, 2]; dealtOnce = false; endingTyped = false;
   $("ending").replaceChildren();
-  $("again").hidden = true;
   window.scrollTo({ top: 0, behavior: CALM ? "auto" : "smooth" });
+  $("title").focus?.();
   kick();
 }
 
@@ -438,6 +486,34 @@ function ribbonKind(p) {
   const mine = p.months.length > 0;
   if (p.priorities.includes("season")) return [p.season, mine ? `${cap(p.season)} months among yours` : `Best ${p.season} months`];
   return ["pleasant", mine ? "The most pleasant of your months" : "Most pleasant months (15 to 27 °C, fairly dry)"];
+}
+
+// How it scored: each part of the match, in its line's colour.
+const PART_LABEL = { type: "Your days", budget: "Cost", season: "Weather" };
+const WHO_LABEL = { solo: "Going solo", romance: "Couples", family: "Family", friends: "Friends" };
+const PART_INK = { type: "mint", budget: "lime", season: "coral", language: "peach", companions: "lilac" };
+
+function scoreBreakdown(r, p) {
+  const box = el("div", "scores");
+  box.append(el("p", "scores-title", "How it scored"));
+  const rows = [
+    [p.priorities[0], PART_LABEL[p.priorities[0]] || p.language, r.scores[p.priorities[0]], "counts double"],
+    [p.priorities[1], PART_LABEL[p.priorities[1]] || p.language, r.scores[p.priorities[1]], ""],
+    ["companions", WHO_LABEL[p.companions], r.scores.companions, ""],
+  ];
+  for (const [key, label, score, extra] of rows) {
+    const row = el("div", `score ${PART_INK[key]}`);
+    const name = el("span", "score-name", label);
+    if (extra) name.append(el("small", null, ` ${extra}`));
+    const bar = el("span", "score-bar");
+    const fillBar = el("span");
+    fillBar.style.width = `${Math.round(score * 100)}%`;
+    bar.append(fillBar);
+    row.append(name, bar, el("span", "score-pct", `${Math.round(score * 100)}%`));
+    row.setAttribute("aria-label", `${label}${extra ? `, ${extra}` : ""}: ${Math.round(score * 100)}%`);
+    box.append(row);
+  }
+  return box;
 }
 
 function postcard(r, i, p) {
@@ -460,7 +536,7 @@ function postcard(r, i, p) {
     c.setAttribute("aria-hidden", "true");
     ribbon.append(c);
   }
-  message.append(ribbon, el("p", "ribbon-key", r.bestMonths.length ? label : `${label}: none, sadly`));
+  message.append(scoreBreakdown(r, p), ribbon, el("p", "ribbon-key", r.bestMonths.length ? label : `${label}: none, sadly`));
 
   const address = el("div", "address");
   const stampRow = el("div", "stamp-row");

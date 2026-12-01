@@ -55,13 +55,11 @@ body {
   min-height: 80vh;
 }
 
-.story { position: relative; }
-.title-row { margin: 0 0 clamp(2rem, 5vw, 3.25rem); }
-.again { position: absolute; top: clamp(0.9rem, 2.5vw, 1.6rem); right: max(6vw, 1.25rem); }
 h1 {
   font: 400 clamp(2.4rem, 6.5vw, 4.2rem)/1.04 var(--story);
   letter-spacing: -0.02em;
-  margin: 0;
+  margin: 0 0 clamp(2rem, 5vw, 3.25rem);
+  outline: none;
   color: #fff;
   text-wrap: balance;
 }
@@ -81,10 +79,13 @@ h1 {
 }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* A note under a line sits halfway between it and the next line: the
+   story's tall line-height already leaves room above the next line's text,
+   so the note needs less space below than above. */
 .sentences .aside {
   font: 400 1rem/1.45 var(--ui);
   color: var(--foam);
-  margin: -0.6rem 0 1.2rem;
+  margin: 0 0 0.42rem;
 }
 .sentences .aside:empty { display: none; }
 
@@ -231,20 +232,20 @@ h1 {
 }
 .rule { background: #C9C2B2; margin: 0.4rem 0; }
 
-.message { display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 0.35rem; }
+.message { display: grid; grid-template-rows: auto auto auto auto 1fr auto auto; gap: 0.35rem; }
 .message .rank { font: 600 0.8rem/1 var(--ui); color: var(--muted); margin: 0; }
 .message h3 { font: 400 clamp(1.7rem, 5vw, 2.8rem)/1.02 var(--story); margin: 0; }
 .message .country { margin: 0; font: 600 0.9rem/1.2 var(--ui); color: var(--muted); }
 .days { list-style: none; counter-reset: day; padding: 0; margin: 0.6rem 0 0; font: 400 clamp(1rem, 2.6vw, 1.25rem)/1.5 var(--story); }
 .days li { counter-increment: day; }
 .days li::before { content: counter(day) ") "; font: 600 0.85rem/1 var(--ui); color: var(--muted); }
-.ribbon { grid-row: 5; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ribbon { grid-row: 6; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin: 0; padding: 0; list-style: none; }
 .ribbon li { text-align: center; font: 600 0.62rem/1 var(--ui); color: #8A949B; padding-top: 0.3rem; border-top: 6px solid var(--off); }
 .ribbon li.on { color: var(--ink); border-top-color: var(--m); }
 .ribbon.hot { --m: var(--hot); }
 .ribbon.cold { --m: var(--cold); }
 .ribbon.mild, .ribbon.pleasant { --m: var(--pleasant); }
-.ribbon-key { grid-row: 6; margin: 0.25rem 0 0; font-size: 0.78rem; color: var(--muted); }
+.ribbon-key { grid-row: 7; margin: 0.25rem 0 0; font-size: 0.78rem; color: var(--muted); }
 
 .address { position: relative; display: grid; grid-template-rows: auto 1fr; }
 .stamp-row { display: flex; justify-content: flex-end; position: relative; min-height: 8rem; }
@@ -300,11 +301,11 @@ h1 {
 .t-nature { --t: #BEDDB0; }
 
 @media (max-width: 560px) {
-  .stack { aspect-ratio: 3 / 4.6; }
+  .stack { aspect-ratio: 3 / 5.4; }
   .face { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; gap: 0.6rem; }
   .rule { height: 1px; margin: 0; }
   .stamp-row { min-height: 7rem; }
-  .message { grid-template-rows: auto auto auto auto auto; }
+  .message { grid-template-rows: auto auto auto auto auto auto auto; }
   .ribbon { grid-row: auto; margin-top: 0.4rem; }
   .ribbon-key { grid-row: auto; }
 }
@@ -321,3 +322,17 @@ footer a { color: #fff; }
   .caret { animation: none; }
   .postcard, .postcard.dealt { animation: none; transition: none; }
 }
+
+/* how it scored: darker versions of each line's colour, readable on the card */
+.scores { margin: 0.7rem 0 0; display: grid; gap: 0.3rem; align-self: start; }
+.scores-title { margin: 0; font: 600 0.75rem/1 var(--ui); color: var(--muted); }
+.score { display: grid; grid-template-columns: minmax(0, 7.5rem) 1fr 2.4rem; align-items: center; gap: 0.5rem; font: 600 0.8rem/1.1 var(--ui); }
+.score-name small { font-weight: 400; color: var(--muted); }
+.score-bar { height: 7px; background: var(--off); border-radius: 4px; overflow: hidden; }
+.score-bar span { display: block; height: 100%; background: var(--bar); border-radius: 4px; }
+.score-pct { text-align: right; font-variant-numeric: tabular-nums; }
+.score.mint { --bar: #2F9E6A; }
+.score.lime { --bar: #7A9E1C; }
+.score.coral { --bar: #D9542F; }
+.score.peach { --bar: #D07A40; }
+.score.lilac { --bar: #7C5CC4; }
