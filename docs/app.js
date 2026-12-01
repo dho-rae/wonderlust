@@ -118,6 +118,7 @@ function lineEl(line) {
 
 function syncLines() {
   const lines = storyLines();
+  const stuck = stuckAt();
   const ids = new Set(lines.map(l => l.id));
   for (const [id, p] of progress) if (!ids.has(id)) { p.el.remove(); p.note?.remove(); progress.delete(id); }
   const box = $("sentences");
@@ -127,7 +128,7 @@ function syncLines() {
     if (!ready) { p.el.remove(); p.note?.remove(); continue; }   // waits for the lines before it
     box.append(p.el);                                            // keeps the order
     if (p.note) box.append(p.note);
-    if (p.part < line.parts.length) ready = false;
+    if (p.part < line.parts.length || line.id === stuck) ready = false;
   }
   return lines;
 }
@@ -138,7 +139,10 @@ function tick() {
   document.querySelectorAll(".caret").forEach(c => c.remove());
   for (const line of lines) {
     const p = progress.get(line.id);
-    if (p.part >= line.parts.length) continue;
+    if (p.part >= line.parts.length) {
+      if (line.id === stuckAt()) { endOfStory(false, line.id); return; }
+      continue;
+    }
     const part = line.parts[p.part];
     if (typeof part === "string") {
       let span = p.el.querySelector(`[data-part="${p.part}"]`);
@@ -174,15 +178,17 @@ function kick() { if (!typingTimer) typingTimer = setTimeout(tick, 0); }
 function afterLine() { updateNotes(); }
 
 // ---- the notes under each line: what Wonderlust does with the answer ------
-// Each note shows how many places are still strong matches on everything
-// answered so far (a score of at least STRONG on every part), so you can
+// Each note shows how many places are still a good fit on everything
+// answered so far (a score of at least GOOD on every part), so you can
 // watch 300 places narrow down. The final ranking still scores every place
 // in reach; this is the running count of the ones doing well.
-const STRONG = 0.6;
+// 60% is where every part turns from "partly" to "good": a good fit for
+// couples, a second language spoken there, most of your months suiting.
+const GOOD = 0.6;
 const LINE_CRITERION = { type: "type", budget: "budget", season: "season", language: "language", who: "companions" };
 const countWhere = test => destinations.filter(test).length;
 
-function strongMatches(uptoLine) {
+function goodFits(uptoLine) {
   const lines = storyLines();
   const upto = lines.findIndex(l => l.id === uptoLine);
   const criteria = lines.slice(0, upto + 1).map(l => LINE_CRITERION[l.id]).filter(Boolean);
@@ -194,8 +200,8 @@ function strongMatches(uptoLine) {
     const trip = route(d, o);
     if (!inReach(trip, answers.length)) return false;
     return criteria.every(c => c === "companions"
-      ? FIT_SCORE_UI[d.fit[answers.companions]] >= STRONG
-      : criterionScore(d, c, p, trip.km) >= STRONG);
+      ? FIT_SCORE_UI[d.fit[answers.companions]] >= GOOD
+      : criterionScore(d, c, p, trip.km) >= GOOD);
   });
 }
 const FIT_SCORE_UI = { 1: 1, 2: 0.6, 3: 0.2 };
@@ -207,28 +213,38 @@ function inReachCount() {
   return o && answers.length ? countWhere(d => !nearHome(d, home.point) && inReach(route(d, o), answers.length)) : null;
 }
 
-// The small number at the right of a note: places in reach, then strong matches left.
+// The small number at the right of a note: places in reach, then good fits left.
 function tally(line) {
   if (line === "trip") {
     const n = inReachCount();
     return n == null ? null : [`${n} in reach`, `${n} of ${destinations.length} places in reach`];
   }
   if (!LINE_CRITERION[line]) return null;
-  const n = strongMatches(line);
-  return n == null ? null : [`${n} left`, `${n} strong match${n === 1 ? "" : "es"} left`];
+  const n = goodFits(line);
+  return n == null ? null : [`${n} left`, `${n} good fit${n === 1 ? "" : "s"} left`];
 }
 
 // "the United Kingdom", "the Netherlands", but plain "France"
 const THE = /^(United|Netherlands|Philippines|Czech|Bahamas|Maldives|Dominican|Gambia|Central African|Democratic|Marshall|Solomon|Comoros|Seychelles)/;
 const withThe = name => (THE.test(name) ? `the ${name}` : name);
 
+// The first answered line after which no place is a good fit on everything.
+function stuckAt() {
+  for (const line of storyLines()) {
+    if (!lineComplete(line)) return null;
+    if (LINE_CRITERION[line.id] && goodFits(line.id) === 0) return line.id;
+  }
+  return null;
+}
+const STUCK_HINT = { type: "how you'd spend your days", budget: "what you're after", season: "the weather",
+  language: "the language", who: "who's coming" };
+
 const ORDINAL = ["first", "second", "third"];
 function closestNote() {
-  const n = strongMatches("who");
-  if (n == null || n >= SHOW) return "";
-  if (n === 0) return " No place is a strong match on everything, so your three postcards are the closest fits.";
+  const n = goodFits("who");
+  if (!n || n >= SHOW) return "";
   const rest = ORDINAL.slice(n, SHOW);
-  return ` Only ${n} ${n === 1 ? "place is a strong match" : "places are strong matches"} on everything, so your ${rest.join(" and ")} postcard${rest.length > 1 ? "s are" : " is"} the next closest.`;
+  return ` Only ${n} ${n === 1 ? "place is a good fit" : "places are a good fit"} on everything, so your ${rest.join(" and ")} postcard${rest.length > 1 ? "s are" : " is"} the next closest.`;
 }
 
 const WEATHER_NOTE = {
@@ -262,7 +278,7 @@ const NOTES = {
     const span = reach ? `${cap(shown("length"))} means up to ${hoursWords(flightHours(reach)).replace("about ", "about ")} in the air` : "Any distance works";
     return `${where}${from} ${span}.${skip}`;
   },
-  prio: () => "Places are ranked on what matters most to you, then what matters second, then who's coming. The number on the right counts the places still scoring 60% or more on everything so far.",
+  prio: () => "Places are ranked on what matters most to you, then what matters second, then who's coming. The number on the right counts the places that are a good fit on everything so far.",
   type() {
     return `Places tagged with both score highest; places with just one of them score partly.`;
   },
@@ -554,9 +570,18 @@ function storyComplete() {
   return storyLines().every(line => line.parts.every(part => typeof part === "string" || answers[part.f] != null));
 }
 
-function endOfStory(done) {
+function endOfStory(done, stuck = null) {
   const ending = $("ending");
+  if (stuck) {
+    if (!$("desk").hidden) closeDesk();
+    if (endingTyped === `stuck:${stuck}`) return;
+    endingTyped = `stuck:${stuck}`;
+    typeInto(ending, `Nowhere is a good fit on all of that, I'm afraid. Try changing one of your answers above, ` +
+      `perhaps ${STUCK_HINT[stuck]}, and I'll keep looking.`, () => {});
+    return;
+  }
   if (!done) { ending.replaceChildren(); endingTyped = false; return; }
+  if (endingTyped && endingTyped !== true) { endingTyped = false; }
   if (!results.length) resultsChanged();
   if (!results.length) { ending.textContent = "Nowhere in the collection is in reach for a trip that short. Try a week away."; return; }
   if (!endingTyped) {
@@ -671,7 +696,7 @@ const PART_INK = { type: "mint", budget: "lime", season: "coral", language: "pea
 function scoreBreakdown(r, p) {
   const box = el("div", "scores");
   const title = el("p", "scores-title", "How it scored ");
-  title.append(el("small", null, "(past the notch is a strong match)"));
+  title.append(el("small", null, "(past the notch is a good fit)"));
   box.append(title);
   const rows = [
     [p.priorities[0], PART_LABEL[p.priorities[0]] || p.language, r.scores[p.priorities[0]], "counts double"],
@@ -684,7 +709,7 @@ function scoreBreakdown(r, p) {
     if (extra) name.append(el("small", null, ` ${extra}`));
     const bar = el("span", "score-bar");
     const fillBar = el("span");
-    const pct = Math.floor(score * 100 + 1e-9);   // 59.8% shows as 59%, never as a strong 60%
+    const pct = Math.floor(score * 100 + 1e-9);   // 59.8% shows as 59%, never as a good-fit 60%
     fillBar.style.width = `${pct}%`;
     bar.append(fillBar);
     row.append(name, bar, el("span", "score-pct", `${pct}%`));
@@ -694,7 +719,7 @@ function scoreBreakdown(r, p) {
   return box;
 }
 
-const isStrong = r => Object.values(r.scores).every(v => v >= STRONG);
+const isGoodFit = r => Object.values(r.scores).every(v => v >= GOOD);
 
 function priceLine(d) {
   const li = el("li", "price-line");
@@ -722,7 +747,7 @@ function postcard(r, i, p) {
   const face = el("div", "face");
 
   const message = el("div", "message");
-  message.append(el("p", "rank", `Suggestion ${i + 1} of ${results.length}${isStrong(r) ? "" : ", the next closest"}`), el("h3", null, d.name),
+  message.append(el("p", "rank", `Suggestion ${i + 1} of ${results.length}${isGoodFit(r) ? "" : ", the next closest"}`), el("h3", null, d.name),
     el("p", "country", d.country));
   const days = el("ol", "days");
   for (const t of d.types) days.append(el("li", null, cap(DAYS[t])));
