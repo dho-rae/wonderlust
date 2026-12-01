@@ -164,7 +164,7 @@ class Conversation:
     @staticmethod
     def describe(r, prefs) -> str:
         d = r.destination
-        parts = [f"{d.name} {price_band(d)}".rstrip() + f": {d.types[0]} and {d.types[1].lower()}",
+        parts = [f"{d.name} {price_band(d)}".rstrip() + f": {d.types[0]} and {d.types[1]}",
                  f"{hours_words(flight_hours(r.route.km))} from {r.route.airport.iata}",
                  f"{FIT_WORD[d.fit[prefs.companions]]} {WHO_FOR[prefs.companions]}"]
         if "language" in prefs.priorities and prefs.language in d.languages:
