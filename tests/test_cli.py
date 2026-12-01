@@ -43,14 +43,14 @@ def test_bad_answers_are_asked_again_and_first_priority_is_not_offered_twice():
         "maybe", "no",          # bad yes/no
         "9", "1",               # bad trip length, then weekend
         "narnia", "France",     # unknown town, then its country
-        "3", "1",               # first priority: Travel Season, hot
+        "3", "1",               # first priority: the weather, hot
         "klingon", "3",         # second priority: nonsense, then Season again (not offered)
         "2", "1",               # ...then keeping costs down, a real bargain
         "5", "1", "1",          # bad companion, then nobody; pick the first
     ])
     assert "Could you try one of" in out
     assert "I don't know that town yet" in out
-    assert "secondary importance to you? (1. Vacation Type / 2. Keeping costs down / 4. Language)" in out
+    assert "And second to that? (1. How I spend my days / 2. Keeping costs down / 4. Practising a language)" in out
     assert choice is not None
 
 

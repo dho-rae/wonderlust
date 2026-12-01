@@ -1,5 +1,7 @@
 """Interactive command-line version of Wonderlust, in the flowchart's order.
 
+The wording matches the web page (docs/app.js), so both read the same.
+
 Run with:  python -m wonderlust     (from src/, or after pip install -e .)
 
 input and print are passed in so the tests can drive a whole conversation.
@@ -12,11 +14,16 @@ import re
 
 from .planner import MONTHS, VACATION_TYPES, Preferences, flight_hours, hours_words, price_band, recommend
 
-CRITERIA_MENU = {"1": ("type", "Vacation Type"), "2": ("budget", "Keeping costs down"),
-                 "3": ("season", "Travel Season"), "4": ("language", "Language")}
+CRITERIA_MENU = {"1": ("type", "How I spend my days"), "2": ("budget", "Keeping costs down"),
+                 "3": ("season", "The weather"), "4": ("language", "Practising a language")}
+# The words for each vacation type; the data keeps the original names.
+DAYS = {"Luxury Escape": "being pampered", "Wellness": "slowing down",
+        "Urban Nightscape": "out after dark", "Gastronomy": "eating my way around",
+        "Cultural Immersion": "soaking up the culture", "Adventure Tourism": "chasing adrenaline",
+        "Nature Retreat": "out in the wild"}
 FIT_WORD = {1: "great", 2: "good", 3: "less suited"}
 WHO_FOR = {"solo": "on your own", "romance": "for couples", "family": "for families",
-           "friends": "for friends"}
+           "friends": "with friends"}
 SORRY = "Sorry, I didn't quite catch that."
 SHOW_TOP = 3
 
@@ -37,28 +44,28 @@ class Conversation:
     # --- questions, in flowchart order -----------------------------------
 
     def travel_months(self):
-        tied = self.choose("Are you tied to travelling in particular months? (Yes / No): ",
+        tied = self.choose("Are you travelling in particular months? (Yes / No): ",
                            {"yes": True, "y": True, "no": False, "n": False})
         if not tied:
             return ()
         lookup = {m.lower(): m for m in MONTHS} | {m[:3].lower(): m for m in MONTHS}
         while True:
             words = [w for w in re.split(r"[\s,]+|\band\b|\bor\b", self.ask(
-                "Which month(s)? (e.g. May, June) ").strip().lower()) if w]
+                "Which months? (e.g. May, June) ").strip().lower()) if w]
             months = [lookup.get(w) for w in words]
             if words and None not in months:
                 return tuple(sorted(set(months), key=MONTHS.index))
             self.say(f"{SORRY} Could you check the spelling of the month names?")
 
     def trip_length(self):
-        return self.choose("How long is the trip? (1. Weekend / 2. One week / 3. Two weeks or more): ",
+        return self.choose("How long is the trip? (1. A weekend away / 2. A week away / 3. Two weeks or more): ",
                            {"1": "weekend", "2": "week", "3": "long"})
 
     def origin(self, origins, cities):
         """Ask for a city; work out the country, asking only if it's unclear."""
         by_code = {o.country_code: name for name, o in origins.items()}
         codes = {_key(name): o.country_code for name, o in origins.items()}
-        typed = self.ask("Which city will you be flying from? ")
+        typed = self.ask("Which city are you flying from? ")
         found = [c for c in city_candidates(typed, cities, codes) if c["country_code"] in by_code]
         home = None
         if len(found) == 1:
@@ -76,22 +83,22 @@ class Conversation:
                 country = find_country(self.ask("I don't know that town yet. Which country is it in? "), origins)
         o = origins[country]
         if o.main == o.hub:
-            self.say(f"I recommend flying from {o.main.name} ({o.main.iata}).")
+            self.say(f"You'd fly from {o.main.name} ({o.main.iata}).")
         else:
-            self.say(f"I recommend flying from {o.main.name} ({o.main.iata}) for trips nearby, "
+            self.say(f"You'd fly from {o.main.name} ({o.main.iata}) for trips nearby, "
                      f"and {o.hub.name} ({o.hub.iata}) for long-haul.")
         return o, ((home["lat"], home["lon"]) if home else None)
 
-    def priority(self, ordinal, exclude=None):
+    def priority(self, question, exclude=None):
         menu = {k: v for k, v in CRITERIA_MENU.items() if v[0] != exclude}
         listing = " / ".join(f"{k}. {label}" for k, (_, label) in menu.items())
-        return self.choose(f"What is of {ordinal} importance to you? ({listing}): ",
+        return self.choose(f"{question} ({listing}): ",
                            {k: code for k, (code, _) in menu.items()})
 
     def vacation_types(self):
         letters = dict(zip("abcdefg", VACATION_TYPES))
-        self.say("Select two vacation types in order of preference:")
-        self.say(", ".join(f"{k}) {v}" for k, v in letters.items()))
+        self.say("How would you love to spend your days? Pick two, favourite first:")
+        self.say(", ".join(f"{k}) {DAYS[v]}" for k, v in letters.items()))
         first = self.choose("First choice: ", letters)
         second = self.choose("Second choice: ", {k: v for k, v in letters.items() if v != first})
         return first, second
@@ -102,7 +109,7 @@ class Conversation:
                            {"1": "tight", "2": "moderate"})
 
     def season(self):
-        return self.choose("Which do you prefer? (1. Hot / 2. Mild / 3. Cold): ",
+        return self.choose("How would you like the weather? (1. Hot / 2. Mild / 3. Cold): ",
                            {"1": "hot", "2": "mild", "3": "cold"})
 
     def language(self, languages):
@@ -115,7 +122,7 @@ class Conversation:
             self.say("I don't have anywhere that speaks that one yet. Could you try another?")
 
     def companions(self):
-        return self.choose("Who is coming with you? (1. Nobody / 2. Partner / 3. Family / 4. Friends): ",
+        return self.choose("Who's coming? (1. On my own / 2. With my partner / 3. With family / 4. With friends): ",
                            {"1": "solo", "2": "romance", "3": "family", "4": "friends"})
 
     # --- the whole flow ---------------------------------------------------
@@ -126,24 +133,23 @@ class Conversation:
         cities = cities or load_cities()
         languages = all_languages(destinations)
 
-        self.say("Let's find your dream vacation spot together!")
+        self.say("Where should you go? Let's find out.")
         months = self.travel_months()
         trip = self.trip_length()
         origin, home = self.origin(origins, cities)
-        first = self.priority("utmost")
+        first = self.priority("What matters most to you?")
         prefs = Preferences(trip_length=trip, origin=origin, priorities=(first, first), months=months, home=home)
         self._branch(first, prefs, languages)
-        self.say("Interesting...")
-        second = self.priority("secondary", exclude=first)
+        second = self.priority("And second to that?", exclude=first)
         prefs.priorities = (first, second)
         self._branch(second, prefs, languages)
         prefs.companions = self.companions()
 
         results = recommend(destinations, prefs)[:SHOW_TOP]
         if not results:
-            self.say("So sorry, nowhere in my collection is within reach for a trip that short :(")
+            self.say("Nowhere in the collection is in reach for a trip that short. Try a week away.")
             return None
-        self.say("Voila! Your dream vacation lies in one of the following:")
+        self.say("So here's where I'd send you:")
         for i, r in enumerate(results, 1):
             self.say(f"  {i}. {self.describe(r, prefs)}")
         options = {str(i): r for i, r in enumerate(results, 1)} | {r.name.lower(): r for r in results}
@@ -164,7 +170,7 @@ class Conversation:
     @staticmethod
     def describe(r, prefs) -> str:
         d = r.destination
-        parts = [f"{d.name} {price_band(d)}".rstrip() + f": {d.types[0]} and {d.types[1]}",
+        parts = [f"{d.name} {price_band(d)}".rstrip() + f": {DAYS[d.types[0]]} and {DAYS[d.types[1]]}",
                  f"{hours_words(flight_hours(r.route.km))} from {r.route.airport.iata}",
                  f"{FIT_WORD[d.fit[prefs.companions]]} {WHO_FOR[prefs.companions]}"]
         if "language" in prefs.priorities and prefs.language in d.languages:

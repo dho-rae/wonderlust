@@ -8,7 +8,14 @@ Wonderlust started life as my final project for CS521 (Information Structures wi
 
 ## How it works
 
-The questions follow a flowchart I drew for the original project ([2024 version](docs/Flowchart.pdf)), updated for v2.
+The questions follow a flowchart I first drew for the course project ([2024 version](docs/Flowchart.pdf)) and have kept up to date in FigJam as the app grew.
+
+<details>
+<summary><b>See the current flowchart</b></summary>
+<br>
+<img src="docs/flowchart-v2.png" alt="Flowchart of Wonderlust: travel months, trip length, home city (asking which country if the name is shared), flight routing, two ranked priorities each with its own question, who's coming, ranking, and the top three postcards." width="700">
+</details>
+
 
 1. **When.** One or more months, or any time.
 2. **How long, and from where.** A weekend means up to about 4½ hours in the air, a week up to about 12, and two weeks or more has no limit. You type your city; if the name exists in several countries (Durham, Newcastle, Cambridge), it asks which one. Places within 50 km of home are left out.
@@ -73,22 +80,23 @@ wonderlust            # or: PYTHONPATH=src python -m wonderlust
 An example session:
 
 ```
-Are you tied to travelling in particular months? (Yes / No): no
-How long is the trip? (1. Weekend / 2. One week / 3. Two weeks or more): 2
-Which city will you be flying from? Leeds
-I recommend flying from London Heathrow Airport (LHR).
-What is of utmost importance to you? (1. Vacation Type / 2. Keeping costs down / 3. Travel Season / 4. Language): 1
-Select two vacation types in order of preference:
-a) Luxury Escape, b) Wellness, c) Urban Nightscape, d) Gastronomy, e) Cultural Immersion, f) Adventure Tourism, g) Nature Retreat
+Where should you go? Let's find out.
+Are you travelling in particular months? (Yes / No): no
+How long is the trip? (1. A weekend away / 2. A week away / 3. Two weeks or more): 2
+Which city are you flying from? Leeds
+You'd fly from London Heathrow Airport (LHR).
+What matters most to you? (1. How I spend my days / 2. Keeping costs down / 3. The weather / 4. Practising a language): 1
+How would you love to spend your days? Pick two, favourite first:
+a) being pampered, b) slowing down, c) out after dark, d) eating my way around, e) soaking up the culture, f) chasing adrenaline, g) out in the wild
 First choice: e
 Second choice: d
-What is of secondary importance to you? (2. Keeping costs down / 3. Travel Season / 4. Language): 2
+And second to that? (2. Keeping costs down / 3. The weather / 4. Practising a language): 2
 What are you after? (1. A real bargain / 2. Good value): 1
-Who is coming with you? (1. Nobody / 2. Partner / 3. Family / 4. Friends): 2
-Voila! Your dream vacation lies in one of the following:
-  1. Porto $$: Cultural Immersion and Gastronomy; about 2 hours from LHR; great for couples; best in May, Jun, Jul, Aug, Sep, Oct
-  2. Seville $$: Cultural Immersion and Gastronomy; about 2½ hours from LHR; great for couples; best in Apr, May, Jun, Sep, Oct
-  3. Rome $$: Cultural Immersion and Gastronomy; about 2½ hours from LHR; great for couples; best in May, Jun, Jul, Aug, Sep, Oct
+Who's coming? (1. On my own / 2. With my partner / 3. With family / 4. With friends): 2
+So here's where I'd send you:
+  1. Porto $$: soaking up the culture and eating my way around; about 2 hours from LHR; great for couples; best in May, Jun, Jul, Aug, Sep, Oct
+  2. Seville $$: soaking up the culture and eating my way around; about 2½ hours from LHR; great for couples; best in Apr, May, Jun, Sep, Oct
+  3. Rome $$: soaking up the culture and eating my way around; about 2½ hours from LHR; great for couples; best in May, Jun, Jul, Aug, Sep, Oct
 Which of these most appeals to you? (number or name) 1
 So you've settled on Porto. Wonderful choice!
 ```
@@ -109,7 +117,7 @@ The web page runs its own copy of the planner in JavaScript (`docs/planner.js`).
 
 ```
 src/wonderlust/   planner.py (scoring and routing), data.py (loading), cli.py (terminal app)
-docs/             the web page, served by GitHub Pages, plus the 2024 flowchart
+docs/             the web page, served by GitHub Pages, plus the flowcharts (2024 and current)
 data/             the built datasets; sources/ holds the climate and price downloads, raw/ the original spreadsheet
 scripts/          fetch_sources.py, build_*.py, export_web.py
 tests/            pytest suite, saved cases and the JavaScript test
