@@ -14,7 +14,10 @@
 <body>
   <main>
     <section class="story" aria-labelledby="title">
-      <h1 id="title">Where should you go?</h1>
+      <div class="title-row">
+        <h1 id="title">Where should you go?</h1>
+        <button type="button" id="again" class="btn again" hidden>Start again</button>
+      </div>
       <div id="sentences" class="sentences" aria-live="polite"></div>
       <p id="ending" class="ending" aria-live="polite"></p>
     </section>
@@ -22,7 +25,7 @@
 
   <div id="desk" class="desk" role="dialog" aria-modal="true" aria-labelledby="desk-title" hidden>
     <div class="desk-inner">
-      <h2 id="desk-title" class="desk-title">Your three postcards</h2>
+      <h2 id="desk-title" class="desk-title">Three places picked for you</h2>
       <ol id="stack" class="stack"></ol>
       <div class="desk-controls">
         <button type="button" id="prev" class="btn">Previous</button>
@@ -30,10 +33,9 @@
         <button type="button" id="next" class="btn">Next</button>
       </div>
       <div class="desk-actions">
-        <button type="button" id="choose" class="btn btn-solid">Choose this one</button>
-        <button type="button" id="back" class="btn">Back to the story</button>
+        <button type="button" id="back" class="btn btn-solid">Back to the story</button>
+        <button type="button" id="again-desk" class="btn">Start again</button>
       </div>
-      <p id="chosen" class="chosen" aria-live="polite"></p>
     </div>
   </div>
 

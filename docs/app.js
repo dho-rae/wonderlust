@@ -63,11 +63,11 @@ const FIELDS = {
     options: () => VACATION_TYPES.map(t => [t, DAYS[t]]) },
   type2: { ink: "mint", placeholder: "choose", label: "Second way to spend your days",
     options: () => VACATION_TYPES.filter(t => t !== answers.type1).map(t => [t, DAYS[t]]) },
-  budget: { ink: "sky", placeholder: "choose", label: "Budget",
+  budget: { ink: "lime", placeholder: "choose", label: "Budget",
     options: () => [["tight", "tight"], ["moderate", "moderate"], ["flexible", "totally flexible"]] },
   season: { ink: "coral", placeholder: "choose", label: "Weather",
     options: () => [["hot", "hot"], ["mild", "mild"], ["cold", "cold"]] },
-  language: { ink: "lilac", placeholder: "choose a language", kind: "search", label: "Language to practise",
+  language: { ink: "peach", placeholder: "choose a language", kind: "search", label: "Language to practise",
     options: () => languages.map(l => [l, l]) },
   companions: { ink: "lilac", placeholder: "with whom?", label: "Who's coming",
     options: () => [["solo", "on my own"], ["romance", "with my partner"], ["family", "with family"], ["friends", "with friends"]] },
@@ -90,8 +90,8 @@ const BRANCH = {
 function storyLines() {
   const lines = [
     { id: "months", parts: ["I'm travelling in ", { f: "months" }, "."] },
-    { id: "trip", parts: ["It's ", { f: "length" }, ", flying from ", { f: "country" }, "."], aside: true },
-    { id: "prio", parts: ["Above all I care about ", { f: "first" }, ", and after that ", { f: "second" }, "."] },
+    { id: "trip", parts: ["It's going to be ", { f: "length" }, ", flying from ", { f: "country" }, "."], aside: true },
+    { id: "prio", parts: ["Above all I care about ", { f: "first" }, ", and second to that ", { f: "second" }, "."] },
   ];
   if (answers.first) lines.push(BRANCH[answers.first]);
   if (answers.second) lines.push(BRANCH[answers.second]);
@@ -209,6 +209,7 @@ function paintField(key, wrap = document.querySelector(`[data-field="${key}"]`))
 
 function choose(key, value) {
   answers[key] = value;
+  $("again").hidden = false;
   if (key === "first" && answers.second === value) answers.second = null;
   if (key === "type1" && answers.type2 === value) answers.type2 = null;
   for (const k of Object.keys(FIELDS)) paintField(k);
@@ -312,7 +313,7 @@ document.addEventListener("keydown", e => {
 });
 
 // ---- the ending and the postcards -----------------------------------------
-let results = [], order = [0, 1, 2], dealtOnce = false, chosen = null, endingTyped = false;
+let results = [], order = [0, 1, 2], dealtOnce = false, endingTyped = false;
 
 function prefs() {
   return { tripLength: answers.length, origin: origins[answers.country], priorities: [answers.first, answers.second],
@@ -323,7 +324,6 @@ function prefs() {
 function resultsChanged() {
   if (!storyComplete()) return;
   results = recommend(destinations, prefs()).slice(0, SHOW);
-  chosen = results.some(r => r.name === chosen) ? chosen : null;
   order = results.map((_, i) => i);
   if (!$("desk").hidden) dealCards(false);
 }
@@ -410,18 +410,29 @@ function layStack() {
     card.style.zIndex = String(10 - depth);
     card.classList.toggle("top", depth === 0);
     card.setAttribute("aria-hidden", String(depth !== 0));
-    card.dataset.chosen = String(results[idx].name === chosen);
   });
   const top = order[0];
   $("counter").textContent = `${top + 1} of ${results.length}`;
-  $("choose").textContent = results[top].name === chosen ? "Chosen" : `Choose ${results[top].name}`;
-  $("chosen").textContent = chosen ? `So you've settled on ${chosen}. Wonderful choice!` : "";
 }
 
 $("next").addEventListener("click", () => { order.push(order.shift()); layStack(); });
 $("prev").addEventListener("click", () => { order.unshift(order.pop()); layStack(); });
-$("choose").addEventListener("click", () => { chosen = results[order[0]].name; layStack(); });
 $("back").addEventListener("click", closeDesk);
+$("again").addEventListener("click", startAgain);
+$("again-desk").addEventListener("click", startAgain);
+
+function startAgain() {
+  closePanel();
+  if (!$("desk").hidden) closeDesk();
+  for (const k of Object.keys(answers)) answers[k] = null;
+  for (const p of progress.values()) { p.el.remove(); p.note?.remove(); }
+  progress.clear();
+  results = []; order = [0, 1, 2]; dealtOnce = false; endingTyped = false;
+  $("ending").replaceChildren();
+  $("again").hidden = true;
+  window.scrollTo({ top: 0, behavior: CALM ? "auto" : "smooth" });
+  kick();
+}
 
 function ribbonKind(p) {
   const mine = p.months.length > 0;
@@ -436,7 +447,7 @@ function postcard(r, i, p) {
   const face = el("div", "face");
 
   const message = el("div", "message");
-  message.append(el("p", "rank", `Postcard ${i + 1} of ${results.length}`), el("h3", null, d.name),
+  message.append(el("p", "rank", `Suggestion ${i + 1} of ${results.length}`), el("h3", null, d.name),
     el("p", "country", d.country));
   const days = el("ol", "days");
   for (const t of d.types) days.append(el("li", null, cap(DAYS[t])));
