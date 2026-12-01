@@ -6,10 +6,6 @@ Wonderlust picks three places for your next trip from 300 around the world. You 
 
 It began as my final project for CS521 (Information Structures with Python) at Boston University in spring 2024: a terminal program over 89 destinations I'd labelled by hand. In 2026 I rebuilt it: fixed the bugs, swapped my hand-made weather and price labels for real climate and price data, grew the list to 300 places, and gave it a web front end.
 
-![Stacked bar chart of how many of the 300 places are hot each month, split into cheap and pricier. Hot places rise from 54 in January to 119 in August, while hot and cheap places only go from 32 to 38.](figures/hot_and_cheap_by_month.png)
-
-The chart is why ranking your priorities matters. In August, 119 of the 300 places average 24 °C or more, more than twice as many as in January. But 71 of the 95 places that warm up are pricier ones (in the US, Italy, Spain, Japan and Greece, mostly), while 18 cheap ones drop out, most of them for their rainy season. So the number that are both hot and cheap barely moves, from 32 to 38. If you want both, Wonderlust asks which one comes first.
-
 ## How it works
 
 The questions follow a flowchart I drew for the original project ([2024 version](docs/Flowchart.pdf)), updated for v2.
@@ -118,8 +114,7 @@ The web page runs its own copy of the planner in JavaScript (`docs/planner.js`).
 src/wonderlust/   planner.py (scoring and routing), data.py (loading), cli.py (terminal app)
 docs/             the web page, served by GitHub Pages, plus the 2024 flowchart
 data/             the built datasets; sources/ holds the climate and price downloads, raw/ the original spreadsheet
-scripts/          fetch_sources.py, build_*.py, export_web.py, make_figures.py
-figures/          the chart above
+scripts/          fetch_sources.py, build_*.py, export_web.py
 tests/            pytest suite, saved cases and the JavaScript test
 archive/          the 2024 course submission, unchanged
 ```
