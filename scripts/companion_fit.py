@@ -46,8 +46,8 @@ WEIGHTS = {  #        Lux Well Urb Gas Cul Adv Nat
     "solo":    dict(zip(TYPES, [0, 1, 2, 1, 2, 2, 0])),
 }
 
-# Places whose feel is romantic whatever their trip types: Claude's list,
-# from their reputation, for Rae to edit.
+# Places whose feel is romantic whatever their trip types, going by their
+# reputation. Edit this list to change who they suit.
 ROMANTIC_REPUTATION = {
     "Prague", "Vienna", "Lake Bled", "Kotor", "Amalfi Coast", "Cinque Terre",
     "Provence", "Nice", "Bordeaux", "Isle of Skye", "Lofoten", "Tromsø",

@@ -130,7 +130,7 @@ def fetch_price_levels():
         except ValueError as err:
             print(f"  that request didn't work: {err}")
     else:
-        sys.exit("The World Bank requests all failed. Copy the messages above to Claude.")
+        sys.exit("The World Bank requests all failed. Check the messages above and try again later.")
 
     path = OUT / "price_level.csv"
     kept = 0
@@ -170,7 +170,7 @@ def main():
     if period:
         log["nasa_power_header"] = period
     log_path.write_text(json.dumps(log, indent=2))
-    print("All done. Tell Claude it's finished.")
+    print("All done. Now run the build scripts.")
 
 
 if __name__ == "__main__":

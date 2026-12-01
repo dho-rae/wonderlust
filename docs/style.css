@@ -205,10 +205,11 @@ h1 {
 }
 .desk[hidden] { display: none; }
 .desk-inner { width: min(44rem, 100%); display: grid; gap: 1.4rem; justify-items: center; }
-.stack { margin-bottom: 1.2rem; }
 .desk-title { font: 400 clamp(1.4rem, 3vw, 1.9rem)/1.2 var(--story); margin: 0; }
 .stack {
-  list-style: none; margin: 0; padding: 0;
+  list-style: none; padding: 0;
+  /* the fanned cards spill past the box, so leave room before the buttons */
+  margin: 0 0 clamp(1.6rem, 4vw, 2.4rem);
   position: relative; width: 100%;
   aspect-ratio: 3 / 2;
 }
