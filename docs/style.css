@@ -116,6 +116,8 @@ h1 {
   background-size: 0.25em 0.25em;
   background-repeat: no-repeat;
 }
+.fill.typed { background-image: none; padding-right: 0.1em; cursor: text; }
+.fill.typed::placeholder { color: color-mix(in srgb, var(--c) 55%, transparent); }
 .fill.empty { color: color-mix(in srgb, var(--c) 65%, transparent); border-bottom-style: dashed; }
 .fill:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .sun { --c: var(--sun); }
@@ -310,13 +312,6 @@ h1 {
   .ribbon-key { grid-row: auto; }
 }
 
-footer {
-  padding: 1.5rem max(6vw, 1.25rem) 2.5rem;
-  color: var(--foam);
-  font-size: 0.85rem;
-}
-footer p { max-width: 54rem; margin: 0 auto; }
-footer a { color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
   .caret { animation: none; }

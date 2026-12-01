@@ -1,4 +1,4 @@
-import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, BUDGET_DISTANCE_KM, recommend, flightHours, hoursWords, route, inReach } from "./planner.js";
+import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, BUDGET_DISTANCE_KM, recommend, flightHours, hoursWords, route, inReach, nearHome } from "./planner.js";
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -36,8 +36,10 @@ const ALIASES = { uk: "United Kingdom", "great britain": "United Kingdom", brita
 let destinations = [], origins = {}, languages = [];
 
 // ---- what the person has answered (nothing is chosen to begin with) ------
-const answers = { months: null, length: null, country: null, first: null, second: null,
+const answers = { months: null, length: null, home: null, homeCountry: null, first: null, second: null,
   type1: null, type2: null, budget: null, season: null, language: null, companions: null };
+// Worked out from the city typed: the country it's in, and where exactly.
+const home = { country: null, point: null, city: null, choices: null };
 
 function monthWords(list) {
   if (list == null) return null;
@@ -53,8 +55,9 @@ const FIELDS = {
   months: { ink: "sun", placeholder: "which months?", kind: "months", label: "Travel months", show: monthWords },
   length: { ink: "sky", placeholder: "how long?", label: "Trip length",
     options: () => [["weekend", "a weekend away"], ["week", "a week away"], ["long", "two weeks or more"]] },
-  country: { ink: "sky", placeholder: "your country", kind: "search", label: "Country you're flying from",
-    options: () => Object.keys(origins).map(c => [c, c]), aliases: true },
+  home: { ink: "sky", placeholder: "your city", kind: "text", label: "City you're flying from" },
+  homeCountry: { ink: "sky", placeholder: "which country?", kind: "search", label: "Country you're flying from",
+    options: () => (home.choices || Object.keys(origins)).map(c => [c, c]), aliases: true },
   first: { ink: "pink", placeholder: "choose one", label: "What matters most",
     options: () => Object.entries(PRIORITY) },
   second: { ink: "pink", placeholder: "choose one", label: "What matters second",
@@ -82,7 +85,7 @@ function shown(key) {
 
 // ---- the story, line by line --------------------------------------------
 const BRANCH = {
-  type: { id: "type", parts: ["I want to spend my days ", { f: "type1" }, ", with some ", { f: "type2" }, " too."] },
+  type: { id: "type", parts: ["I'd love to spend my days ", { f: "type1" }, ", and some of them ", { f: "type2" }, "."] },
   budget: { id: "budget", parts: ["My budget is ", { f: "budget" }, "."] },
   season: { id: "season", parts: ["I'd like it ", { f: "season" }, "."] },
   language: { id: "language", parts: ["I'd love to practise my ", { f: "language" }, "."] },
@@ -90,7 +93,8 @@ const BRANCH = {
 function storyLines() {
   const lines = [
     { id: "months", parts: ["I'm travelling in ", { f: "months" }, "."] },
-    { id: "trip", parts: ["It's going to be ", { f: "length" }, ", flying from ", { f: "country" }, "."] },
+    { id: "trip", parts: ["It's going to be ", { f: "length" }, ", flying from ", { f: "home" },
+      ...(needCountry() ? [" in ", { f: "homeCountry" }] : []), "."] },
     { id: "prio", parts: ["Above all I care about ", { f: "first" }, ", and second to that ", { f: "second" }, "."] },
   ];
   if (answers.first) lines.push(BRANCH[answers.first]);
@@ -151,7 +155,9 @@ function tick() {
     // a blank: show it, and wait until it's filled
     if (!p.el.querySelector(`[data-field="${part.f}"]`)) {
       const prevFocus = document.activeElement?.closest?.(".field");
-      p.el.append(makeField(part.f));
+      const fieldEl = makeField(part.f);
+      fieldEl.dataset.part = p.part;
+      p.el.append(fieldEl);
       if (prevFocus) p.el.querySelector(`[data-field="${part.f}"] .fill`).focus();
     }
     if (answers[part.f] == null) { endOfStory(false); return; }
@@ -190,12 +196,15 @@ const NOTES = {
       : "Each place will show its best months, from NASA's long-term monthly averages.";
   },
   trip() {
-    const o = origins[answers.country];
+    const o = origins[home.country];
+    const where = home.city ? `${home.city}, ${home.country}. ` : `${home.country}. `;
     const from = o.main.iata === o.hub.iata ? `You'd fly from ${o.main.name}.`
       : `You'd fly from ${o.main.name} for trips nearby, and ${o.hub.name} for long-haul.`;
     const reach = REACH_KM[answers.length];
-    const n = countWhere(d => inReach(route(d, o), answers.length));
-    return `${from} ${reach ? `${cap(shown("length"))} reaches about ${hoursWords(flightHours(reach)).replace("about ", "")} by air: ${n} of the ${destinations.length} places.` : `Anywhere is in reach: all ${n} places.`}`;
+    const n = countWhere(d => !nearHome(d, home.point) && inReach(route(d, o), answers.length));
+    const atHome = destinations.filter(d => nearHome(d, home.point)).map(d => d.name);
+    const skip = atHome.length ? ` ${atHome.join(" and ")} ${atHome.length > 1 ? "are" : "is"} home, so ${atHome.length > 1 ? "they're" : "it's"} left out.` : "";
+    return `${where}${from} ${reach ? `${cap(shown("length"))} reaches about ${hoursWords(flightHours(reach)).replace("about ", "")} by air: ${n} of the ${destinations.length} places.` : `Anywhere is in reach: ${n} places.`}${skip}`;
   },
   prio: () => "Your first choice counts double: half of each place's match. Your second choice and who's coming make up a quarter each.",
   type() {
@@ -231,6 +240,67 @@ function updateNotes() {
   }
 }
 
+// ---- where you're flying from: a city, and its country if that's unclear --
+let cities = null;
+const loadCities = () => (cities ??= fetch("data/cities.json").then(r => r.json()));
+const nameOfCode = code => Object.keys(origins).find(n => origins[n].code === code);
+
+function needCountry() {
+  return answers.home != null && home.choices != null;
+}
+
+// One name in several countries: if the biggest city is this many times bigger
+// than the next, it's almost certainly the one meant (as in the Python version).
+const CLEAR_WINNER = 10;
+
+async function resolveHome(text) {
+  const list = await loadCities();
+  const [namePart, countryPart = ""] = text.split(/,(.*)/s);
+  const q = norm(namePart).replace(/'/g, "");
+  const wanted = countryPart.trim() ? (Object.keys(origins).find(c => norm(c) === norm(countryPart)) || ALIASES[norm(countryPart)]) : null;
+  let best = new Map();                         // biggest matching city per country (the list is biggest first)
+  for (const c of list) {
+    if (!c[4].includes(q)) continue;
+    const country = nameOfCode(c[1]);
+    if (country && !best.has(country)) best.set(country, { name: c[0], point: [c[2], c[3]], pop: c[5] });
+  }
+  if (wanted && best.has(wanted)) best = new Map([[wanted, best.get(wanted)]]);
+  const sizes = [...best.values()];
+  if (sizes.length > 1 && sizes[0].pop >= CLEAR_WINNER * sizes[1].pop) best = new Map([[...best][0]]);
+  Object.assign(home, { city: null, point: null, country: null, choices: null, byCountry: null });
+  answers.homeCountry = null;
+  if (best.size === 1) {
+    const [[country, city]] = best;
+    Object.assign(home, { country, city: city.name, point: city.point });
+  } else if (best.size > 1) {
+    home.choices = [...best.keys()];
+    home.byCountry = best;
+  } else {
+    // Not a city I know: it may be a country typed instead; otherwise ask which country.
+    const country = wanted || Object.keys(origins).find(c => norm(c) === q) || ALIASES[q];
+    if (country && origins[country]) home.country = country;
+    else home.choices = Object.keys(origins);
+  }
+}
+
+function chooseHomeCountry(country) {
+  home.country = country;
+  const city = home.byCountry?.get(country);
+  home.city = city?.name || null;
+  home.point = city?.point || null;
+}
+
+function rewind(lineId, fieldKey) {
+  // Forget what was typed after this blank, so the line can carry on differently.
+  const p = progress.get(lineId);
+  const field = p?.el.querySelector(`[data-field="${fieldKey}"]`);
+  if (!field) return;
+  const at = Number(field.dataset.part);
+  for (const node of [...p.el.children]) if (Number(node.dataset.part) > at || node.classList.contains("caret")) node.remove();
+  p.part = Math.min(p.part, at);
+  p.char = 0;
+}
+
 // ---- the picker ------------------------------------------------------------
 let openField = null;
 
@@ -238,6 +308,37 @@ function makeField(key) {
   const f = FIELDS[key];
   const wrap = el("span", "field");
   wrap.dataset.field = key;
+  if (f.kind === "text") {
+    const input = el("input", `fill typed ${f.ink} empty`);
+    input.type = "text";
+    input.placeholder = f.placeholder;
+    input.autocomplete = "off";
+    input.setAttribute("aria-label", f.label);
+    const fit = () => {
+      const cs = getComputedStyle(input);
+      ruler.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      input.style.width = `calc(${Math.ceil(ruler.measureText(input.value || input.placeholder).width)}px + 0.2em)`;
+    };
+    input.addEventListener("focus", loadCities);
+    input.addEventListener("input", fit);
+    let busy = false;
+    const commit = async () => {
+      const text = input.value.trim();
+      if (!text || text === answers.home || busy) return;
+      busy = true;
+      await resolveHome(text);
+      busy = false;
+      input.classList.remove("empty");
+      rewind("trip", "home");
+      choose("home", text);
+    };
+    input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); input.blur(); } });
+    input.addEventListener("change", commit);
+    input.addEventListener("blur", commit);
+    wrap.append(input);
+    requestAnimationFrame(fit);
+    return wrap;
+  }
   const btn = el("button", `fill ${f.ink}`);
   btn.type = "button";
   btn.setAttribute("aria-haspopup", "true");
@@ -248,8 +349,10 @@ function makeField(key) {
   return wrap;
 }
 
+const ruler = document.createElement("canvas").getContext("2d");
+
 function paintField(key, wrap = document.querySelector(`[data-field="${key}"]`)) {
-  if (!wrap) return;
+  if (!wrap || FIELDS[key].kind === "text") return;
   const f = FIELDS[key], btn = wrap.querySelector(".fill");
   const text = shown(key);
   btn.textContent = text ?? f.placeholder;
@@ -259,6 +362,7 @@ function paintField(key, wrap = document.querySelector(`[data-field="${key}"]`))
 
 function choose(key, value) {
   answers[key] = value;
+  if (key === "homeCountry") chooseHomeCountry(value);
   if (key === "first" && answers.second === value) answers.second = null;
   if (key === "type1" && answers.type2 === value) answers.type2 = null;
   for (const k of Object.keys(FIELDS)) paintField(k);
@@ -365,7 +469,7 @@ document.addEventListener("keydown", e => {
 let results = [], order = [0, 1, 2], dealtOnce = false, endingTyped = false;
 
 function prefs() {
-  return { tripLength: answers.length, origin: origins[answers.country], priorities: [answers.first, answers.second],
+  return { tripLength: answers.length, origin: origins[home.country], home: home.point, priorities: [answers.first, answers.second],
     months: answers.months || [], types: [answers.type1, answers.type2], budget: answers.budget,
     season: answers.season, language: answers.language, companions: answers.companions };
 }
@@ -473,6 +577,7 @@ function startAgain() {
   closePanel();
   if (!$("desk").hidden) closeDesk();
   for (const k of Object.keys(answers)) answers[k] = null;
+  Object.assign(home, { country: null, point: null, city: null, choices: null, byCountry: null });
   for (const p of progress.values()) { p.el.remove(); p.note?.remove(); }
   progress.clear();
   results = []; order = [0, 1, 2]; dealtOnce = false; endingTyped = false;

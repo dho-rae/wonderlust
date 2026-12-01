@@ -7,7 +7,7 @@ input and print are passed in so the tests can drive a whole conversation.
 
 from __future__ import annotations
 
-from .data import all_languages, find_country, load_destinations, load_origins
+from .data import _key, all_languages, city_candidates, find_country, load_cities, load_destinations, load_origins
 import re
 
 from .planner import MONTHS, VACATION_TYPES, Preferences, flight_hours, hours_words, price_band, recommend
@@ -54,18 +54,33 @@ class Conversation:
         return self.choose("How long is the trip? (1. Weekend / 2. One week / 3. Two weeks or more): ",
                            {"1": "weekend", "2": "week", "3": "long"})
 
-    def origin(self, origins):
-        while True:
-            country = find_country(self.ask("Where will you be flying from? "), origins)
-            if country:
-                o = origins[country]
-                if o.main == o.hub:
-                    self.say(f"I recommend flying from {o.main.name} ({o.main.iata}).")
-                else:
-                    self.say(f"I recommend flying from {o.main.name} ({o.main.iata}) for trips nearby, "
-                             f"and {o.hub.name} ({o.hub.iata}) for long-haul.")
-                return o
-            self.say("Sorry, I couldn't find that country. Could you check the spelling?")
+    def origin(self, origins, cities):
+        """Ask for a city; work out the country, asking only if it's unclear."""
+        by_code = {o.country_code: name for name, o in origins.items()}
+        codes = {_key(name): o.country_code for name, o in origins.items()}
+        typed = self.ask("Which city will you be flying from? ")
+        found = [c for c in city_candidates(typed, cities, codes) if c["country_code"] in by_code]
+        home = None
+        if len(found) == 1:
+            home = found[0]
+        elif found:
+            options = {str(i): c for i, c in enumerate(found, 1)}
+            options |= {by_code[c["country_code"]].lower(): c for c in found}
+            listing = " / ".join(f"{i}. {by_code[c['country_code']]}" for i, c in enumerate(found, 1))
+            home = self.choose(f"Which {typed.split(',')[0].strip().title()}? ({listing}): ", options)
+        if home:
+            country = by_code[home["country_code"]]
+        else:
+            country = find_country(typed.split(",")[-1], origins)
+            while not country:
+                country = find_country(self.ask("I don't know that town yet. Which country is it in? "), origins)
+        o = origins[country]
+        if o.main == o.hub:
+            self.say(f"I recommend flying from {o.main.name} ({o.main.iata}).")
+        else:
+            self.say(f"I recommend flying from {o.main.name} ({o.main.iata}) for trips nearby, "
+                     f"and {o.hub.name} ({o.hub.iata}) for long-haul.")
+        return o, ((home["lat"], home["lon"]) if home else None)
 
     def priority(self, ordinal, exclude=None):
         menu = {k: v for k, v in CRITERIA_MENU.items() if v[0] != exclude}
@@ -104,17 +119,18 @@ class Conversation:
 
     # --- the whole flow ---------------------------------------------------
 
-    def run(self, destinations=None, origins=None):
+    def run(self, destinations=None, origins=None, cities=None):
         destinations = destinations or load_destinations()
         origins = origins or load_origins()
+        cities = cities or load_cities()
         languages = all_languages(destinations)
 
         self.say("Let's find your dream vacation spot together!")
         months = self.travel_months()
         trip = self.trip_length()
-        origin = self.origin(origins)
+        origin, home = self.origin(origins, cities)
         first = self.priority("utmost")
-        prefs = Preferences(trip_length=trip, origin=origin, priorities=(first, first), months=months)
+        prefs = Preferences(trip_length=trip, origin=origin, priorities=(first, first), months=months, home=home)
         self._branch(first, prefs, languages)
         self.say("Interesting...")
         second = self.priority("secondary", exclude=first)

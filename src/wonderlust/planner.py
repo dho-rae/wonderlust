@@ -38,6 +38,9 @@ ROUTES = ("domestic", "continental", "long-haul")
 
 # --- the numbers ---------------------------------------------------------
 
+# Places this close to your home city are where you already are.
+HOME_RADIUS_KM = 50
+
 # How far a trip of each length can reach (km of flying).
 REACH_KM = {"weekend": 3_000, "week": 9_000, "long": None}
 
@@ -117,6 +120,7 @@ class Preferences:
     season: str | None = None
     language: str | None = None
     companions: str = "solo"
+    home: tuple[float, float] | None = None   # your city (lat, lon), if known
 
     def validate(self) -> None:
         if self.trip_length not in TRIP_LENGTHS:
@@ -201,6 +205,10 @@ def hours_words(hours: float) -> str:
     if whole == 1 and not half:
         return "about 1 hour"
     return f"about {whole}{'½' if half else ''} hours"
+
+
+def near_home(d: Destination, home) -> bool:
+    return home is not None and flight_km(home[0], home[1], d.lat, d.lon) < HOME_RADIUS_KM
 
 
 def in_reach(r: Route, trip_length: str) -> bool:
@@ -301,7 +309,7 @@ def criterion_score(d: Destination, criterion: str, prefs: Preferences, km: int)
 
 
 def recommend(destinations, prefs: Preferences) -> list[Recommendation]:
-    """Every destination in reach, best total first.
+    """Every destination in reach (and not where you live), best total first.
 
     Equal totals: more best months first, then the shorter flight, then A-Z.
     """
@@ -309,6 +317,8 @@ def recommend(destinations, prefs: Preferences) -> list[Recommendation]:
     first, second = prefs.priorities
     results = []
     for d in destinations:
+        if near_home(d, prefs.home):
+            continue
         trip = route(d, prefs.origin)
         if not in_reach(trip, prefs.trip_length):
             continue

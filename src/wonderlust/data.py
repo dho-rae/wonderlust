@@ -82,6 +82,44 @@ def load_origins(path: Path | None = None) -> dict[str, Origin]:
                 for r in csv.DictReader(f)}
 
 
+def load_cities(path: Path | None = None) -> dict[str, list[dict]]:
+    """Typed city name -> matching cities, biggest first."""
+    path = path or DATA_DIR / "cities.csv"
+    out: dict[str, list[dict]] = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            city = {"name": r["name"], "country_code": r["country_code"],
+                    "lat": float(r["lat"]), "lon": float(r["lon"]), "population": int(r["population"])}
+            for k in r["keys"].split("|"):
+                out.setdefault(k, []).append(city)
+    return out
+
+
+# One city name in several countries: if the biggest is this many times
+# bigger than the next, it's almost certainly the one meant.
+CLEAR_WINNER = 10
+
+
+def city_candidates(text: str, cities: dict[str, list[dict]], country_codes: dict[str, str] | None = None) -> list[dict]:
+    """The biggest matching city in each country, biggest first.
+
+    "London, Canada" picks the country. Where one city dwarfs the rest
+    (London, UK against London, Ontario), only that one is returned.
+    """
+    name, _, country = text.partition(",")
+    best: dict[str, dict] = {}
+    for c in cities.get(_key(name).replace("'", ""), []):
+        if c["country_code"] not in best or c["population"] > best[c["country_code"]]["population"]:
+            best[c["country_code"]] = c
+    found = sorted(best.values(), key=lambda c: -c["population"])
+    if country.strip() and country_codes:
+        wanted = country_codes.get(_key(country)) or country_codes.get(_key(COUNTRY_ALIASES.get(_key(country), "")))
+        found = [c for c in found if c["country_code"] == wanted] or found
+    if len(found) > 1 and found[0]["population"] >= CLEAR_WINNER * found[1]["population"]:
+        found = found[:1]
+    return found
+
+
 def find_country(text: str, country_hubs) -> str | None:
     """Match what the user typed to a country name, ignoring case and accents."""
     wanted = _key(text)

@@ -9,6 +9,7 @@ export const VACATION_TYPES = ["Luxury Escape", "Wellness", "Urban Nightscape",
 export const CRITERIA = ["type", "budget", "season", "language"];
 
 export const REACH_KM = { weekend: 3000, week: 9000, long: null };
+export const HOME_RADIUS_KM = 50;   // places this close to your city are where you already are
 const FIRST_WEIGHT = 2, SECOND_WEIGHT = 1, COMPANION_WEIGHT = 1;
 export const MAX_TOTAL = FIRST_WEIGHT + SECOND_WEIGHT + COMPANION_WEIGHT;
 const TYPE_SCORE = { exact: 1.0, swapped: 0.8, firstOnly: 0.5, secondOnly: 0.35 };
@@ -57,6 +58,8 @@ export function hoursWords(h) {
   if (whole === 1 && !half) return "about 1 hour";
   return `about ${whole}${half ? "½" : ""} hours`;
 }
+
+export const nearHome = (d, home) => home != null && flightKm(home[0], home[1], d.lat, d.lon) < HOME_RADIUS_KM;
 
 export const inReach = (r, len) => REACH_KM[len] == null || r.km <= REACH_KM[len];
 
@@ -126,6 +129,7 @@ export function recommend(dests, p) {
   const [first, second] = p.priorities;
   const out = [];
   for (const d of dests) {
+    if (nearHome(d, p.home)) continue;
     const trip = route(d, p.origin);
     if (!inReach(trip, p.tripLength)) continue;
     const scores = { [first]: criterionScore(d, first, p, trip.km), [second]: criterionScore(d, second, p, trip.km),

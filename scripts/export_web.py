@@ -43,6 +43,10 @@ def origin_json(o):
             "main": airport_json(o.main), "hub": airport_json(o.hub)}
 
 
+# Some cases start from a city, to check places at home are left out.
+HOMES = {"United Kingdom": (51.5074, -0.1278), "Kenya": (-1.2833, 36.8167)}
+
+
 def golden_cases(dests, origins):
     cases = []
     for (first, second), month, companions, trip, hub, types, budget, season, language in itertools.product(
@@ -55,11 +59,13 @@ def golden_cases(dests, origins):
             ["tight", "flexible"],
             ["hot", "cold"],
             ["Spanish"]):
-        p = Preferences(trip_length=trip, origin=origins[hub], priorities=(first, second), months=month,
+        home = HOMES.get(hub)
+        p = Preferences(trip_length=trip, origin=origins[hub], priorities=(first, second), months=month, home=home,
                         types=types, budget=budget, season=season, language=language,
                         companions=companions)
         cases.append({
-            "prefs": {"tripLength": trip, "country": hub, "priorities": [first, second],
+            "prefs": {"tripLength": trip, "country": hub, "home": list(home) if home else None,
+                      "priorities": [first, second],
                       "months": list(month), "types": list(types), "budget": budget,
                       "season": season, "language": language, "companions": companions},
             "expected": [[r.name, r.total, r.route.kind, r.route.airport.iata, r.route.km, list(r.best_months)]
