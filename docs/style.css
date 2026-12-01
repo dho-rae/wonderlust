@@ -90,7 +90,18 @@ h1 {
 .sentences .aside:empty { display: none; }
 
 .ending { color: var(--foam); margin-top: 2rem; }
-.sentences .aside b { color: #fff; font-weight: 800; font-size: 1.15em; }
+.sentences .aside { display: flex; align-items: baseline; gap: 1.25rem; }
+/* The running count sits apart from the note, in the line's colour, so the
+   story reads first and the number is there for anyone who looks for it. */
+.tally {
+  margin-left: auto;
+  flex: none;
+  color: var(--c);
+  font: 500 0.95rem/1.45 var(--ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0.85;
+}
 .reopen {
   font: 600 1rem/1 var(--ui);
   margin-left: 0.5rem;
@@ -326,8 +337,11 @@ h1 {
 .scores-title { margin: 0; font: 600 0.75rem/1 var(--ui); color: var(--muted); }
 .score { display: grid; grid-template-columns: minmax(0, 7.5rem) 1fr 2.4rem; align-items: center; gap: 0.5rem; font: 600 0.8rem/1.1 var(--ui); }
 .score-name small { font-weight: 400; color: var(--muted); }
-.score-bar { height: 7px; background: var(--off); border-radius: 4px; overflow: hidden; }
+.score-bar { position: relative; height: 7px; background: var(--off); border-radius: 4px; overflow: hidden; }
+/* the notch at 60%: past it, that part is a strong match */
+.score-bar::after { content: ""; position: absolute; left: 60%; top: 0; bottom: 0; width: 2px; background: var(--paper, #FFFDF7); }
 .score-bar span { display: block; height: 100%; background: var(--bar); border-radius: 4px; }
+.scores-title small { font-weight: 400; }
 .score-pct { text-align: right; font-variant-numeric: tabular-nums; }
 .score.mint { --bar: #2F9E6A; }
 .score.lime { --bar: #7A9E1C; }

@@ -12,7 +12,7 @@ import re
 
 from .planner import MONTHS, VACATION_TYPES, Preferences, flight_hours, hours_words, price_band, recommend
 
-CRITERIA_MENU = {"1": ("type", "Vacation Type"), "2": ("budget", "Low Budget"),
+CRITERIA_MENU = {"1": ("type", "Vacation Type"), "2": ("budget", "Keeping costs down"),
                  "3": ("season", "Travel Season"), "4": ("language", "Language")}
 FIT_WORD = {1: "great", 2: "good", 3: "less suited"}
 WHO_FOR = {"solo": "on your own", "romance": "for couples", "family": "for families",
@@ -97,8 +97,9 @@ class Conversation:
         return first, second
 
     def budget(self):
-        return self.choose("How tight is your budget? (1. Tight / 2. Moderate / 3. Totally flexible): ",
-                           {"1": "tight", "2": "moderate", "3": "flexible"})
+        # Only asked when keeping costs down is a priority, so there's no "flexible" here.
+        return self.choose("What are you after? (1. A real bargain / 2. Good value): ",
+                           {"1": "tight", "2": "moderate"})
 
     def season(self):
         return self.choose("Which do you prefer? (1. Hot / 2. Mild / 3. Cold): ",

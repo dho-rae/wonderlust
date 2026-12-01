@@ -45,17 +45,17 @@ def test_bad_answers_are_asked_again_and_first_priority_is_not_offered_twice():
         "narnia", "France",     # unknown town, then its country
         "3", "1",               # first priority: Travel Season, hot
         "klingon", "3",         # second priority: nonsense, then Season again (not offered)
-        "2", "1",               # ...then Low Budget, tight
+        "2", "1",               # ...then keeping costs down, a real bargain
         "5", "1", "1",          # bad companion, then nobody; pick the first
     ])
     assert "Could you try one of" in out
     assert "I don't know that town yet" in out
-    assert "secondary importance to you? (1. Vacation Type / 2. Low Budget / 4. Language)" in out
+    assert "secondary importance to you? (1. Vacation Type / 2. Keeping costs down / 4. Language)" in out
     assert choice is not None
 
 
 def test_same_vacation_type_twice_is_refused():
-    choice, out = run(["no", "3", "Osaka", "1", "a", "a", "b", "2", "3", "3", "1"])
+    choice, out = run(["no", "3", "Osaka", "1", "a", "a", "b", "2", "2", "3", "1"])
     assert out.count("Second choice:") == 2
     assert choice is not None
 
@@ -82,3 +82,10 @@ def test_obvious_cities_dont_ask_and_a_country_can_be_given():
     assert [c["country_code"] for c in city_candidates("London", CITIES, codes)] == ["GB"]
     assert [c["country_code"] for c in city_candidates("London, Canada", CITIES, codes)] == ["CA"]
     assert len(city_candidates("Newcastle", CITIES, codes)) == 3
+
+
+def test_budget_has_no_flexible_option_once_cost_is_a_priority():
+    choice, out = run(["no", "2", "Leeds", "2", "3", "1", "3", "3", "1", "1"])
+    assert out.count("What are you after?") == 2      # "3" is refused, "1" (a real bargain) accepted
+    assert "Totally flexible" not in out
+    assert choice is not None
