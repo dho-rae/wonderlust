@@ -10,7 +10,7 @@ from __future__ import annotations
 from .data import all_languages, find_country, load_destinations, load_origins
 import re
 
-from .planner import MONTHS, VACATION_TYPES, Preferences, price_band, recommend
+from .planner import MONTHS, VACATION_TYPES, Preferences, flight_hours, hours_words, price_band, recommend
 
 CRITERIA_MENU = {"1": ("type", "Vacation Type"), "2": ("budget", "Low Budget"),
                  "3": ("season", "Travel Season"), "4": ("language", "Language")}
@@ -148,7 +148,7 @@ class Conversation:
     def describe(r, prefs) -> str:
         d = r.destination
         parts = [f"{d.name} {price_band(d)}".rstrip() + f": {d.types[0]} and {d.types[1].lower()}",
-                 f"{r.route.km:,} km from {r.route.airport.iata}",
+                 f"{hours_words(flight_hours(r.route.km))} from {r.route.airport.iata}",
                  f"{FIT_WORD[d.fit[prefs.companions]]} {WHO_FOR[prefs.companions]}"]
         if "language" in prefs.priorities and prefs.language in d.languages:
             parts.append(f"speaks {prefs.language}")

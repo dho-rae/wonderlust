@@ -50,6 +50,14 @@ export function route(d, origin) {
   return { kind, airport, km: flightKm(airport.lat, airport.lon, d.lat, d.lon) };
 }
 
+// Flight time: about 800 km/h plus half an hour, to the nearest half hour (as in Python).
+export const flightHours = km => Math.max(1, Math.floor((km / 800 + 0.5) * 2 + 0.5) / 2);
+export function hoursWords(h) {
+  const whole = Math.floor(h), half = h % 1 === 0.5;
+  if (whole === 1 && !half) return "about 1 hour";
+  return `about ${whole}${half ? "½" : ""} hours`;
+}
+
 export const inReach = (r, len) => REACH_KM[len] == null || r.km <= REACH_KM[len];
 
 export function typeScore(d, first, second) {

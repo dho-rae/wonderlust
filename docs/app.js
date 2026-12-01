@@ -1,4 +1,4 @@
-import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, recommend } from "./planner.js";
+import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, recommend, flightHours, hoursWords } from "./planner.js";
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -9,7 +9,8 @@ const el = (tag, cls, text) => {
 };
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const TYPE_MS = 26;
+const TYPE_MS = 55;          // per letter
+const DEAL_GAP_MS = 520;     // between postcards landing
 const SHOW = 3;
 
 // The story's words for each vacation type; the data keeps the original names.
@@ -177,7 +178,7 @@ function updateAside() {
   const from = o.main.iata === o.hub.iata ? `You'd fly from ${o.main.name}.`
     : `You'd fly from ${o.main.name} for trips nearby, and ${o.hub.name} for long-haul.`;
   const reach = REACH_KM[answers.length];
-  aside.textContent = `${from} ${reach ? `${cap(shown("length"))} reaches places up to ${reach.toLocaleString("en-GB")} km away.` : "Anywhere is in reach."}`;
+  aside.textContent = `${from} ${reach ? `${cap(shown("length"))} reaches places up to ${hoursWords(flightHours(reach))} away by air.` : "Anywhere is in reach."}`;
 }
 
 // ---- the picker ------------------------------------------------------------
@@ -392,7 +393,7 @@ function dealCards(animate) {
   const p = prefs();
   results.forEach((r, i) => {
     const card = postcard(r, i, p);
-    if (animate && !CALM) { card.classList.add("dealt"); card.style.setProperty("--delay", `${(results.length - 1 - i) * 200}ms`); }
+    if (animate && !CALM) { card.classList.add("dealt"); card.style.setProperty("--delay", `${(results.length - 1 - i) * DEAL_GAP_MS}ms`); }
     stack.append(card);
   });
   layStack();
@@ -467,11 +468,11 @@ function postcard(r, i, p) {
   stampRow.append(postmark, stamp);
 
   const lines = el("ul", "lines");
-  const flight = `${r.route.km.toLocaleString("en-GB")} km from ${r.route.airport.iata}`;
+  const flight = `${hoursWords(flightHours(r.route.km))} from ${r.route.airport.iata}`;
   const warm = r.bestMonths.length ? r.bestMonths : (p.months.length ? p.months : MONTHS);
   const avg = Math.round(warm.reduce((t, m) => t + d.temp[MONTHS.indexOf(m)], 0) / warm.length);
   const when = r.bestMonths.length && r.bestMonths.length <= 3 ? ` in ${r.bestMonths.map(m => m.slice(0, 3)).join(", ")}` : "";
-  const facts = [r.route.kind === "domestic" ? `Domestic flight, ${flight}` : cap(flight),
+  const facts = [r.route.kind === "domestic" ? `Domestic flight, ${flight}` : `${cap(flight)} by air`,
     `Around ${avg} °C${when}`, `${FIT[d.fit[p.companions]]} ${WHO[p.companions]}`];
   if (p.priorities.includes("language") && d.languages.includes(p.language)) facts.push(`Speaks ${p.language}`);
   while (facts.length < 4) facts.push(" ");

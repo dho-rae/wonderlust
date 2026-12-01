@@ -20,7 +20,7 @@ def run(answers):
 def test_language_then_type_path():
     choice, out = run(["no", "2", "United Kingdom", "4", "Spanish", "1", "e", "d", "2", "1"])
     assert "(LHR)" in out and "speaks Spanish" in out
-    assert out.count("km from") == 3           # top three only
+    assert out.count(" from LHR") == 3         # top three only, as flight times
     assert choice is not None and "Wonderful choice!" in out
 
 

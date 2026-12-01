@@ -250,3 +250,12 @@ def test_every_flowchart_path_gives_an_answer(first, second, months, companions,
 def test_invalid_preferences_are_rejected(bad):
     with pytest.raises(ValueError):
         recommend(DESTS, prefs(**bad))
+
+
+@pytest.mark.parametrize("km, words", [
+    (353, "about 1 hour"), (1_200, "about 2 hours"), (1_836, "about 3 hours"),
+    (9_574, "about 12½ hours"), (16_000, "about 20½ hours"),
+])
+def test_flight_time_in_words(km, words):
+    from wonderlust.planner import flight_hours, hours_words
+    assert hours_words(flight_hours(km)) == words

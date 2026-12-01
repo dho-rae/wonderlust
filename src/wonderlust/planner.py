@@ -187,6 +187,22 @@ def route(d: Destination, origin: Origin) -> Route:
     return Route(kind, airport, flight_km(airport.lat, airport.lon, d.lat, d.lon))
 
 
+# Flight time: cruising at about 800 km/h, plus half an hour for take-off
+# and landing, rounded to the nearest half hour.
+CRUISE_KMH, GROUND_HOURS = 800, 0.5
+
+
+def flight_hours(km: int) -> float:
+    return max(1.0, math.floor((km / CRUISE_KMH + GROUND_HOURS) * 2 + 0.5) / 2)
+
+
+def hours_words(hours: float) -> str:
+    whole, half = int(hours), hours % 1 == 0.5
+    if whole == 1 and not half:
+        return "about 1 hour"
+    return f"about {whole}{'½' if half else ''} hours"
+
+
 def in_reach(r: Route, trip_length: str) -> bool:
     limit = REACH_KM[trip_length]
     return limit is None or r.km <= limit
