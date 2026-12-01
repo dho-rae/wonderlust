@@ -90,6 +90,7 @@ h1 {
 .sentences .aside:empty { display: none; }
 
 .ending { color: var(--foam); margin-top: 2rem; }
+.sentences .aside b { color: #fff; font-weight: 800; font-size: 1.15em; }
 .reopen {
   font: 600 1rem/1 var(--ui);
   margin-left: 0.5rem;
@@ -271,23 +272,25 @@ h1 {
 }
 .stamp-code { font: 400 clamp(1.8rem, 4.6vw, 2.4rem)/1 var(--story); }
 .stamp-name { font: 600 0.7rem/1.1 var(--ui); }
-.stamp-price { font: 800 0.85rem/1 var(--ui); letter-spacing: 0.08em; }
+.stamp-price { font: 800 1.15rem/1 var(--ui); letter-spacing: 0.06em; }
 .stamp-price .rest { opacity: 0.3; }
 
 .postmark {
-  position: absolute; right: clamp(4.2rem, 11vw, 5.6rem); top: 1.4rem;
-  width: 4.6rem; height: 4.6rem; border-radius: 50%;
-  border: 2px solid rgba(31, 78, 156, 0.75);
-  color: rgba(31, 78, 156, 0.9);
+  position: absolute; right: clamp(4.4rem, 11.5vw, 5.9rem); top: 0.9rem;
+  width: clamp(5.4rem, 13vw, 6.6rem); height: clamp(5.4rem, 13vw, 6.6rem); border-radius: 50%;
+  border: 3px double rgba(31, 78, 156, 0.85);
+  color: rgba(31, 78, 156, 0.95);
   display: grid; place-content: center; text-align: center;
-  font: 600 0.72rem/1.15 var(--ui);
+  font: 700 0.8rem/1.1 var(--ui);
   rotate: -12deg;
   z-index: 2;
   background: repeating-linear-gradient(0deg, rgba(255, 253, 247, 0.55) 0 5px, rgba(31, 78, 156, 0.1) 5px 6px);
 }
-.postmark b { display: block; font: 800 1.15rem/1 var(--ui); }
+.postmark b { display: block; font: 800 clamp(1.5rem, 3.6vw, 1.9rem)/1 var(--ui); letter-spacing: -0.02em; }
 
 .lines { list-style: none; margin: 0.4rem 0 0; padding: 0; align-self: end; }
+.price-line .signs { font: 800 1.15rem/1 var(--ui); letter-spacing: 0.06em; margin-right: 0.15rem; }
+.price-line .signs .rest { opacity: 0.25; }
 .lines li {
   border-bottom: 1px solid #C9C2B2;
   padding: 0.5rem 0 0.2rem;

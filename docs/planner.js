@@ -96,7 +96,7 @@ export function monthWeatherScore(d, i, season) {
 // The chosen months in calendar order; all twelve if none were chosen.
 const monthIndexes = months => months.length ? months.map(m => MONTHS.indexOf(m)).sort((a, b) => a - b) : [...Array(12).keys()];
 
-function seasonScore(d, season, months) {
+export function seasonScore(d, season, months) {
   let best = 0;
   for (const i of monthIndexes(months)) best = Math.max(best, monthWeatherScore(d, i, season));
   return best;
@@ -114,7 +114,7 @@ export function bestMonths(d, p) {
   return idx.filter(i => lo <= d.temp[i] && d.temp[i] <= hi && d.rain[i] <= wet).map(i => MONTHS[i]);
 }
 
-function criterionScore(d, c, p, km) {
+export function criterionScore(d, c, p, km) {
   if (c === "type") return typeScore(d, p.types[0], p.types[1]);
   if (c === "budget") return budgetScore(d, km, p.budget);
   if (c === "season") return seasonScore(d, p.season, p.months);

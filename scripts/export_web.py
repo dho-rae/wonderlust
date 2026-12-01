@@ -38,9 +38,16 @@ def airport_json(a):
     return {"iata": a.iata, "name": a.name, "lat": a.lat, "lon": a.lon}
 
 
+PRICES = {}
+with open(ROOT / "data" / "sources" / "price_level.csv", encoding="utf-8") as f:
+    import csv as _csv
+    for row in _csv.DictReader(f):
+        PRICES[row["iso2"]] = round(float(row["price_level_index"]), 1)
+
+
 def origin_json(o):
     return {"country": o.country, "code": o.country_code, "continent": o.continent,
-            "main": airport_json(o.main), "hub": airport_json(o.hub)}
+            "price": PRICES.get(o.country_code), "main": airport_json(o.main), "hub": airport_json(o.hub)}
 
 
 # Some cases start from a city, to check places at home are left out.

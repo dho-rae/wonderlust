@@ -1,4 +1,4 @@
-import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, BUDGET_DISTANCE_KM, recommend, flightHours, hoursWords, route, inReach, nearHome } from "./planner.js";
+import { MONTHS, VACATION_TYPES, REACH_KM, MAX_TOTAL, BUDGET_DISTANCE_KM, recommend, flightHours, hoursWords, route, inReach, nearHome, criterionScore } from "./planner.js";
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => {
@@ -174,29 +174,60 @@ function kick() { if (!typingTimer) typingTimer = setTimeout(tick, 0); }
 function afterLine() { updateNotes(); }
 
 // ---- the notes under each line: what Wonderlust does with the answer ------
-const pct = x => `${Math.round(x * 100)}%`;
+// Each note shows how many places are still strong matches on everything
+// answered so far (a score of at least STRONG on every part), so you can
+// watch 300 places narrow down. The final ranking still scores every place
+// in reach; this is the running count of the ones doing well.
+const STRONG = 0.6;
+const LINE_CRITERION = { type: "type", budget: "budget", season: "season", language: "language", who: "companions" };
 const countWhere = test => destinations.filter(test).length;
+
+function strongMatches(uptoLine) {
+  const lines = storyLines();
+  const upto = lines.findIndex(l => l.id === uptoLine);
+  const criteria = lines.slice(0, upto + 1).map(l => LINE_CRITERION[l.id]).filter(Boolean);
+  const o = origins[home.country];
+  if (!o || !answers.length) return null;          // not sure where you're starting from yet
+  const p = prefs();
+  return countWhere(d => {
+    if (nearHome(d, home.point)) return false;
+    const trip = route(d, o);
+    if (!inReach(trip, answers.length)) return false;
+    return criteria.every(c => c === "companions"
+      ? FIT_SCORE_UI[d.fit[answers.companions]] >= STRONG
+      : criterionScore(d, c, p, trip.km) >= STRONG);
+  });
+}
+const FIT_SCORE_UI = { 1: 1, 2: 0.6, 3: 0.2 };
+
+function left(line) {
+  const n = strongMatches(line);
+  if (n == null) return "";
+  return n ? `**${n}** strong match${n === 1 ? "" : "es"} left. ` : "No place is a strong match on everything so far, so your three will be the closest. ";
+}
+
 const WEATHER_NOTE = {
-  hot: "Hot means a monthly average of 24 °C or more",
-  mild: "Mild means a monthly average of 15 to 24 °C (10 to 15 °C counts half)",
-  cold: "Cold means a monthly average under 10 °C (10 to 15 °C counts half)",
+  hot: "Hot means an average of 24 °C or more that month",
+  mild: "Mild means an average of 15 to 24 °C that month",
+  cold: "Cold means an average under 10 °C that month",
 };
 const WHO_NOTE = {
-  solo: "Going solo favours culture, adventure and lively places, and marks down remote or expensive ones.",
-  romance: "Fit for couples: Rae's own ratings for the original 89 places, rules based on her descriptions for the rest.",
-  family: "Fit for families: Rae's own ratings for the original 89 places, rules based on her descriptions for the rest.",
-  friends: "Fit for friends: Rae's own ratings for the original 89 places, rules based on her descriptions for the rest.",
+  solo: "Going solo favours culture, adventure and lively places over remote or pricey ones.",
+  romance: "Fit for couples comes from Rae's own ratings for the original 89 places, and rules based on them for the rest.",
+  family: "Fit for families comes from Rae's own ratings for the original 89 places, and rules based on them for the rest.",
+  friends: "Fit for friends comes from Rae's own ratings for the original 89 places, and rules based on them for the rest.",
 };
 
 const NOTES = {
   months() {
     const m = answers.months;
     return m.length
-      ? `Each place is scored on the best of ${m.length === 1 ? "that month" : "these months"}, from NASA's long-term monthly averages.`
-      : "Each place will show its best months, from NASA's long-term monthly averages.";
+      ? `I'll check each place's weather in ${monthWords(m).replace(" or ", " and ")}, from its typical temperatures and rainfall.`
+      : "I'll work out each place's best months from its typical temperatures and rainfall.";
   },
   trip() {
     const o = origins[home.country];
+    if (!o) return "";
     const where = home.city ? `${home.city}, ${home.country}. ` : `${home.country}. `;
     const from = o.main.iata === o.hub.iata ? `You'd fly from ${o.main.name}.`
       : `You'd fly from ${o.main.name} for trips nearby, and ${o.hub.name} for long-haul.`;
@@ -204,27 +235,32 @@ const NOTES = {
     const n = countWhere(d => !nearHome(d, home.point) && inReach(route(d, o), answers.length));
     const atHome = destinations.filter(d => nearHome(d, home.point)).map(d => d.name);
     const skip = atHome.length ? ` ${atHome.join(" and ")} ${atHome.length > 1 ? "are" : "is"} home, so ${atHome.length > 1 ? "they're" : "it's"} left out.` : "";
-    return `${where}${from} ${reach ? `${cap(shown("length"))} reaches about ${hoursWords(flightHours(reach)).replace("about ", "")} by air: ${n} of the ${destinations.length} places.` : `Anywhere is in reach: ${n} places.`}${skip}`;
+    const span = reach ? `${cap(shown("length"))} means up to ${hoursWords(flightHours(reach)).replace("about ", "about ")} in the air` : "Any distance works";
+    return `${where}${from} ${span}: **${n}** of the ${destinations.length} places are in reach.${skip}`;
   },
-  prio: () => "Your first choice counts double: half of each place's match. Your second choice and who's coming make up a quarter each.",
+  prio: () => "Places are ranked on what matters most to you, then what matters second, then who's coming.",
   type() {
-    const [a, b] = [answers.type1, answers.type2];
-    const both = countWhere(d => d.types.includes(a) && d.types.includes(b));
-    return `${both} places are tagged with both. They score highest in your order, 80% the other way round, and places with just one of them score 50% or 35%.`;
+    return `${left("type")}Places tagged with both score highest; places with just one of them score partly.`;
   },
   budget() {
-    if (answers.budget === "flexible") return "Cost won't count: every place scores full marks here.";
-    const km = BUDGET_DISTANCE_KM[answers.budget];
-    return `Flight distance and day-to-day prices count half each. Flights score nothing beyond ${hoursWords(flightHours(km))}; prices come from the World Bank, where the US is 100.`;
+    if (answers.budget === "flexible") return `${left("budget")}Cost won't count, so nothing drops out here.`;
+    const homePrice = origins[home.country]?.price;
+    const versus = homePrice ? ` compared with ${home.country}` : "";
+    return `${left("budget")}Shorter flights and lower everyday prices${versus} (food, transport, places to stay) score higher.`;
   },
-  season: () => `${WEATHER_NOTE[answers.season]}. Months with over 200 mm of rain count half.`,
+  season: () => `${left("season")}${WEATHER_NOTE[answers.season]}; very rainy months count half.`,
   language() {
     const main = countWhere(d => d.languages[0] === answers.language);
     const second = countWhere(d => d.languages.indexOf(answers.language) > 0);
-    return `${answers.language} is the main language in ${main} place${main === 1 ? "" : "s"}${second ? `, and widely spoken in ${second} more (they score 60%)` : ""}.`;
+    return `${left("language")}${answers.language} is the main language in ${main} place${main === 1 ? "" : "s"}${second ? `, and widely spoken in ${second} more` : ""}.`;
   },
-  who: () => WHO_NOTE[answers.companions],
+  who: () => `${left("who")}${WHO_NOTE[answers.companions]}`,
 };
+
+function setNote(node, text) {
+  // **bold** marks the running count; everything else is plain text.
+  node.replaceChildren(...text.split(/\*\*(.+?)\*\*/).map((t, i) => (i % 2 ? el("b", null, t) : t)));
+}
 
 function lineComplete(line) {
   return line.parts.every(part => typeof part === "string" || answers[part.f] != null);
@@ -236,7 +272,7 @@ function updateNotes() {
     if (!p?.note) continue;
     const typed = p.part >= line.parts.length;
     const rule = NOTES[line.id];
-    p.note.textContent = typed && lineComplete(line) && rule && destinations.length ? rule() : "";
+    setNote(p.note, typed && lineComplete(line) && rule && destinations.length ? rule() : "");
   }
 }
 
@@ -588,9 +624,10 @@ function startAgain() {
 }
 
 function ribbonKind(p) {
-  const mine = p.months.length > 0;
-  if (p.priorities.includes("season")) return [p.season, mine ? `${cap(p.season)} months among yours` : `Best ${p.season} months`];
-  return ["pleasant", mine ? "The most pleasant of your months" : "Most pleasant months (15 to 27 °C, fairly dry)"];
+  const whose = p.months.length > 0 ? "Your months" : "Months";
+  const FEEL = { hot: "24 °C or warmer", mild: "15 to 24 °C", cold: "under 10 °C" };
+  if (p.priorities.includes("season")) return [p.season, `${whose} that are ${FEEL[p.season]} and not too wet`];
+  return ["pleasant", `${whose} that are 15 to 27 °C and fairly dry`];
 }
 
 // How it scored: each part of the match, in its line's colour.
@@ -619,6 +656,25 @@ function scoreBreakdown(r, p) {
     box.append(row);
   }
   return box;
+}
+
+function priceLine(d) {
+  const li = el("li", "price-line");
+  const homePrice = origins[home.country]?.price;
+  if (!d.priceBand) { li.append("No price data for here"); return li; }
+  const signs = el("span", "signs");
+  signs.append(d.priceBand, el("span", "rest", "$".repeat(3 - d.priceBand.length)));
+  let words = PRICE_WORDS[d.priceBand].toLowerCase();
+  if (homePrice && d.countryCode !== origins[home.country].code) {
+    const ratio = d.price / homePrice;
+    words = ratio < 0.9 ? `about ${Math.round((1 - ratio) * 100)}% cheaper than home`
+      : ratio > 1.1 ? `about ${Math.round((ratio - 1) * 100)}% pricier than home`
+      : "about the same prices as home";
+  } else if (d.countryCode === origins[home.country]?.code) {
+    words = "home prices";
+  }
+  li.append(signs, ` ${words}`);
+  return li;
 }
 
 function postcard(r, i, p) {
@@ -657,6 +713,7 @@ function postcard(r, i, p) {
   stamp.append(art);
   const postmark = el("div", "postmark");
   postmark.append(el("b", null, `${Math.round((r.total / MAX_TOTAL) * 100)}%`), "match");
+  postmark.setAttribute("aria-label", `${Math.round((r.total / MAX_TOTAL) * 100)}% match`);
   stampRow.append(postmark, stamp);
 
   const lines = el("ul", "lines");
@@ -667,6 +724,7 @@ function postcard(r, i, p) {
   const facts = [r.route.kind === "domestic" ? `Domestic flight, ${flight}` : `${cap(flight)} by air`,
     `Around ${avg} °C${when}`, `${FIT[d.fit[p.companions]]} ${WHO[p.companions]}`];
   if (p.priorities.includes("language") && d.languages.includes(p.language)) facts.push(`Speaks ${p.language}`);
+  lines.append(priceLine(d));
   while (facts.length < 4) facts.push(" ");
   for (const f of facts) lines.append(el("li", null, f));
   address.append(stampRow, lines);
