@@ -266,9 +266,9 @@ const WEATHER_NOTE = {
 };
 const WHO_NOTE = {
   solo: "Going solo favours culture, adventure and lively places over remote or pricey ones.",
-  romance: "Fit for couples comes from Rae's own ratings for the original 89 places, and rules based on them for the rest.",
-  family: "Fit for families comes from Rae's own ratings for the original 89 places, and rules based on them for the rest.",
-  friends: "Fit for friends comes from Rae's own ratings for the original 89 places, and rules based on them for the rest.",
+  romance: "Fit for couples is hand-rated for the original 89 places, with rules based on those ratings for the rest.",
+  family: "Fit for families is hand-rated for the original 89 places, with rules based on those ratings for the rest.",
+  friends: "Fit for friends is hand-rated for the original 89 places, with rules based on those ratings for the rest.",
 };
 
 const NOTES = {
